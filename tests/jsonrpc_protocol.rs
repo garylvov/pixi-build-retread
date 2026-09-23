@@ -1,7 +1,7 @@
 //! Test the JSON-RPC protocol contract pixi actually uses.
 //!
-//! Spawns the release binary as a subprocess, writes line-delimited
-//! JSON-RPC 2.0 requests to its stdin, reads responses from stdout, and
+//! Spawns Cargo's binary for the active test profile as a subprocess, writes
+//! line-delimited JSON-RPC 2.0 requests to its stdin, reads responses from stdout, and
 //! ASSERTS THAT EVERY LINE OF STDOUT PARSES AS VALID JSON-RPC. This is
 //! what caught us before: pip/git/rattler-build writing progress to
 //! stdout corrupts the protocol, which cargo's normal test harness
@@ -10,8 +10,7 @@
 //! Run with:
 //!
 //! ```bash
-//! cargo build --release && \
-//!   cargo test --test jsonrpc_protocol -- --include-ignored
+//! cargo test --release --test jsonrpc_protocol -- --include-ignored
 //! ```
 
 use std::io::Write;
@@ -21,18 +20,18 @@ use std::process::{Command, Stdio};
 use serde_json::{Value, json};
 
 fn backend_binary() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/release/pixi-build-retread")
+    PathBuf::from(env!("CARGO_BIN_EXE_pixi-build-retread"))
 }
 
 fn fixtures_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures")
 }
 
-fn assert_release_built() {
+fn assert_backend_built() {
     let bin = backend_binary();
     assert!(
         bin.exists(),
-        "release binary not found at {} -- run `cargo build --release` first",
+        "Cargo test binary not found at {}",
         bin.display()
     );
 }
@@ -42,8 +41,12 @@ fn assert_release_built() {
 /// anything else means a subprocess (pip/git/rattler-build) corrupted
 /// the protocol channel.
 fn drive_backend(requests: &[Value]) -> (Vec<Value>, String) {
-    assert_release_built();
+    assert_backend_built();
     let mut child = Command::new(backend_binary())
+        .env(
+            pixi_build_retread::uv_closure::PYTHON_HASH_SEED_ENV,
+            pixi_build_retread::uv_closure::REPRODUCIBLE_PYTHON_HASH_SEED,
+        )
         .env("PIXI_BUILD_RETREAD_LOG", "info")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
