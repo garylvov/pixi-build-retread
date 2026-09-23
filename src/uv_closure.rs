@@ -15928,9 +15928,12 @@ sha256 = "4444444444444444444444444444444444444444444444444444444444444444"
         .unwrap();
         // The re-solve saw the explicit first-party pin.
         let pins = seen_pins.lock().unwrap();
-        assert!(
-            pins.iter()
-                .any(|p| p.get("tinyobjloader").map(String::as_str) == Some("2.0.0rc13"))
+        assert_eq!(pins.len(), 2, "one failed solve followed by one healed solve");
+        assert!(pins[0].is_empty(), "the initial request has no prerelease pin");
+        assert_eq!(
+            pins[1],
+            BTreeMap::from([("tinyobjloader".to_string(), "2.0.0rc13".to_string())]),
+            "the retry must carry exactly the structured offender's pin"
         );
         // Closure resolved (mock returns the standard fixture on success).
         assert!(!closure.wheels.is_empty());
@@ -15993,18 +15996,17 @@ sha256 = "4444444444444444444444444444444444444444444444444444444444444444"
         format!("{filename}#sha256={hash}")
     }
 
-    /// End-to-end reproduction of issue #10's transitive-prerelease half,
-    /// fully offline (local wheels + uv-managed python). `astub==1.0`
-    /// depends on `bstub==1.0rc1` (a TRANSITIVE exact pre-release pin);
-    /// `bstub` also publishes a stable `0.9`. Under `--prerelease
-    /// if-necessary-or-explicit` Pass A FAILS ("if-necessary" doesn't fire
-    /// -- bstub has a stable release -- and "explicit" only honors
-    /// first-party pre-release specifiers). The structured two-pass names
-    /// `bstub==1.0rc1` from Pass B's export, re-pins it explicitly
-    /// first-party, and the heal converges with `bstub` locked at
-    /// `1.0rc1`.
+    /// The pinned uv 0.12.5 resolves issue #10's transitive prerelease
+    /// directly: `if-necessary-or-explicit` is now an alias for stable-first
+    /// `if-necessary`, which falls back when no stable candidate satisfies
+    /// the constraints. A stable `bstub==0.9` must not prevent selecting
+    /// the transitive exact pin `bstub==1.0rc1`.
+    ///
+    /// Exercise both the direct closure and production wrapper with real
+    /// local wheels. The deterministic `heal_pins_transitive_prerelease_explicitly`
+    /// test separately covers a structured HealNeeded and exact retry pin.
     #[tokio::test]
-    async fn transitive_prerelease_two_pass_heal_converges_offline() {
+    async fn transitive_prerelease_resolves_offline() {
         if detect_uv().await.is_err() {
             eprintln!("skipping: uv not found on PATH");
             return;
@@ -16046,9 +16048,8 @@ sha256 = "4444444444444444444444444444444444444444444444444444444444444444"
             offline: false,
         };
 
-        // Pass A alone reproduces the bug and the two-pass names the
-        // offender structurally.
-        let err = compute_closure(
+        // Current uv resolves this closure in Pass A without requesting a heal.
+        let direct = compute_closure(
             &mk_req(),
             &tmp.join("projA"),
             &tmp.join("cache"),
@@ -16056,21 +16057,21 @@ sha256 = "4444444444444444444444444444444444444444444444444444444444444444"
             crate::config::SdistBuildPolicy::Auto,
         )
         .await
-        .expect_err(
-            "Pass A must fail: transitive prerelease not honored under if-necessary-or-explicit",
-        );
-        let heal = err
-            .downcast_ref::<HealNeeded>()
-            .unwrap_or_else(|| panic!("expected structured HealNeeded, got: {err:#}"));
-        assert!(heal.sdist_only.is_empty(), "no sdist-only offender here");
+        .expect("uv 0.12.5 must resolve the transitive prerelease directly");
         assert_eq!(
-            heal.prerelease,
-            vec![("bstub".to_string(), "1.0rc1".to_string())],
-            "Pass B's export must name the transitive prerelease offender"
+            direct.pins,
+            BTreeMap::from([
+                ("astub".to_string(), "1.0".to_string()),
+                ("bstub".to_string(), "1.0rc1".to_string()),
+            ]),
+            "the exact transitive prerelease must win over the incompatible stable release"
+        );
+        assert!(
+            direct.wheels.iter().any(|w| w.name == "bstub" && w.version == "1.0rc1"),
+            "the direct closure must include bstub's prerelease wheel"
         );
 
-        // Full heal via the production wrapper converges and pins the
-        // prerelease.
+        // The production wrapper must preserve the same successful closure.
         let project = tmp.join("projB");
         let cache = tmp.join("cache");
         let solve = {
@@ -16111,7 +16112,7 @@ sha256 = "4444444444444444444444444444444444444444444444444444444444444444"
             None::<NoBuild>,
         )
         .await
-        .expect("two-pass heal must converge");
+        .expect("the production wrapper must resolve the transitive prerelease");
         assert_eq!(
             closure.pins.get("bstub").map(String::as_str),
             Some("1.0rc1"),
