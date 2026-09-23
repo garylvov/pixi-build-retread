@@ -1,6 +1,12 @@
+// Successful transport fixtures must supply the same seed as the production
+// launcher; seed-rejection coverage remains in uv_closure::preflight_tests.
 #[test]
 fn backend_startup_reports_package_version() {
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_pixi-build-retread"))
+        .env(
+            pixi_build_retread::uv_closure::PYTHON_HASH_SEED_ENV,
+            pixi_build_retread::uv_closure::REPRODUCIBLE_PYTHON_HASH_SEED,
+        )
         .env("PIXI_BUILD_RETREAD_LOG", "info")
         .output()
         .expect("the backend binary must launch");
@@ -125,6 +131,10 @@ fn canonical_workspace(label: &str) -> std::path::PathBuf {
 
 fn retread(args: &[&str]) -> std::process::Output {
     std::process::Command::new(env!("CARGO_BIN_EXE_pixi-build-retread"))
+        .env(
+            pixi_build_retread::uv_closure::PYTHON_HASH_SEED_ENV,
+            pixi_build_retread::uv_closure::REPRODUCIBLE_PYTHON_HASH_SEED,
+        )
         .args(args)
         .output()
         .expect("the backend binary must launch")
