@@ -1,0 +1,339 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+CODE THAT WAS READ (2)
+  project mmdet3d
+      783 Python files, which provide mmdet3d; requirements.txt, requirements/build.txt, requirements/optional.txt, requirements/runtime.txt, requirements/tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/
+  project the code of the repository
+      250 Python files, which provide mmcv; requirements.txt, requirements/build.txt, requirements/optional.txt, requirements/runtime.txt, requirements/test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/
+
+LISTED IN pixi.retread.toml, always wins (3)
+  mmdet3d 0
+      PyPI, any version
+      pixi.retread.toml:13
+  python
+      conda, 3.11.*
+      pixi.retread.toml:10
+  torch 2.5.1+cu124
+      PyPI, ==2.5.1
+      pixi.retread.toml:14
+
+ADDED, because the code or a requirements file needs it (63)
+  activation CUDA_HOME=$CONDA_PREFIX
+      the build of torch extensions looks for nvcc there
+  addict 2.4.0
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt:1
+  black 20.8b1
+      listed in optional.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt:1
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  codecov 2.1.13
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:1
+  coverage 7.18.0
+      listed in test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:1
+  cuda-nvcc_linux-64 12.4.*
+      the CUDA version of the chosen torch, for the projects that are compiled against it
+  einops 0.8.2
+      imported as `einops`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/projects/CenterFormer/centerformer/transformer.py:4
+  flake8 7.5.0
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:2
+  gxx_linux-64 12.*
+      GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both
+  imageio 2.39.0
+      imported as `imageio`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/scannet/extract_posed_images.py:8
+  interrogate 1.7.0
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:3
+  isort 9.0.2
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:4
+  kwarray 0.7.2
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:6
+  lmdb 3.0.0
+      listed in test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:2
+  lyft-dataset-sdk 0.0.8
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:1
+  matplotlib 3.11.2
+      imported as `matplotlib`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/visualization/local_visualizer.py:9
+  mmcv 2.1.0
+      release 2.1.0 is compiled, because no build of it fits this torch, CUDA and Python
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/mminstall.txt:1
+  mmdet 3.2.0
+      imported as `mmdet`, and listed in requirements/mminstall.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/mminstall.txt:2
+  mmengine 0.10.7
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt:2
+  networkx 3.6.1
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:2
+  ninja 1.13.2
+      listed in optional.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/optional.txt:1
+  numba 0.68.1
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:3
+  numpy 2.4.6
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:4
+  nuscenes-devkit 1.1.9
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:5
+  onnx 1.24.0
+      listed in test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:3
+  onnxoptimizer 0.4.2
+      listed in test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:4
+  onnxruntime 1.32.0
+      listed in test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:5
+  open3d 0.20.0
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:6
+  opencv-python 5.1.0.95
+      imported as `cv2`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/datasets/transforms/transforms_3d.py:6
+  packaging 26.4
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt:4
+  pandas 3.1.2
+      imported as `pandas`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/s3dis/indoor3d_util.py:5
+  parameterized 0.9.0
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:7
+  pillow 13.0.0
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt:5
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  plyfile 1.1.5
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:7
+  psutil 7.2.2
+      listed in optional.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/optional.txt:2
+  pytest 9.2.0
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:8
+  pytest-cov 7.1.0
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:9
+  pytest-runner 6.0.1
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:10
+  pyturbojpeg 2.6.1
+      listed in test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:7
+  pyyaml 6.0.5
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt:6
+  requests 2.34.2
+      imported as `requests`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/deployment/test_torchserver.py:4
+  rich 15.0.0
+      imported as `rich`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/apis/inferencers/base_3d_inferencer.py:16
+  scikit-image 0.26.0
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:8
+  scipy 1.17.1
+      listed in test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:8
+  seaborn 0.13.2
+      imported as `seaborn`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/analysis_tools/analyze_logs.py:7
+  setuptools <82
+      setuptools 82 removed pkg_resources, which build scripts import
+  shapely 2.2.0
+      imported as `shapely`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/datasets/convert_utils.py:10
+  tensorboard 2.22.0
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:10
+  tensorflow 2.22.1
+      imported as `tensorflow`
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/dataset_converters/waymo_converter.py:21
+  tifffile 2026.3.3
+      listed in test.txt
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:9
+  torch from https://download.pytorch.org/whl/cu124 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchvision 0.20.1+cu124
+      imported as `torchvision`
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/deform_conv.py:445
+  torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1
+  trimesh 5.2.6
+      listed in runtime.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt:11
+  typing-extensions 4.16.0
+      listed in optional.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt:2
+  ubelt 1.4.3
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:11
+  waymo-open-dataset-tf-2-6-0
+      listed in optional.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt:3
+  wheel 0.48.0
+      the build of mmdet3d needs it
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py
+  xdoctest 1.3.2
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:12
+  yapf 0.43.0
+      listed in tests.txt
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:13
+
+COMPILED when it is installed, because its build imports packages of the environment (2)
+  mmcv
+      its build imports torch
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py
+  mmdet3d
+      its build imports torch
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py
+
+LEFT OUT, because it cannot be installed (1)
+  waymo-open-dataset-tf-2-6-0
+      it has no file there
+      on linux-64
+      asked for by detection (https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt line 3)
+
+IMPORTED, but no package provides it: needs your decision (7)
+  MinkowskiEngine
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py:34
+  parrots
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/info.py:5
+  spconv
+      it is imported, but no package of the environment provides it. This source has mmdet3d/models/layers/spconv/__init__.py too, so it can also be that one
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py:26
+  torch_npu
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/masked_conv.py:49
+  torchsparse
+      it is imported, but no package of the environment provides it. This source has mmdet3d/models/layers/torchsparse/__init__.py too, so it can also be that one
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py:31
+  ts
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/deployment/mmdet3d_handler.py:7
+  waymo_open_dataset
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/dataset_converters/waymo_converter.py:25
+
+IMPORTED, and a file of the same source: nothing to install (3)
+  indoor3d_util
+      it is data/s3dis/indoor3d_util.py
+      imported at https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/s3dis/collect_indoor3d_data.py:5
+  load_scannet_data
+      it is data/scannet/load_scannet_data.py
+      imported at https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/scannet/batch_load_scannet_data.py:18
+  scannet_utils
+      it is data/scannet/scannet_utils.py
+      imported at https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/scannet/load_scannet_data.py:15
+
+SEEN AND NOT ADDED (26)
+  -std=c++14 of mmcv
+      the headers of torch need C++17, so nvcc gets -std=c++17
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py
+  extra `all`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py:448
+  extra `all`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py:194
+  extra `build`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py:448
+  extra `build`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py:194
+  extra `mim`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py:194
+  extra `optional`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py:448
+  extra `optional`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py:194
+  extra `tests`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py:448
+  extra `tests`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py:194
+  imports in docs
+      this is not part of the installed project; add to pixi.retread.toml what you need of pytorch_sphinx_theme
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/docs
+  imports in docs
+      this is not part of the installed project; add to pixi.retread.toml what you need of pytorch_sphinx_theme, sphinx
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/docs
+  imports in tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of MinkowskiEngine, cv2, spconv, torchsparse
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tests
+  imports in tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of StringIO, parrots, torchvision
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/tests
+  install_requires
+      it is not a literal list, so only the build knows all of it; an import it covers can be added again
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py:448
+  install_requires
+      it is not a literal list, so only the build knows all of it; an import it covers can be added again
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py:194
+  model_archiver
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/deployment/mmdet3d2torchserve.py:9
+  other projects in the same source
+      nothing that is installed needs them; add to pixi.retread.toml what you want of projects/BEVFusion, projects/DSVT
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/
+  other requirements files
+      only requirements.txt is used in full, and what the code imports from requirements/docs.txt, requirements/mminstall.txt, requirements/readthedocs.txt; add to pixi.retread.toml what else you need
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/docs.txt
+  other requirements files
+      only requirements.txt is used in full, and what the code imports from requirements/docs.txt; add to pixi.retread.toml what else you need
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/docs.txt
+  projects inside this one
+      they have project files of their own, so they count only where something needs them: projects/BEVFusion, projects/DSVT
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/projects/BEVFusion
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/docs/en/conf.py:20
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/docs/zh_cn/conf.py:20
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/docs/en/conf.py:20
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/docs/zh_cn/conf.py:20
+  turbojpeg
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/image/io.py:16
+
+234 packages in total, all in ../lock/default.toml.

@@ -14,14 +14,16 @@ use crate::{
     store::Store,
     tools::Tool,
     types::{
-        Additions, Code, CondaRequirement, Decision, Environment, LockedPackage, Location, PackageName, Problem,
+        Additions, Code, Compiled, CondaRequirement, Decision, Environment, LockedPackage, Location, PackageName, Problem,
         Requirement, Resolution, Result, Source, Workspace,
     },
 };
 use limits::Limits;
 use lock::{Active, Lock, Package};
 use messages::Failure;
-use outside::{Outside, RETRIES, World};
+pub use limits::python_minor;
+pub use outside::{conda_names, files_of_index};
+use outside::{CondaBuild, CondaRelease, Outside, RETRIES, World};
 use pep440_rs::{Operator, Version, VersionSpecifier, VersionSpecifiers};
 use pep508_rs::{ExtraName, MarkerTree, VerbatimUrl, VersionOrUrl};
 use platform::{Fit, Target};
@@ -37,7 +39,7 @@ use std::{
 
 /// Solves per environment: the first one, one for every set of dropped limits that is tried, and those that restore a limit
 /// seen too late. Runs that end in a failed build or for lack of a file are not counted.
-pub const MAX_SOLVES: u8 = 16;
+const MAX_SOLVES: u32 = 60;
 /// Sets of limits that are looked at, without uv, to find the next one to drop.
 const MAX_CHOICES: usize = 10_000;
 /// Releases taken from conda because uv could not build them. Such a run ends without an answer, so it is not a solve.
@@ -46,6 +48,8 @@ const MAX_BUILD_FALLBACKS: usize = 4;
 const MAX_FILE_RUNS: u8 = 8;
 /// Solves that only correct what uv read. Each brings new releases, which can need it too.
 const MAX_CORRECTIONS: u8 = 8;
+/// How often limits from conda-forge are added. uv then often takes the release before, which can need the same one.
+const MAX_UNSTATED: u8 = 8;
 /// Packages left out because they have no file for a platform. Finding one relaxes nothing, so that run is no solve.
 const MAX_DROPPED: usize = 8;
 /// A marker that never holds.
@@ -96,7 +100,7 @@ pub struct CondaConstraints {
     pub broken: bool,
 }
 
-/// The limits of the PyPI entries of pixi.toml on packages that conda brings along: pixi does not tell conda about these.
+/// The limits of the PyPI entries of pixi.retread.toml on packages that conda brings along: pixi does not tell conda about these.
 pub fn conda_constraints(ws: &Workspace, env: &Environment, add: &Additions, given: &[Given], uv: &Tool, store: &Store) -> Result<CondaConstraints> {
     constraints_with(&ws.root, env, add, given, &World::new(uv, store))
 }
@@ -167,9 +171,14 @@ fn resolve_with(
         file_runs: 0,
         stated: BTreeMap::new(),
         corrections: 0,
+        from_conda_forge: Vec::new(),
+        untold: Vec::new(),
+        unstated_rounds: 0,
         unbuilt: BTreeMap::new(),
+        unbuildable: BTreeMap::new(),
         compared: BTreeSet::new(),
         unwanted: BTreeMap::new(),
+        inherited: BTreeMap::new(),
         overwritten: BTreeMap::new(),
         solves: 0,
         runs: Cell::new(0),
@@ -199,7 +208,7 @@ fn place(at: &Location) -> String {
     }
 }
 
-/// A requirement that never loses: an entry of pixi.toml that names a PyPI package, directly or through a conda package, or a
+/// A requirement that never loses: an entry of pixi.retread.toml that names a PyPI package, directly or through a conda package, or a
 /// known fact.
 struct Top {
     name: PackageName,
@@ -222,6 +231,8 @@ struct Clash {
     /// Whether the first package has all code files that the second one has, and the other way round.
     first_has_all: bool,
     second_has_all: bool,
+    /// Whether they provide the same top-level modules.
+    same_modules: bool,
 }
 
 /// The environment in uv's terms.
@@ -247,6 +258,9 @@ struct Input<'a> {
     contested: BTreeSet<PackageName>,
     held: &'a [LockedPackage],
     not_installed: &'a [PackageName],
+    compiled: &'a [Compiled],
+    /// Imported modules that detection knows no package for.
+    missing: Vec<&'a str>,
 }
 
 /// The marker that holds where one of these uv environments does.
@@ -335,13 +349,14 @@ pub fn settle_markers(env: &Environment, additions: &mut Additions) -> Result<()
     Ok(())
 }
 
-/// The top-level PyPI entries and the additions that may lose. Top level are the entries of pixi.toml, in their order and
+/// The top-level PyPI entries and the additions that may lose. Top level are the entries of pixi.retread.toml, in their order and
 /// each with what an addition of the same name supplies, and then the known facts, which hold security minimums. `emit`
 /// merges by the same rules.
 fn merge(env: &Environment, add: &Additions, decisions: &mut Vec<Decision>) -> (Vec<Requirement>, Vec<Requirement>) {
     let clean = |r: &Requirement| Requirement { specifier: any_version(&r.specifier), ..r.clone() };
     let none = Source::Registry { index: None };
-    let mut own: Vec<Requirement> = env.pypi.iter().map(clean).collect();
+    // A folder without a project has nothing that uv could read. What it needs is in `add`.
+    let mut own: Vec<Requirement> = env.pypi.iter().filter(|r| !add.code_only.contains(&r.name)).map(clean).collect();
     let (mut facts, mut added) = (Vec::new(), Vec::new());
     for r in add.pypi.iter().map(clean) {
         let mut same: Vec<&mut Requirement> = own.iter_mut().filter(|o| o.name == r.name).collect();
@@ -398,9 +413,9 @@ impl<'a> Input<'a> {
         let mut decisions = Vec::new();
         let (own, added) = merge(env, add, &mut decisions);
         let mut top = Vec::new();
-        for (i, r) in own.iter().enumerate() {
-            // Messages show an entry of pixi.toml as the user wrote it.
-            let stated = env.pypi.get(i).unwrap_or(r);
+        for r in &own {
+            // Messages show an entry of pixi.retread.toml as the user wrote it.
+            let stated = env.pypi.iter().find(|user| user.name == r.name && user.at == r.at).unwrap_or(r);
             top.push(Top {
                 name: r.name.clone(),
                 written: format!("{} {}", r.name, if stated.specifier.is_empty() { "*" } else { &stated.specifier }),
@@ -470,6 +485,8 @@ impl<'a> Input<'a> {
             contested,
             held,
             not_installed: &add.not_installed,
+            compiled: &add.compiled,
+            missing: add.decisions.iter().filter_map(|d| match d { Decision::Missing { module, .. } => Some(module.as_str()), _ => None }).collect(),
         })
     }
 
@@ -533,7 +550,7 @@ struct Declared {
 type Pool = BTreeMap<PackageName, BTreeMap<String, (String, Vec<Declared>)>>;
 
 /// A limit that a package or detection sets, by the package it limits and its text. Several may ask for the same one, which
-/// then stays or goes for all of them. The limits of pixi.toml are never among these.
+/// then stays or goes for all of them. The limits of pixi.retread.toml are never among these.
 type Limit = (PackageName, String);
 
 /// A declared requirement on an overridden package, checked against the version uv selected.
@@ -585,6 +602,19 @@ struct Unfit {
     releases: Vec<(PackageName, Passed)>,
 }
 
+/// A limit that a release has and does not state on PyPI, and that the lock does not keep.
+#[derive(Clone, Debug)]
+struct Unstated {
+    release: (PackageName, String),
+    child: PackageName,
+    limits: Limits,
+    /// The platforms it is for, as a marker.
+    platform: String,
+    /// The conda-forge package that states it.
+    stated_by: String,
+    using: String,
+}
+
 /// The end of one `uv lock`, transport errors already retried.
 struct Asked {
     stderr: String,
@@ -620,15 +650,25 @@ struct Search<'a> {
     /// Releases for which uv read the requirements of a file for another platform, with those of the right file.
     stated: BTreeMap<(PackageName, String), Stated>,
     corrections: u8,
+    /// Limits that only conda-forge states, and that uv was told.
+    from_conda_forge: Vec<Unstated>,
+    /// Those of the last lock that were not told, because it happened `MAX_UNSTATED` times.
+    untold: Vec<Unstated>,
+    unstated_rounds: u8,
     /// Releases with source only that were test-built, with the error of those that failed.
     unbuilt: BTreeMap<(PackageName, String), Option<String>>,
+    /// Releases that do not build and that a limit asks for, with those limits. One of them is dropped, so that another release
+    /// can be selected.
+    unbuildable: BTreeMap<PackageName, (String, BTreeSet<Limit>)>,
     /// Pairs of packages with the same files that were looked at once.
     compared: BTreeSet<(PackageName, PackageName)>,
     /// Packages that no selected release may need, with the reason.
     unwanted: BTreeMap<PackageName, String>,
+    /// Limits stated for a variant that is left out, on the variant that stays. The key is the one that stays, then the other one.
+    inherited: BTreeMap<(PackageName, PackageName), String>,
     /// Why a package in `without_file` is there, when it would overwrite another one.
     overwritten: BTreeMap<PackageName, String>,
-    solves: u8,
+    solves: u32,
     /// Every run of uv, also those that are no solve.
     runs: Cell<u32>,
     /// What the last run was told, for the progress lines.
@@ -661,7 +701,7 @@ impl Search<'_> {
                     };
                 }
                 Solved::Conflict(text) => {
-                    if self.follow_named_indexes(&text)? || self.drop_without_file(&text)? {
+                    if self.follow_named_indexes(&text)? || self.drop_without_file(&text)? || self.leave_unbuildable(&text) {
                         // uv has other releases to choose from now, so the earlier conflicts prove nothing.
                         self.conflicts.clear();
                         self.tried.clear();
@@ -676,9 +716,14 @@ impl Search<'_> {
                     explanation = text;
                 }
                 Solved::Lock(lock) => {
-                    let misread = self.misread(&lock)?;
-                    if !misread.is_empty() {
+                    let (misread, silent) = self.misread(&lock)?;
+                    let corrected = if misread.is_empty() {
+                        self.add_unstated(&lock, &silent)?
+                    } else {
                         self.correct(misread)?;
+                        true
+                    };
+                    if corrected {
                         // What was concluded from the wrong requirements proves nothing.
                         self.conflicts.clear();
                         self.tried.clear();
@@ -723,7 +768,7 @@ impl Search<'_> {
 
     // --- releases that have to be built ---
 
-    /// Test-builds the releases that have only source. One that does not build is left out, unless pixi.toml names it or conda
+    /// Test-builds the releases that have only source. One that does not build is left out, unless pixi.retread.toml names it or conda
     /// brings a package of its name, which can hold the library that this build lacks. Returns whether one was left out.
     fn leave_unbuilt(&mut self, lock: &Lock) -> Result<bool> {
         let mut releases: BTreeSet<(PackageName, String)> = BTreeSet::new();
@@ -750,31 +795,71 @@ impl Search<'_> {
             let name = &release.0;
             let wanted = self.input.top(name).next().is_some() || self.input.conda_names.contains(name.as_str());
             // Conda can have it built.
-            if !failed || wanted || self.outside.conda_name(name, &release.1)?.is_some() {
+            if !failed || wanted || self.conda_package(name, &release.1)?.is_some() {
+                continue;
+            }
+            left_out = true;
+            let selects = |text: &String| text.contains("==") || text.contains('<');
+            let limits: BTreeSet<Limit> = self.known(name).into_iter().map(|(_, d)| d.limits.text).filter(selects).map(|text| (name.clone(), text)).collect();
+            // A limit is worth less than the package. Only one try: the release that comes instead has to build.
+            if self.unbuildable.remove(name).is_none() && !limits.is_empty() {
+                self.unbuildable.insert(name.clone(), (release.1.clone(), limits));
                 continue;
             }
             self.without_file.insert(name.clone(), self.input.uv_environments.clone());
-            left_out = true;
         }
         Ok(left_out)
     }
 
+    /// Leaves out the packages of `unbuildable` that a conflict names: there is no release instead of the one that does not build.
+    fn leave_unbuildable(&mut self, text: &[String]) -> bool {
+        let names = |name: &PackageName| text.iter().any(|line| line.split(|c: char| !(c.is_ascii_alphanumeric() || "-_.".contains(c))).any(|word| word == name.as_str()));
+        let named: Vec<PackageName> = self.unbuildable.keys().filter(|name| names(name)).cloned().collect();
+        for name in &named {
+            self.unbuildable.remove(name);
+            self.without_file.insert(name.clone(), self.input.uv_environments.clone());
+        }
+        !named.is_empty()
+    }
+
     // --- files ---
+
+    /// The wheels that are installed on a target, with the number of their package.
+    fn wheels_for<'l>(&self, lock: &'l Lock, target: &Target) -> Result<Vec<(usize, &'l lock::Wheel)>> {
+        let mut wheels = Vec::new();
+        for index in lock.active(&target.markers).map_err(bug)?.into_keys().filter(|index| !lock.is_root(*index)) {
+            let package = &lock.packages[index];
+            if self.provided(package).is_some() || self.input.from_conda(&package.name) {
+                continue;
+            }
+            let fits = |wheel: &&lock::Wheel| wheel.filename().is_some_and(|name| target.fit([name]) == Fit::Yes);
+            wheels.extend(package.wheels.iter().find(fits).map(|wheel| (index, wheel)));
+        }
+        Ok(wheels)
+    }
+
+    /// The missing modules whose files a selected wheel has on every target. Its name need not say so: orbax-checkpoint has `orbax`.
+    fn modules(&self, lock: &Lock) -> Result<BTreeSet<String>> {
+        let mut found: BTreeSet<String> = self.input.missing.iter().map(ToString::to_string).collect();
+        for target in self.input.targets.iter().filter(|_| !self.input.missing.is_empty()) {
+            let wheels: Vec<&lock::Wheel> = self.wheels_for(lock, target)?.into_iter().map(|(_, wheel)| wheel).collect();
+            let lists = self.outside.wheel_files(&wheels)?;
+            let has = |module: &String| {
+                let path = module.replace('.', "/");
+                let inside = |file: &str| file.strip_prefix(&path).is_some_and(|rest| rest.starts_with('/') || rest == ".py" || rest.starts_with('.') && rest.ends_with(".so"));
+                lists.iter().flatten().flatten().any(|(file, _)| inside(file))
+            };
+            found.retain(has);
+        }
+        Ok(found)
+    }
 
     /// The pairs of packages that install the same code file with different content, and what could not be compared. No solver
     /// knows them: their names differ.
     fn clashes(&self, lock: &Lock) -> Result<(BTreeMap<(usize, usize), Clash>, BTreeSet<Decision>)> {
         let (mut clashes, mut unknown) = (BTreeMap::new(), BTreeSet::new());
         for target in &self.input.targets {
-            let mut wheels = Vec::new();
-            for index in lock.active(&target.markers).map_err(bug)?.into_keys().filter(|index| !lock.is_root(*index)) {
-                let package = &lock.packages[index];
-                if self.provided(package).is_some() || self.input.from_conda(&package.name) {
-                    continue;
-                }
-                let fits = |wheel: &&lock::Wheel| wheel.filename().is_some_and(|name| target.fit([name]) == Fit::Yes);
-                wheels.extend(package.wheels.iter().find(fits).map(|wheel| (index, wheel)));
-            }
+            let wheels = self.wheels_for(lock, target)?;
             let lists = self.outside.wheel_files(&wheels.iter().map(|(_, wheel)| *wheel).collect::<Vec<_>>())?;
             let name = |index: &usize| lock.packages[*index].name.as_str();
             let without: Vec<&str> = wheels.iter().zip(&lists).filter(|(_, list)| list.is_none()).map(|((index, _), _)| name(index)).collect();
@@ -803,15 +888,17 @@ impl Search<'_> {
             };
             for ((a, b), files) in pairs {
                 let (of_a, of_b) = (code(a), code(b));
-                let clash = Clash { files, first_has_all: of_b.is_subset(&of_a), second_has_all: of_a.is_subset(&of_b) };
+                let modules = |code: &BTreeSet<&str>| code.iter().filter_map(|path| path.split('/').next()).map(str::to_owned).collect::<BTreeSet<String>>();
+                let same_modules = modules(&of_a) == modules(&of_b);
+                let clash = Clash { files, first_has_all: of_b.is_subset(&of_a), second_has_all: of_a.is_subset(&of_b), same_modules };
                 clashes.entry((a, b)).or_insert(clash);
             }
         }
         Ok((clashes, unknown))
     }
 
-    /// Settles packages that overwrite each other, as far as pixi.toml leaves a choice. Two variants of one release: the one
-    /// that pixi.toml names stays, else the one that has all code of the other. Different releases: older releases of what asks for one of them are tried,
+    /// Settles packages that overwrite each other, as far as pixi.retread.toml leaves a choice. Two variants of one release: the one
+    /// that pixi.retread.toml names stays, else the one that has all code of the other. Different releases: older releases of what asks for one of them are tried,
     /// without giving up any limit. Returns whether something changed; what stays is a warning.
     fn settle_clashes(&mut self, lock: &Lock, overrides: &Overrides) -> Result<bool> {
         let (clashes, _) = self.clashes(lock)?;
@@ -824,8 +911,8 @@ impl Search<'_> {
             let (free_a, free_b) = (free(a), free(b));
             if a.version == b.version {
                 let (loser, why) = match (free_a, free_b) {
-                    (false, true) => ((b, a), "pixi.toml names it"),
-                    (true, false) => ((a, b), "pixi.toml names it"),
+                    (false, true) => ((b, a), "pixi.retread.toml names it"),
+                    (true, false) => ((a, b), "pixi.retread.toml names it"),
                     (true, true) if clash.first_has_all => ((b, a), "it has all code of the other one"),
                     (true, true) if clash.second_has_all => ((a, b), "it has all code of the other one"),
                     _ => continue,
@@ -852,7 +939,59 @@ impl Search<'_> {
                 }
                 self.unwanted.remove(&loser.name);
             }
+            // The plain name is the complete variant, so that one stays if there is a choice.
+            let (short, long) = if a.name.as_str().len() < b.name.as_str().len() { (a, b) } else { (b, a) };
+            let variants = clash.same_modules && long.name.as_str().strip_prefix(short.name.as_str()).is_some_and(|rest| rest.starts_with('-'));
+            let is_free = |p: &Package| if p.name == a.name { free_a } else { free_b };
+            for (loser, winner) in [(long, short), (short, long)] {
+                let needed = self.known(&loser.name).iter().any(|(parent, _)| parent.split(' ').next() == Some(winner.name.as_str()));
+                if variants && !needed && is_free(loser) && self.replace_variant(&loser.name, &winner.name)? {
+                    return Ok(true);
+                }
+            }
         }
+        Ok(false)
+    }
+
+    /// Whether the selected release of `name` asks for `other`, by its own metadata: the lock does not have what is left out.
+    fn needs(&self, lock: &Lock, name: &PackageName, other: &PackageName) -> Result<bool> {
+        let wheels: Vec<&lock::Wheel> = lock.packages.iter().filter(|p| p.name == *name).filter_map(|p| p.wheels.first()).collect();
+        let texts = self.outside.wheel_metadata(&wheels)?;
+        let asked = texts.iter().flatten().filter_map(|text| requires_dist(text, None)).flatten();
+        Ok(asked.into_iter().any(|(asked, ..)| asked == *other))
+    }
+
+    /// Leaves out a variant of a package, and holds the one that stays to the limits stated for it. Exact versions go when no release
+    /// has them, because variants are not always released together. False, and nothing changed, when that has no solution.
+    fn replace_variant(&mut self, loser: &PackageName, winner: &PackageName) -> Result<bool> {
+        let texts: BTreeSet<String> = self.known(loser).into_iter().map(|(_, d)| d.limits.text).collect();
+        let texts: Vec<String> = texts.into_iter().filter(|text| !text.is_empty() && !self.dropped.contains(&(loser.clone(), text.clone()))).collect();
+        let exact = |text: &&String| text.starts_with("==") && !text.contains('*');
+        let ranges: Vec<String> = texts.iter().filter(|text| !exact(text)).cloned().collect();
+        let mut tries = vec![texts.clone()];
+        if ranges.len() < texts.len() {
+            tries.push(ranges);
+        }
+        let key = (winner.clone(), loser.clone());
+        self.without_file.insert(loser.clone(), self.input.uv_environments.clone());
+        for limits in tries {
+            self.inherited.insert(key.clone(), limits.join(","));
+            let (overrides, solves) = (self.overrides(), self.solves);
+            let fits = match self.answer(&overrides)? {
+                Solved::Lock(lock) => self.unfit(&lock)?.is_none() && !self.needs(&lock, winner, loser)?,
+                _ => false,
+            };
+            self.solves = solves;
+            if fits {
+                let gone: Vec<&str> = texts.iter().filter(|text| !limits.contains(text)).map(String::as_str).collect();
+                let kept = if limits.is_empty() { String::new() } else { format!(", within the limits of both: {}", limits.join(", ")) };
+                let lost = if gone.is_empty() { String::new() } else { format!("; {winner} has no release that fits {}", gone.join(" and ")) };
+                self.overwritten.insert(loser.clone(), format!("it and {winner} are variants with the same files, so {winner} stands in for it{kept}{lost}"));
+                return Ok(true);
+            }
+        }
+        self.inherited.remove(&key);
+        self.without_file.remove(loser);
         Ok(false)
     }
 
@@ -861,7 +1000,8 @@ impl Search<'_> {
     /// uv reads the requirements of one file per release, whatever its platform, and takes them for all. This compares them
     /// with the file that is installed: a release is misread when the lock does not hold what that file asks for. A file
     /// whose index does not publish its metadata is not compared; pixi reads it later.
-    fn misread(&self, lock: &Lock) -> Result<BTreeMap<(PackageName, String), Stated>> {
+    /// Also returns the releases whose file states no requirements at all, with the numbers of the targets.
+    fn misread(&self, lock: &Lock) -> Result<(BTreeMap<(PackageName, String), Stated>, Silent)> {
         let mut files = Vec::new();
         let mut graphs = Vec::new();
         for (number, target) in self.input.targets.iter().enumerate() {
@@ -887,7 +1027,12 @@ impl Search<'_> {
         let texts = self.outside.wheel_metadata(&wheels)?;
         let read: Vec<_> = files.iter().zip(&texts).filter_map(|(file, text)| Some((file, text.as_deref()?))).collect();
         let mut out = BTreeMap::new();
+        let mut silent = Silent::new();
         for ((number, index, key, _), text) in &read {
+            if field(text, "Requires-Dist").next().is_none() {
+                silent.entry(key.clone()).or_default().push(*number);
+                continue;
+            }
             let (target, active) = (&self.input.targets[*number], &graphs[*number]);
             let wanted: Vec<ExtraName> = active[index].extras.iter().filter_map(|e| ExtraName::from_str(e).ok()).collect();
             let kept = |(name, _, marker, limits): &Dist| {
@@ -910,7 +1055,54 @@ impl Search<'_> {
                 same.map(|((number, ..), text)| (self.input.targets[*number].uv_environment(), *text)).collect();
             out.insert(key.clone(), stated(&texts));
         }
-        Ok(out)
+        Ok((out, silent))
+    }
+
+    /// Some releases with compiled code need a version of another package and say so only when they are loaded: pyarrow 26 has
+    /// no requirements on PyPI and refuses numpy 1. conda-forge states these limits. This tells them to uv, as requirements of
+    /// the release, where the lock does not keep them. It adds no packages. Returns whether uv has to solve again.
+    fn add_unstated(&mut self, lock: &Lock, silent: &Silent) -> Result<bool> {
+        self.untold.clear();
+        if !conda_forge(&self.input.env.channels) {
+            return Ok(false);
+        }
+        let asked: Vec<&(PackageName, String)> = silent.keys().collect();
+        let mut found = Vec::new();
+        for (release, conda) in asked.iter().zip(self.outside.conda_releases(&asked)?) {
+            let Some(conda) = conda else { continue };
+            for &number in &silent[*release] {
+                let target = &self.input.targets[number];
+                let active = lock.active(&target.markers).map_err(bug)?;
+                for package in active.keys().map(|i| &lock.packages[*i]).filter(|p| p.name != release.0) {
+                    let Some(using) = package.version.as_ref() else { continue };
+                    let Some(limits) = conda_limits(&conda, target.subdir_name(), self.input.python, &package.name) else { continue };
+                    if Version::from_str(using).is_ok_and(|version| !limits.allow(&version)) {
+                        found.push(Unstated {
+                            release: (*release).clone(),
+                            child: package.name.clone(),
+                            limits,
+                            platform: target.uv_environment(),
+                            stated_by: conda.name.clone(),
+                            using: using.clone(),
+                        });
+                    }
+                }
+            }
+        }
+        if found.is_empty() {
+            return Ok(false);
+        }
+        if self.unstated_rounds == MAX_UNSTATED {
+            self.untold = found;
+            return Ok(false);
+        }
+        self.unstated_rounds += 1;
+        for limit in &found {
+            let stated = self.stated.entry(limit.release.clone()).or_insert_with(|| Stated { requires: Vec::new(), extras: BTreeSet::new() });
+            stated.requires.push(format!("{}{} ; {}", limit.child, limit.limits.text, limit.platform));
+        }
+        self.from_conda_forge.extend(found);
+        Ok(true)
     }
 
     fn correct(&mut self, misread: BTreeMap<(PackageName, String), Stated>) -> Result<()> {
@@ -922,7 +1114,7 @@ impl Search<'_> {
                 format!("after {MAX_CORRECTIONS} corrections uv still reads requirements of files for other platforms"),
                 list,
                 None,
-                "state versions of these packages in pixi.toml".into(),
+                "state versions of these packages in pixi.retread.toml".into(),
             ));
         }
         // The log of uv holds what it read.
@@ -1027,7 +1219,11 @@ impl Search<'_> {
     fn telling(&self, overrides: &Overrides) -> BTreeSet<String> {
         let mut out: BTreeSet<String> = below_texts(&self.below).into_iter().collect();
         out.extend(self.not_built.keys().map(|(name, version)| format!("{name} {version} from conda")));
-        out.extend(self.stated.keys().map(|(name, version)| format!("{name} {version} read from the file of this platform")));
+        let told = |release: &(PackageName, String)| self.from_conda_forge.iter().find(|limit| limit.release == *release);
+        out.extend(self.stated.keys().map(|release| match told(release) {
+            Some(limit) => format!("{} {} needs {}{}, says conda-forge", release.0, release.1, limit.child, limit.limits.text),
+            None => format!("{} {} read from the file of this platform", release.0, release.1),
+        }));
         out.extend(self.dropped_texts());
         let index = |name: &PackageName| self.input.named.get(name).map_or("", |named| named.index.as_str());
         out.extend(self.followed.iter().map(|name| format!("{name} from {}", index(name))));
@@ -1069,9 +1265,11 @@ impl Search<'_> {
         let below = below.map(|(name, passed)| limit(name, less_than(&passed.version), &passed.at));
         let nowhere = Location { file: String::new(), line: None };
         let unwanted = self.unwanted.keys().map(|name| limit(name, "<0".into(), &nowhere));
+        let unbuildable = self.unbuildable.iter().map(|(name, (version, _))| limit(name, format!("!={version}"), &nowhere));
+        let inherited = self.inherited.iter().map(|((name, _), text)| limit(name, text.clone(), &nowhere));
         Project {
             dependencies: self.input.own.iter().cloned().chain(added).collect(),
-            constraints: self.conda_limits().chain(below).chain(unwanted).collect(),
+            constraints: self.conda_limits().chain(below).chain(unwanted).chain(unbuildable).chain(inherited).collect(),
             overrides,
             held: self.input.held,
             ..self.empty_project()
@@ -1095,6 +1293,7 @@ impl Search<'_> {
             overrides: Overrides::default(),
             removed: Vec::new(),
             not_built: self.not_built.keys().cloned().collect(),
+            compiled: self.input.compiled,
             stated: self.stated.clone(),
             sources_ignored: self.input.named.keys().filter(|name| self.ignored(name)).cloned().collect(),
             held: &[],
@@ -1169,7 +1368,7 @@ impl Search<'_> {
         {
             None
         } else {
-            self.outside.conda_name(&key.0, &key.1)?
+            self.conda_package(&key.0, &key.1)?
         };
         if let Some(conda_name) = found {
             self.not_built.insert(key, conda_name);
@@ -1185,7 +1384,7 @@ impl Search<'_> {
             why,
             self.input.top(&name).next().map(|t| t.at.clone()),
             format!(
-                "require a version of `{name}` in pixi.toml that has a wheel on PyPI or that conda-forge has; \
+                "require a version of `{name}` in pixi.retread.toml that has a wheel on PyPI or that conda-forge has; \
                  conda-forge {} {version}",
                 if conda_forge(&self.input.env.channels) { "does not provide" } else { "is not among the channels, so it was not asked for" }
             ),
@@ -1319,7 +1518,7 @@ impl Search<'_> {
     // --- packages without a file ---
 
     /// Leaves out the packages of a conflict that no release provides for a platform, there and only there. uv's text
-    /// selects what to ask; the decision is uv's answer for that package alone. An entry of pixi.toml is never left out.
+    /// selects what to ask; the decision is uv's answer for that package alone. An entry of pixi.retread.toml is never left out.
     fn drop_without_file(&mut self, text: &[String]) -> Result<bool> {
         let mut found = false;
         for name in messages::without_files(text) {
@@ -1437,6 +1636,7 @@ impl Search<'_> {
     /// Selects the limits to drop next. False when nothing is left to try.
     fn choose(&mut self) -> bool {
         let mut conflicts = self.conflicts.clone();
+        conflicts.extend(self.unbuildable.values().map(|(_, limits)| limits.clone()));
         loop {
             let Some(dropped) = self.smallest(&conflicts) else {
                 return false;
@@ -1481,7 +1681,7 @@ impl Search<'_> {
         None
     }
 
-    /// Limits on a package that cannot stand in one override for all packages: one against pixi.toml, or two against each
+    /// Limits on a package that cannot stand in one override for all packages: one against pixi.retread.toml, or two against each
     /// other. uv need not be asked about these.
     fn clash(&self, name: &PackageName, dropped: &BTreeSet<Limit>) -> Option<BTreeSet<Limit>> {
         if self.is_scopable(name) {
@@ -1627,7 +1827,7 @@ impl Search<'_> {
             },
             marker,
             source,
-            // `finish` replaces the location of a package that pixi.toml does not name.
+            // `finish` replaces the location of a package that pixi.retread.toml does not name.
             at: top.first().map_or(Location { file: String::new(), line: None }, |t| t.at.clone()),
         }
     }
@@ -1833,7 +2033,7 @@ impl Search<'_> {
                 format!("cannot tell which versions `{}` asks for, so a dropped limit would go unnoticed", package.label()),
                 vec![format!("uv did not get to its requirements on {}", list.join(", "))],
                 None,
-                format!("state a version of `{}` in pixi.toml that uv can read", package.name),
+                format!("state a version of `{}` in pixi.retread.toml that uv can read", package.name),
             )
             .about(&package.name)
             .printed(text.clone()));
@@ -1922,28 +2122,46 @@ impl Search<'_> {
                 asked_by: asked_by.into_iter().collect(),
             });
         }
-        for ((name, version), error) in self.unbuilt.iter().filter(|((name, _), _)| !self.without_file.contains_key(name)) {
+        for ((name, version), error) in self.unbuilt.iter().filter(|((name, _), _)| !self.without_file.contains_key(name) && !self.unbuildable.contains_key(name)) {
             let Some(error) = error else { continue };
             let place = || Location { file: format!("https://pypi.org/project/{name}/{version}/"), line: None };
             decisions.insert(Decision::Skipped {
                 subject: format!("the test build of {name} {version}"),
-                reason: format!("it failed, and it stays because pixi.toml names it or conda has a package for it: {error}"),
+                reason: format!("it failed, and it stays because pixi.retread.toml names it or conda has a package for it: {error}"),
                 at: self.input.top(name).next().map_or_else(place, |t| t.at.clone()),
             });
         }
         for c in checked.iter().filter(|c| !c.honoured) {
             let limit = (c.child.clone(), c.declared.limits.text.clone());
             let stated = self.input.top(&c.child).map(|t| format!("{}: {}", place(&t.at), t.written));
+            let unbuilt = self.unbuildable.get(&c.child).map(|(version, _)| format!("{} {version} has only source, and it does not build", c.child));
             decisions.insert(Decision::Relaxed {
                 package: c.child.clone(),
                 asked_by: format!("{} {}", c.parent, c.parent_version).trim_end().to_string(),
                 asked: c.declared.limits.text.clone(),
                 using: c.using.clone(),
-                because: stated.chain(self.tried_without(Some(&limit))).collect(),
+                because: stated.chain(unbuilt).chain(self.tried_without(Some(&limit))).collect(),
             });
         }
 
-        for (name, version) in self.stated.keys() {
+        for limit in &self.from_conda_forge {
+            decisions.insert(Decision::KnownFact {
+                entry: format!("{} {} needs {}{}", limit.release.0, limit.release.1, limit.child, limit.limits.text),
+                reason: format!("PyPI does not say so; conda-forge states it for {}", limit.stated_by),
+            });
+        }
+        for limit in &self.untold {
+            decisions.insert(Decision::Relaxed {
+                package: limit.child.clone(),
+                asked_by: format!("{} {}", limit.release.0, limit.release.1),
+                asked: limit.limits.text.clone(),
+                using: limit.using.clone(),
+                because: vec![format!("only conda-forge states it, for {}, and {MAX_UNSTATED} other releases need it too", limit.stated_by)],
+            });
+        }
+
+        let told: BTreeSet<_> = self.from_conda_forge.iter().map(|limit| &limit.release).collect();
+        for (name, version) in self.stated.keys().filter(|release| !told.contains(release)) {
             let package = lock.packages.iter().find(|p| p.name == *name && p.version.as_ref() == Some(version));
             decisions.extend(package.map(|package| Decision::Skipped {
                 subject: format!("requirements of {name} {version} for other platforms"),
@@ -1996,11 +2214,12 @@ impl Search<'_> {
             conda,
             decisions: decisions.into_iter().collect(),
             stand_in: self.stand_in(&lock)?,
+            modules: self.modules(&lock)?,
             solves: self.solves,
         })
     }
 
-    /// The decision to record for a package from an index that neither pixi.toml nor detection nor a fact states. Then a
+    /// The decision to record for a package from an index that neither pixi.retread.toml nor detection nor a fact states. Then a
     /// dependency has named it.
     fn from_unstated_index(&self, package: &Package, version: &str) -> Option<Decision> {
         let index = package.source.registry.as_ref()?;
@@ -2018,6 +2237,15 @@ impl Search<'_> {
         })
     }
 
+    /// The conda-forge package of exactly this release, if it has a build for this Python on every system of the environment.
+    fn conda_package(&self, name: &PackageName, version: &str) -> Result<Option<String>> {
+        let Some(conda_name) = self.outside.conda_name(name, version)? else { return Ok(None) };
+        let release = self.outside.conda_releases(&[&(name.clone(), version.to_string())])?.pop().flatten();
+        let Some(release) = release.filter(|release| release.same) else { return Ok(None) };
+        let has = |target: &Target| release.builds.iter().any(|b| build_fits(b, target.subdir_name(), self.input.python));
+        Ok(self.input.targets.iter().all(has).then_some(conda_name))
+    }
+
     /// The conda package to use instead of a release that has to be built: always when the build failed, else only when that
     /// brings no second copy of a package in `from_pypi`.
     fn better_from_conda(&self, package: &Package, from_pypi: &BTreeSet<&PackageName>) -> Result<Option<String>> {
@@ -2028,7 +2256,7 @@ impl Search<'_> {
         let Some(version) = package.version.as_ref().filter(|_| only_source && conda_forge(&self.input.env.channels)) else {
             return Ok(None);
         };
-        let Some(conda_name) = self.outside.conda_name(&package.name, version)? else {
+        let Some(conda_name) = self.conda_package(&package.name, version)? else {
             return Ok(None);
         };
         let Some(dependencies) = self.outside.conda_dependencies(&conda_name, version)? else {
@@ -2072,7 +2300,7 @@ impl Search<'_> {
         Location { file, line: None }
     }
 
-    /// Whether an older release of this package may be selected instead: not of an exact version in pixi.toml or a known
+    /// Whether an older release of this package may be selected instead: not of an exact version in pixi.retread.toml or a known
     /// fact, and not of a file given by its address.
     fn replaceable(&self, package: &Package) -> bool {
         let exact = |s: &VersionSpecifier| matches!(s.operator(), Operator::Equal | Operator::ExactEqual);
@@ -2158,7 +2386,7 @@ impl Search<'_> {
                 format!("`{}` has no file for Python {major}.{minor} on platform `{}`", first.label(), target.name),
                 why(nothing),
                 place_of(first),
-                format!("require another version of `{}` in pixi.toml, or remove the platform from the environment", first.name),
+                format!("require another version of `{}` in pixi.retread.toml, or remove the platform from the environment", first.name),
             )
             .about(&first.name)
             .on(&target.name));
@@ -2170,7 +2398,7 @@ impl Search<'_> {
             format!("platform `{}` has glibc {}.{}, but {major}.{minor} is needed", target.name, target.glibc.0, target.glibc.1),
             why(old_glibc),
             place_of(first),
-            format!("set `glibc = \"{major}.{minor}\"` on platform `{}` in the `platforms` list of pixi.toml", target.name),
+            format!("set `glibc = \"{major}.{minor}\"` on platform `{}` in the `platforms` list of pixi.retread.toml", target.name),
         )
         .about(&first.name)
         .on(&target.name))
@@ -2219,7 +2447,7 @@ impl Search<'_> {
             why,
             involved.first().map(|t| t.at.clone()),
             match list.is_empty() {
-                true => "uv names no entry of pixi.toml; add an entry with a fitting version for a package it names".into(),
+                true => "uv names no entry of pixi.retread.toml; add an entry with a fitting version for a package it names".into(),
                 false => format!("change the version limit of one of these entries: {}", list.join(", ")),
             },
         )
@@ -2268,7 +2496,7 @@ impl Search<'_> {
                 })
                 .collect(),
             left.iter().find_map(|c| self.input.top(&c.child).next()).map(|t| t.at.clone()),
-            format!("state in [pypi-dependencies] of pixi.toml: {}", entries.join(", ")),
+            format!("state in [pypi-dependencies] of pixi.retread.toml: {}", entries.join(", ")),
         )
     }
 }
@@ -2311,6 +2539,36 @@ fn lost_extras(c: &Checked, overrides: &Overrides) -> bool {
 }
 
 type Dist = (PackageName, BTreeSet<String>, MarkerTree, Limits);
+
+/// Releases without any stated requirement, with the numbers of the targets they are installed on.
+type Silent = BTreeMap<(PackageName, String), Vec<usize>>;
+
+/// Whether a conda build can be installed on this system with this Python.
+fn build_fits(build: &CondaBuild, subdir: &str, python: (u64, u64)) -> bool {
+    // Builds ask for a minor release, so any patch release tells.
+    let ours = Version::new([python.0, python.1, 99]);
+    let allows = |spec: &str| limits::from_conda(spec).is_none_or(|limits| limits.contains(&ours));
+    let mut asked = build.asks.iter().filter_map(|a| a.strip_prefix("python_abi ").or(a.strip_prefix("python ")));
+    [subdir, "noarch"].contains(&build.subdir.as_str()) && asked.all(allows)
+}
+
+/// The limits on `child` that the newest builds of a conda-forge release for this system and Python state. None when they
+/// differ, because the file on PyPI can be like any of them.
+fn conda_limits(release: &CondaRelease, subdir: &str, python: (u64, u64), child: &PackageName) -> Option<Limits> {
+    let name_of = |ask: &str| ask.split_whitespace().next().map(PackageName::new);
+    let fits = |b: &&CondaBuild| build_fits(b, subdir, python);
+    let newest = release.builds.iter().filter(fits).map(|b| b.number).max()?;
+    let mut specs = release.builds.iter().filter(fits).filter(|b| b.number == newest).map(|b| b.asks.iter().find(|a| name_of(a).as_ref() == Some(child)));
+    let first = specs.next()??;
+    if specs.any(|other| other != Some(first)) {
+        return None;
+    }
+    let limits = limits::from_conda(first.split_once(' ')?.1)?;
+    // An upper limit of an earlier release is often lifted by a later one, a lower limit hardly ever.
+    let kept = limits.iter().filter(|s| release.same || matches!(s.operator(), Operator::GreaterThan | Operator::GreaterThanEqual));
+    let kept: Vec<VersionSpecifier> = kept.cloned().collect();
+    (!kept.is_empty()).then(|| Limits::from_specifiers(kept.into_iter().collect()))
+}
 
 /// The values of a field in the head of a METADATA text.
 fn field<'t>(metadata: &'t str, name: &str) -> impl Iterator<Item = &'t str> {

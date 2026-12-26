@@ -1,0 +1,93 @@
+[
+  {
+    "code": "no-file-for-platform",
+    "severity": "warning",
+    "environment": "default",
+    "package": "pyopengl-accelerate",
+    "platforms": [
+      "linux-64"
+    ],
+    "asked_by": [
+      "detection (https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt line 33)"
+    ],
+    "asked": null,
+    "using": null,
+    "at": null,
+    "message": "pyopengl-accelerate is left out for linux-64: 3.1.7 has only source, and it does not build: error: Failed to build `pyopengl-accelerate==3.1.7` cause: The build backend returned an error cause: Call to `setuptools.build_meta.build_wheel` failed (exit status: 1) [stdout] running bdist_wheel running build running build_py creating build/lib.linux-x86_64-cpython-312/OpenGL_accelerate copying OpenGL_accelerate/__init__.py -> build/lib.linux-x86_64-cpython-312/OpenGL_accelerate running build_ext Compiling src/wrapper.pyx because it changed. [1/1] Cythonizing src/wrapper.pyx",
+    "why": [],
+    "fix": "nothing if it is not needed there; to require it, name `pyopengl-accelerate` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "build-failed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "foundationpose",
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "pixi.retread.toml",
+      "line": 14
+    },
+    "message": "`foundationpose` is not installed, only its dependencies: it has no pyproject.toml, setup.cfg or setup.py; the projects in the same source are bundlesdf/mycuda",
+    "why": [],
+    "fix": "run its code from its own folder; to have `foundationpose` installed, give it a pyproject.toml with a [build-system] that builds it",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/Utils.py",
+      "line": 48
+    },
+    "message": "`mycpp`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/Utils.py",
+      "line": 908
+    },
+    "message": "`kaolin`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/util.py",
+      "line": 70
+    },
+    "message": "`glfw`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  }
+]

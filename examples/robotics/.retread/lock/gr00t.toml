@@ -1,0 +1,1584 @@
+# Written by retread. Do not edit; commit this file.
+schema = 14
+environment = "gr00t"
+input_key = "ad03784f55073db561f48aa956bbaa89e2b4fe73ae518c1c89bdaac4365128f2"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "ipdb"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/requirements.txt"
+line = 4
+
+[[additions.pypi]]
+name = "viser"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/envs/legged_base_task/legged_robot_base.py"
+line = 76
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchvision"
+extras = []
+specifier = "==0.22.0"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchaudio"
+extras = []
+specifier = "==2.7.0"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "read"
+subject = "project gr00t"
+what = "88 Python files, which provide gr00t"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/trl/callbacks/autoresume_callback.py"
+line = 16
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "other requirements files"
+reason = "only requirements.txt is used in full, and what the code imports from gr00t/rl/requirements.txt; add to pixi.retread.toml what else you need"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/requirements.txt"
+
+[[additions.decisions]]
+kind = "detected"
+package = "ipdb"
+reason = "imported as `ipdb`, and listed in gr00t/rl/requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/requirements.txt"
+line = 4
+
+[[additions.decisions]]
+kind = "local"
+module = "isaac_utils"
+file = "gr00t/rl/isaac_utils/__init__.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/envs/env_utils/command_generator.py"
+line = 6
+
+[[additions.decisions]]
+kind = "missing"
+module = "isaacgym"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/envs/base_task/loco_manip_base.py"
+line = 54
+
+[[additions.decisions]]
+kind = "missing"
+module = "legged_gym"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/utils/terrain.py"
+line = 7
+
+[[additions.decisions]]
+kind = "detected"
+package = "viser"
+reason = "imported as `viser`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/envs/legged_base_task/legged_robot_base.py"
+line = 76
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "userlib"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/trl/callbacks/autoresume_callback.py"
+line = 17
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu128 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchvision from https://download.pytorch.org/whl/cu128 ==0.22.0"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchaudio from https://download.pytorch.org/whl/cu128 ==2.7.0"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there"
+
+[resolution]
+stand_in = []
+conda_constraints = []
+solves = 2
+
+[[resolution.packages]]
+name = "absl-py"
+version = "2.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "accelerate"
+version = "1.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aioboto3"
+version = "15.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiobotocore"
+version = "2.24.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiodns"
+version = "3.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiofiles"
+version = "23.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiohappyeyeballs"
+version = "2.4.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiohttp"
+version = "3.11.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aioitertools"
+version = "0.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiosignal"
+version = "1.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-doc"
+version = "0.0.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-types"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "anyio"
+version = "4.14.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asteval"
+version = "1.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "async-timeout"
+version = "5.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "25.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "awscrt"
+version = "0.23.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "azure-core"
+version = "1.28.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "azure-identity"
+version = "1.13.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "azure-storage-blob"
+version = "12.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "boto3"
+version = "1.39.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "botocore"
+version = "1.39.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cffi"
+version = "2.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "chardet"
+version = "7.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.1.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cloudpickle"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "colorlog"
+version = "6.12.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "coverage"
+version = "7.4.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cryptography"
+version = "44.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "datasets"
+version = "5.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "decorator"
+version = "5.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dill"
+version = "0.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "docstring-parser"
+version = "0.18.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "einops"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "embreex"
+version = "4.4.0.post1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "2.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "farama-notifications"
+version = "0.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fastapi"
+version = "0.115.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "3.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flaky"
+version = "3.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flatbuffers"
+version = "26.12.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flatdict"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.55.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "frozenlist"
+version = "1.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2024.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitdb"
+version = "4.0.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitpython"
+version = "3.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gr00t"
+version = "0.1.0"
+
+[[resolution.packages]]
+name = "grpcio"
+version = "1.86.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gunicorn"
+version = "23.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gymnasium"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h11"
+version = "0.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h5py"
+version = "3.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hf-xet"
+version = "1.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hidapi"
+version = "0.14.0.post2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore"
+version = "1.0.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httptools"
+version = "0.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx"
+version = "0.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "huggingface-hub"
+version = "1.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hydra-core"
+version = "1.3.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna-ssl"
+version = "1.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio-ffmpeg"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-metadata"
+version = "10.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "iniconfig"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipdb"
+version = "0.13.13"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "9.10.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython-pygments-lexers"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "isaaclab"
+version = "2.3.2.post1"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-app"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-asset"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-benchmark"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-code-editor"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-core"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-cortex"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-example"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-kit"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-kit-sdk"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-physics"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-gui"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-kernel"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-replicator"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-rl"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot-motion"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot-setup"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-ros1"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-ros2"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-sensor"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-storage"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-template"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-test"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-utils"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isodate"
+version = "0.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jmespath"
+version = "1.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema"
+version = "4.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema-specifications"
+version = "2025.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "junitparser"
+version = "5.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.4.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-importer"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-loader"
+version = "0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "llvmlite"
+version = "0.42.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "loguru"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lxml"
+version = "6.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "manifold3d"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mapbox-earcut"
+version = "2.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown"
+version = "3.11.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "2.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.10.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ml-dtypes"
+version = "0.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "moviepy"
+version = "2.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "msal"
+version = "1.27.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "msal-extensions"
+version = "1.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "msgspec"
+version = "0.23.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "multidict"
+version = "6.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "multiprocess"
+version = "0.70.19"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "narwhals"
+version = "2.31.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.5.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nodeenv"
+version = "1.12.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numba"
+version = "0.59.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "1.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.8.3.14"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.8.57"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.8.61"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.8.57"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.7.1.26"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.3.3.41"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cufile-cu12"
+version = "1.13.0.11"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.9.55"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.7.2.55"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.5.7.53"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusparselt-cu12"
+version = "0.6.3"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.26.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.8.61"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.8.55"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "oauthlib"
+version = "3.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "omegaconf"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnx"
+version = "1.24.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnx-ir"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnxruntime"
+version = "1.32.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnxscript"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opencv-python"
+version = "4.11.0.86"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "orjson"
+version = "3.13.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "osqp"
+version = "0.6.7.post3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "23.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandas"
+version = "3.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "11.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pint"
+version = "0.20.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plotly"
+version = "7.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pluggy"
+version = "1.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plyfile"
+version = "1.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "portalocker"
+version = "2.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prettytable"
+version = "3.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "proglog"
+version = "0.1.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.53"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "propcache"
+version = "0.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "protobuf"
+version = "7.37.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "5.9.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyarrow"
+version = "25.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycares"
+version = "4.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycollada"
+version = "0.9.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycparser"
+version = "3.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "2.11.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-core"
+version = "2.33.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyglet"
+version = "1.5.31"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyjwt"
+version = "2.15.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyliblzfse"
+version = "0.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.0.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pypng"
+version = "0.20220715.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytest"
+version = "9.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytest-mock"
+version = "3.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "2.9.0.post0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dotenv"
+version = "1.2.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-multipart"
+version = "0.0.20"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytz"
+version = "2024.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyvers"
+version = "0.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "qdldl"
+version = "0.1.7.post5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "qrcode"
+version = "7.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "referencing"
+version = "0.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "regex"
+version = "2026.12.25"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.32.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests-oauthlib"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "15.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rpds-py"
+version = "2026.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rsl-rl-lib"
+version = "3.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rtree"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "s3transfer"
+version = "0.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "safetensors"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-image"
+version = "0.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.15.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sentry-sdk"
+version = "2.29.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools"
+version = "84.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shapely"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shellingham"
+version = "1.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shtab"
+version = "1.14.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "skrl"
+version = "2.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "smmap"
+version = "5.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stable-baselines3"
+version = "2.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "starlette"
+version = "0.45.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "svg-path"
+version = "7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.13.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard"
+version = "2.22.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard-data-server"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensordict"
+version = "0.14.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "termcolor"
+version = "3.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tifffile"
+version = "2026.3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tokenizers"
+version = "0.23.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "toml"
+version = "0.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.7.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "torchaudio"
+version = "2.7.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "torchvision"
+version = "0.22.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "tornado"
+version = "6.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "transformers"
+version = "5.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "4.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trl"
+version = "0.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typeguard"
+version = "4.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typer"
+version = "0.30.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.12.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspection"
+version = "0.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tyro"
+version = "0.9.17"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "uvicorn"
+version = "0.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "vhacdx"
+version = "0.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "viser"
+version = "0.2.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wandb"
+version = "0.26.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "warp-lang"
+version = "1.20.1"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "watchdog"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "websockets"
+version = "12.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wrapt"
+version = "1.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "xatlas"
+version = "0.0.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "xxhash"
+version = "4.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "yarl"
+version = "1.18.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "yourdfpy"
+version = "0.0.60"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.overrides]]
+name = "opencv-python-headless"
+extras = []
+specifier = "==4.11.0.86"
+marker = "python_version < '0'"
+
+[resolution.overrides.source.registry]
+
+[resolution.overrides.at]
+file = "https://pypi.org/simple/opencv-python-headless/"
+
+[[resolution.conda]]
+name = "antlr-python-runtime"
+spec = "==4.9.3"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/antlr4-python3-runtime/4.9.3/"
+
+[[resolution.conda]]
+name = "pyperclip"
+spec = "==1.8.0"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/pyperclip/1.8.0/"
+
+[[resolution.decisions]]
+kind = "skipped"
+subject = "requirements of isaacsim-core 5.1.0.0 for other platforms"
+reason = "its files differ in what they ask for; those of the file that is installed here are used"
+
+[resolution.decisions.at]
+file = "https://pypi.nvidia.com/isaacsim-core/"
+
+[[resolution.decisions]]
+kind = "dropped"
+package = "opencv-python-headless"
+reason = "it and opencv-python are variants of one release with the same files, and opencv-python stays because it has all code of the other one"
+platforms = ["isaac"]
+asked_by = ["isaacsim-core"]
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "antlr4-python3-runtime"
+version = "4.9.3"
+conda_name = "antlr-python-runtime"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "pyperclip"
+version = "1.8.0"
+conda_name = "pyperclip"
+
+[[resolution.decisions]]
+kind = "known-fact"
+entry = "pyarrow 26.0.0 needs numpy>=2.0,<3"
+reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.0"
+
+[[resolution.decisions]]
+kind = "known-fact"
+entry = "pyarrow 26.0.1 needs numpy>=2.0,<3"
+reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.1"
+
+[[resolution.decisions]]
+kind = "known-fact"
+entry = "pyarrow 27.0.0 needs numpy>=2.0"
+reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.1"

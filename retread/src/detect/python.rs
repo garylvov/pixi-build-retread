@@ -16,7 +16,7 @@ const PATCHES: std::ops::RangeInclusive<u64> = 0..=40;
 
 pub struct Python {
     pub standard_library: BTreeSet<&'static str>,
-    /// As written in pixi.toml.
+    /// As written in pixi.retread.toml.
     pub spec: String,
     /// Minor and patch of every Python 3 that the spec allows.
     versions: Vec<(u64, u64)>,
@@ -43,7 +43,7 @@ pub fn read(env: &Environment) -> Result<Python> {
             "the environment does not declare python".into(),
             vec!["import detection needs the Python version to know the standard library".into()],
             None,
-            "add `python = \"3.11.*\"` (your version) under [dependencies] in pixi.toml".into(),
+            "add `python = \"3.11.*\"` (your version) under [dependencies] in pixi.retread.toml".into(),
         ));
     };
     let problem = |why: String, fix: &str| {
@@ -145,7 +145,7 @@ mod tests {
             conda: vec![CondaRequirement {
                 name: "python".into(),
                 spec: spec.into(),
-                at: Location { file: "pixi.toml".into(), line: Some(1) },
+                at: Location { file: "pixi.retread.toml".into(), line: Some(1) },
             }],
             pypi: vec![],
             extra_indexes: vec![],

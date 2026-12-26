@@ -1,0 +1,16 @@
+# Written by retread. Do not edit; commit this folder.
+[project]
+name = "mmcv"
+version = "2.1.0"
+dependencies = []
+
+[project.optional-dependencies]
+all = []
+build = []
+optional = []
+tests = []
+
+[build-system]
+requires = []
+build-backend = "compile_project"
+backend-path = ["."]

@@ -1,7 +1,8 @@
 //! Requirement text and requirements files. Every line is used or becomes a note.
 use super::{
+    environment,
     imports::join,
-    tree::{Files, Note, folder_of},
+    tree::{Files, Note, child, folder_of},
 };
 use crate::types::{Code, Location, PackageName, Problem, Requirement, Result, Source};
 use pep508_rs::{Pep508Url, VersionOrUrl};
@@ -13,8 +14,14 @@ use std::{collections::BTreeSet, convert::Infallible, fmt, path::Path, str::From
 pub struct Requirements {
     pub entries: Vec<Requirement>,
     pub constraints: Vec<Requirement>,
+    /// Repositories without a package name, as pip allows. They have the name of the repository until its project is read.
+    pub unnamed: Vec<Requirement>,
     pub local: Vec<Local>,
     pub indexes: Vec<Index>,
+    /// Entries of environment.yml, whose names are conda's.
+    pub conda: Vec<CondaEntry>,
+    /// What an exported environment.yml lists. It is added when the code imports it.
+    pub offered: BTreeSet<PackageName>,
     pub notes: Vec<Note>,
     /// Every file that was read.
     pub files: BTreeSet<String>,
@@ -25,6 +32,14 @@ pub struct Requirements {
 pub struct Local {
     pub dir: String,
     pub extras: Vec<String>,
+    pub at: Location,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CondaEntry {
+    pub name: String,
+    /// In conda's syntax.
+    pub version: String,
     pub at: Location,
 }
 
@@ -105,13 +120,24 @@ fn has_secret(url: &str) -> bool {
 
 /// Reads `file` and everything it includes. `dir` is the project folder, `projects` are all project folders of the tree.
 pub fn read(files: &Files, file: &str, dir: &str, projects: &BTreeSet<String>) -> Result<Requirements> {
+    read_all(files, &[file], dir, projects)
+}
+
+/// Several files as one, requirements files and environment.yml.
+pub fn read_all(files: &Files, names: &[&str], dir: &str, projects: &BTreeSet<String>) -> Result<Requirements> {
     let mut reader = Reader { files, dir, projects, out: Requirements::default() };
-    reader.file(file, false)?;
+    for name in names {
+        if environment::is_environment_file(name) { reader.environment(name)? } else { reader.file(name, false)? }
+    }
     Ok(reader.out)
 }
 
 /// The files that `-r` and `-c` lines of `text` name, relative to the source tree.
 pub fn included(text: &str, file: &str) -> Vec<String> {
+    if environment::is_environment_file(file) {
+        let pip = environment::parse(text).map(|read| read.pip).unwrap_or_default();
+        return pip.iter().flat_map(|(line, _)| included(line, &child(folder_of(file), "requirements.txt"))).collect();
+    }
     logical_lines(text)
         .iter()
         .filter_map(|(_, line)| match option(line)? {
@@ -147,28 +173,67 @@ impl Reader<'_> {
             ));
         };
         for (number, line) in logical_lines(text) {
-            let at = Location { file: file.to_owned(), line: Some(number) };
-            match option(&line) {
-                Some(("-r" | "--requirement", target)) => self.include(target, constraint, &at)?,
-                Some(("-c" | "--constraint", target)) => self.include(target, true, &at)?,
-                Some(("-e" | "--editable", target)) => self.source(target, true, constraint, &at),
-                Some(("-i" | "--index-url" | "--extra-index-url", url)) => self.index(url, &at),
-                Some((name, _)) => self.note(name, "this requirements file option is not used", &at),
-                None => self.source(&line, false, constraint, &at),
+            self.line(&line, constraint, &Location { file: file.to_owned(), line: Some(number) })?;
+        }
+        Ok(())
+    }
+
+    fn line(&mut self, line: &str, constraint: bool, at: &Location) -> Result<()> {
+        match option(line) {
+            Some(("-r" | "--requirement", target)) => self.include(target, constraint, at)?,
+            Some(("-c" | "--constraint", target)) => self.include(target, true, at)?,
+            Some(("-e" | "--editable", target)) => self.source(target, true, constraint, at),
+            Some(("-i" | "--index-url" | "--extra-index-url", url)) => self.index(url, at),
+            Some((name, _)) => self.note(name, "this requirements file option is not used", at),
+            None => self.source(line, false, constraint, at),
+        }
+        Ok(())
+    }
+
+    fn environment(&mut self, file: &str) -> Result<()> {
+        self.out.files.insert(file.to_owned());
+        let at = |line| Location { file: file.to_owned(), line };
+        let text = self.files.texts.get(file).map(String::as_str).unwrap_or_default();
+        let read = match environment::parse(text) {
+            Ok(read) => read,
+            Err(why) => {
+                self.note(file, format!("it cannot be read, so only the imports tell what is needed: {why}"), &at(None));
+                return Ok(());
+            }
+        };
+        if !read.export {
+            for (entry, line) in &read.conda {
+                let spec = environment::spec(entry);
+                self.out.conda.push(CondaEntry { name: spec.name.to_lowercase(), version: spec.version, at: at(Some(*line)) });
+            }
+            return read.pip.iter().try_for_each(|(entry, line)| self.line(entry, false, &at(Some(*line))));
+        }
+        self.out.offered.extend(read.conda.iter().map(|(entry, _)| PackageName::new(environment::spec(entry).name)));
+        for (entry, line) in &read.pip {
+            match parse_requirement(entry, at(Some(*line))) {
+                Ok(r) if matches!(r.source, Source::Registry { .. }) => {
+                    self.out.offered.insert(r.name);
+                }
+                _ => self.line(entry, false, &at(Some(*line)))?,
             }
         }
+        let count = read.conda.len() + read.pip.len();
+        let reason = format!(
+            "it is an export of {count} installed packages, so the ones that the code imports are added, without the exported versions"
+        );
+        self.note(file, reason, &at(None));
         Ok(())
     }
 
     fn include(&mut self, target: &str, constraint: bool, at: &Location) -> Result<()> {
         if target.contains("://") {
-            self.note("requirements file", "it is included by URL, which is not followed; copy its entries to pixi.toml", at);
+            self.note("requirements file", "it is included by URL, which is not followed; copy its entries to pixi.retread.toml", at);
             return Ok(());
         }
         match join(folder_of(&at.file), target) {
             Some(file) => self.file(&file, constraint),
             None => {
-                self.note(target, "the included file is outside the source tree; copy its entries to pixi.toml", at);
+                self.note(target, "the included file is outside the source tree; copy its entries to pixi.retread.toml", at);
                 Ok(())
             }
         }
@@ -176,7 +241,7 @@ impl Reader<'_> {
 
     fn index(&mut self, url: &str, at: &Location) {
         if has_secret(url) {
-            self.note("package index", "its URL has credentials or a variable; add the index to pixi.toml", at);
+            self.note("package index", "its URL has credentials or a variable; add the index to pixi.retread.toml", at);
         } else if url.trim_end_matches('/') != "https://pypi.org/simple" {
             self.out.indexes.push(Index { url: url.to_owned(), at: at.clone() });
         }
@@ -199,7 +264,14 @@ impl Reader<'_> {
         let named = match before_url {
             Some(before) if !before.contains('@') => match url_name(text) {
                 Some(name) => format!("{name} @ {text}"),
-                None => return self.note("requirement by URL", "the URL does not state the package name; add it to pixi.toml", at),
+                None if repository_name(text).is_some() && !constraint => {
+                    let named = format!("{} @ {text}", repository_name(text).unwrap_or_default());
+                    return match parse_requirement(&named, at.clone()) {
+                        Ok(requirement) => self.out.unnamed.push(requirement),
+                        Err(why) => self.note("requirement by URL", why, at),
+                    };
+                }
+                None => return self.note("requirement by URL", "the URL does not state the package name; add it to pixi.retread.toml", at),
             },
             _ => text.to_owned(),
         };
@@ -221,7 +293,7 @@ impl Reader<'_> {
         let candidates = [join(self.dir, path), join(folder_of(&at.file), path)];
         match candidates.into_iter().flatten().find(|dir| self.projects.contains(dir)) {
             Some(dir) => self.out.local.push(Local { dir, extras, at: at.clone() }),
-            None => self.note(path, "this path is not a Python project in the same source; add it to pixi.toml", at),
+            None => self.note(path, "this path is not a Python project in the same source; add it to pixi.retread.toml", at),
         }
     }
 }
@@ -234,6 +306,14 @@ fn url_name(url: &str) -> Option<&str> {
         Some(egg) => egg.split('[').next(),
         None => address.rsplit('/').next()?.strip_suffix(".whl")?.split('-').next(),
     }
+}
+
+/// `dllogger` in `git+https://github.com/NVIDIA/dllogger.git@main`.
+fn repository_name(url: &str) -> Option<&str> {
+    let address = url.strip_prefix("git+")?.split(['#', ' ', ';']).next()?;
+    let last = address.rsplit('/').next()?.split('@').next()?;
+    let name = last.strip_suffix(".git").unwrap_or(last);
+    (!name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c))).then_some(name)
 }
 
 /// Splits an option line in its name and value: `-r a.txt`, `-ra.txt`, `--requirement=a.txt`.
@@ -328,6 +408,8 @@ mod tests {
     fn urls_become_sources() {
         let text = "git+https://github.com/a/b.git@v1#egg=b&subdirectory=py\n\
                     c @ git+ssh://git@github.com/a/c.git\nhttps://x.org/d-1.0-py3-none-any.whl\n";
+        let nameless = read_root(&[("requirements.txt", "git+https://github.com/NVIDIA/dllogger.git@v1\n")], &[""]).unwrap();
+        assert_eq!(nameless.unnamed[0].name.as_str(), "dllogger");
         let read = read_root(&[("requirements.txt", text)], &[""]).unwrap();
         let git = |url: &str, rev: Option<&str>, sub: Option<&str>| Source::Git {
             url: url.into(),

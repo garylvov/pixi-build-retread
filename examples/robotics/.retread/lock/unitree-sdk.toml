@@ -1,0 +1,176 @@
+# Written by retread. Do not edit; commit this file.
+schema = 14
+environment = "unitree-sdk"
+input_key = "1b107f078d499a1adc943ed5be2f4de01b89e8293b993461ba3eb44956df4502"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "pygame"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/unitree_sdk2py/utils/joystick.py"
+line = 5
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+CYCLONEDDS_HOME = "$CONDA_PREFIX"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project unitree-sdk2py"
+what = "248 Python files, which provide unitree_sdk2py"
+
+[additions.decisions.at]
+file = "https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/"
+
+[[additions.decisions]]
+kind = "detected"
+package = "pygame"
+reason = "imported as `pygame`"
+
+[additions.decisions.at]
+file = "https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/unitree_sdk2py/utils/joystick.py"
+line = 5
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in example"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of unitree_legged_const, user_data, wav"
+
+[additions.decisions.at]
+file = "https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/example"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in unitree_sdk2py/test"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of helloworld, test_api, unitree_go2_const"
+
+[additions.decisions.at]
+file = "https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/unitree_sdk2py/test"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "activation CYCLONEDDS_HOME=$CONDA_PREFIX"
+reason = "the Python binding finds the CycloneDDS C library through it"
+
+[resolution]
+stand_in = []
+overrides = []
+conda_constraints = []
+conda = []
+solves = 1
+
+[[resolution.packages]]
+name = "click"
+version = "8.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cyclonedds"
+version = "0.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "2.4.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opencv-python"
+version = "5.1.0.95"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygame"
+version = "2.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "15.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich-click"
+version = "1.9.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "unitree-sdk2py"
+version = "1.0.1"
+
+[[resolution.decisions]]
+kind = "skipped"
+subject = "the test build of cyclonedds 0.10.2"
+reason = "it failed, and it stays because pixi.retread.toml names it or conda has a package for it: error: Failed to build `cyclonedds==0.10.2` cause: The build backend returned an error cause: Call to `setuptools.build_meta.get_requires_for_build_wheel` failed (exit status: 1) [stdout] Could not locate cyclonedds. Try to set CYCLONEDDS_HOME or CMAKE_PREFIX_PATH [stderr] <path> FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command. warn( hint: Build failures usually indicate a problem with the package or the build environment"
+
+[resolution.decisions.at]
+file = "https://pypi.org/project/cyclonedds/0.10.2/"

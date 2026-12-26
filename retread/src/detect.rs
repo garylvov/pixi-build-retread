@@ -2,6 +2,7 @@
 //! uv reads the metadata of an installed project itself, so its declared dependencies are not repeated. Added are the
 //! entries of requirements.txt, imports whose distribution is known, and projects of the same source that are needed.
 mod build;
+mod environment;
 mod imports;
 mod metadata;
 mod modules;
@@ -10,16 +11,19 @@ mod requirements;
 mod tree;
 
 use crate::{
-    resolve::Given,
+    resolve::{Given, conda_names},
     store::Store,
-    types::{Additions, Code, Decision, Environment, Location, PackageName, Problem, Requirement, Resolution, Result, Source, Workspace},
+    tools::Tool,
+    types::{Additions, Code, Compiled, CondaRequirement, Decision, Environment, Location, PackageName, Problem, Requirement, Resolution, Result, Source, Workspace},
 };
 use imports::{Guard, join};
+use pep440_rs::{Version, VersionSpecifiers};
 use modules::{Modules, Names, Provider};
 use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
     path::{Component, Path, PathBuf},
+    str::FromStr,
 };
 use tree::{Import, Note, Project, Tree, exports};
 
@@ -41,6 +45,25 @@ struct Seed {
     /// A conda source can be a recipe without any Python project.
     conda: bool,
     at: Location,
+    /// The entry of a requirements file that names it. None when pixi.retread.toml does.
+    listed: Option<Listed>,
+}
+
+struct Listed {
+    requirement: Requirement,
+    reason: String,
+    /// Of a release, whose project files may only compute it.
+    version: Option<String>,
+    kind: Kind,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    Named,
+    /// The name is only that of the repository.
+    Unnamed,
+    /// The metadata of a project declares it, so uv installs it anyway. It counts only when its build needs the environment.
+    Declared,
 }
 
 struct Loaded {
@@ -55,6 +78,8 @@ struct Member<'a> {
     source: &'a Loaded,
     tree: &'a Tree,
     project: &'a Project,
+    /// That of the project, or of the entry that asks for it when the project files only compute it.
+    name: Option<PackageName>,
     extras: Vec<String>,
     editable: bool,
 }
@@ -75,25 +100,108 @@ struct Sibling<'a> {
 /// The constraints of one requirements file, each with whether it was applied.
 type Limits<'a> = BTreeMap<&'a PackageName, (&'a Requirement, bool)>;
 
-pub fn detect(ws: &Workspace, env: &Environment, store: &Store) -> Result<Additions> {
-    detect_with(ws, env, store, &|folder, python| build::error(store, &ws.root, folder, python))
+/// A package that is compiled from the repository of its project, at the tag of a release.
+pub struct Release {
+    /// With a git source.
+    requirement: Requirement,
+    version: String,
+}
+
+impl Release {
+    /// The newest release that `wanted` allows, a finished one if there is any. `tags` are those of its repository.
+    pub fn choose(wanted: &Requirement, tags: &[String]) -> Result<Self> {
+        let allowed = VersionSpecifiers::from_str(&wanted.specifier).unwrap_or_else(|_| VersionSpecifiers::empty());
+        let versions = tags.iter().filter_map(|tag| Some((Version::from_str(tag.strip_prefix('v')?).ok()?, tag)));
+        let newest = versions.filter(|(version, _)| allowed.contains(version)).max_by_key(|(version, _)| (!version.any_prerelease(), version.clone()));
+        let Source::Git { url, subdirectory, .. } = &wanted.source else { unreachable!("facts give the repository") };
+        let Some((version, tag)) = newest else {
+            let what = format!("{url} has no release of {} {}", wanted.name, wanted.specifier);
+            let fix = format!("state another version of torch, or the source of `{}`, in pixi.retread.toml", wanted.name);
+            return Err(Problem::new(Code::ReleaseUnknown, what, vec![], Some(wanted.at.clone()), fix).about(&wanted.name));
+        };
+        let source = Source::Git { url: url.clone(), rev: Some(tag.clone()), subdirectory: subdirectory.clone() };
+        Ok(Self { requirement: Requirement { source, specifier: String::new(), ..wanted.clone() }, version: version.to_string() })
+    }
+
+    fn seed(&self) -> Result<Seed> {
+        let r = &self.requirement;
+        let Source::Git { url, rev, subdirectory } = &r.source else { unreachable!("`choose` gives a repository") };
+        let reason = format!("release {} is compiled, because no build of it fits this torch, CUDA and Python", self.version);
+        Ok(Seed {
+            name: r.name.to_string(),
+            place: Place::Git { url: url.clone(), rev: rev.clone() },
+            dir: folder(subdirectory.as_deref().unwrap_or(""), &r.at)?,
+            extras: r.extras.clone(),
+            editable: false,
+            conda: false,
+            at: r.at.clone(),
+            listed: Some(Listed { requirement: r.clone(), reason, version: Some(self.version.clone()), kind: Kind::Named }),
+        })
+    }
+}
+
+pub fn detect(ws: &Workspace, env: &Environment, store: &Store, uv: &Tool, releases: &[Release]) -> Result<Additions> {
+    let names = conda_names(uv, store);
+    detect_with(ws, env, store, &|folder, python| build::error(store, &ws.root, folder, python), &names, releases)
 }
 
 /// Tells for a folder and a Python version why the project does not build.
 type Build<'a> = &'a dyn Fn(&Path, &str) -> Result<Option<String>>;
+/// The PyPI names in a conda package, none when it is no Python package. None when conda-forge does not have it.
+type CondaNames<'a> = &'a dyn Fn(&str) -> Result<Option<Vec<PackageName>>>;
 
-fn detect_with(ws: &Workspace, env: &Environment, store: &Store, build: Build) -> Result<Additions> {
-    let seeds = seeds(ws, env)?;
+fn detect_with(ws: &Workspace, env: &Environment, store: &Store, build: Build, conda_names: CondaNames, releases: &[Release]) -> Result<Additions> {
+    let mut seeds = seeds(ws, env)?;
     if seeds.is_empty() {
         return Ok(Additions::default());
     }
-    let python = python::read(env)?;
+    for release in releases {
+        seeds.push(release.seed()?);
+    }
     let table = &Modules::load()?;
+    let mut loaded = Vec::new();
+    loop {
+        loaded.extend(load_new(ws, store, table, &seeds, &loaded)?);
+        let top = Names {
+            pypi: env.pypi.iter().map(|r| r.name.clone()).collect(),
+            conda: env.conda.iter().map(|c| PackageName::new(&c.name)).collect(),
+        };
+        let known = seeds.iter().map(|seed| (seed.place.clone(), seed.dir.clone())).collect();
+        let mut detection = Detection {
+            root: &ws.root,
+            build,
+            conda_names,
+            env,
+            table,
+            python: python::read(env)?,
+            top,
+            excluded: BTreeSet::new(),
+            known,
+            found: Vec::new(),
+            versions: BTreeMap::new(),
+            out: Additions::default(),
+        };
+        let members = detection.members(&seeds, &loaded)?;
+        let scripts = detection.scripts(&members, &loaded);
+        detection.requirements_and_imports(&members, &scripts)?;
+        detection.declared_repositories(&members)?;
+        // A repository in a requirements file is read like one in pixi.retread.toml, and can change what was concluded without it.
+        if !detection.found.is_empty() {
+            seeds.extend(detection.found);
+            continue;
+        }
+        detection.compiled(&members)?;
+        return Ok(detection.out);
+    }
+}
+
+/// The sources of `seeds` that are not in `loaded` yet.
+fn load_new(ws: &Workspace, store: &Store, table: &Modules, seeds: &[Seed], loaded: &[Loaded]) -> Result<Vec<Loaded>> {
     let mut places: BTreeMap<&Place, &Location> = BTreeMap::new();
-    for seed in &seeds {
+    for seed in seeds.iter().filter(|seed| loaded.iter().all(|l| l.place != seed.place)) {
         places.entry(&seed.place).or_insert(&seed.at);
     }
-    let loaded = std::thread::scope(|scope| {
+    std::thread::scope(|scope| {
         let running: Vec<_> = places
             .into_iter()
             .map(|(place, at)| scope.spawn(move || load(ws, store, table, place, at)))
@@ -102,16 +210,7 @@ fn detect_with(ws: &Workspace, env: &Environment, store: &Store, build: Build) -
             .into_iter()
             .map(|thread| thread.join().unwrap_or_else(|panic| std::panic::resume_unwind(panic)))
             .collect::<Result<Vec<Loaded>>>()
-    })?;
-    let top = Names {
-        pypi: env.pypi.iter().map(|r| r.name.clone()).collect(),
-        conda: env.conda.iter().map(|c| PackageName::new(&c.name)).collect(),
-    };
-    let mut detection = Detection { root: &ws.root, build, env, table, python, top, excluded: BTreeSet::new(), out: Additions::default() };
-    let members = detection.members(&seeds, &loaded)?;
-    let scripts = detection.scripts(&members, &loaded);
-    detection.requirements_and_imports(&members, &scripts);
-    Ok(detection.out)
+    })
 }
 
 /// The source tree around a path dependency.
@@ -172,7 +271,7 @@ pub fn settle_missing(env: &Environment, additions: &mut Additions, resolution: 
     };
     additions.decisions.retain(|d| match d {
         Decision::Missing { module, .. } => {
-            [module.as_str(), top_level(module)].iter().all(|name| table.provider(name, &names) != Provider::Declared)
+            !resolution.modules.contains(module) && [module.as_str(), top_level(module)].iter().all(|name| table.provider(name, &names) != Provider::Declared)
         }
         _ => true,
     });
@@ -228,6 +327,7 @@ fn seeds(ws: &Workspace, env: &Environment) -> Result<Vec<Seed>> {
             editable,
             conda: false,
             at: r.at.clone(),
+            listed: None,
         });
     }
     for c in &env.conda {
@@ -249,6 +349,7 @@ fn seeds(ws: &Workspace, env: &Environment) -> Result<Vec<Seed>> {
             editable: false,
             conda: true,
             at: c.at.clone(),
+            listed: None,
         });
     }
     Ok(seeds)
@@ -446,12 +547,19 @@ fn top_level(module: &str) -> &str {
 struct Detection<'e> {
     root: &'e Path,
     build: Build<'e>,
+    conda_names: CondaNames<'e>,
     env: &'e Environment,
     table: &'e Modules,
     python: python::Python,
     top: Names,
     /// Imported modules of projects that the environment's Python cannot install. They are reported once.
     excluded: BTreeSet<String>,
+    /// The projects of the seeds.
+    known: BTreeSet<(Place, String)>,
+    /// Repositories in requirements files that are no seeds yet.
+    found: Vec<Seed>,
+    /// Of the releases.
+    versions: BTreeMap<PackageName, String>,
     out: Additions,
 }
 
@@ -473,20 +581,42 @@ impl Detection<'_> {
                 self.skip(seed.name.clone(), "it is a file, whose own metadata lists its dependencies", seed.at.clone());
                 continue;
             };
+            let project_at = || tree.projects.iter().find(|p| p.dir == seed.dir);
+            let declared = seed.listed.as_ref().is_some_and(|listed| listed.kind == Kind::Declared);
+            if declared && project_at().is_none_or(|project| self.build_needs(project).is_empty()) {
+                continue;
+            }
             if let Some(problem) = tree.broken.get(&seed.dir) {
                 return Err(source.problem(problem));
             }
-            match tree.projects.iter().find(|p| p.dir == seed.dir) {
+            if let Some(listed) = &seed.listed {
+                self.listed(seed, listed, source, tree, &mut queue)?;
+                continue;
+            }
+            let folder = tree.folders.iter().filter(|_| !seed.conda);
+            match tree.projects.iter().chain(folder).find(|p| p.dir == seed.dir) {
                 Some(project) => {
-                    if let (Place::Path(path), false, false) = (&source.place, seed.conda, project.states_build)
+                    if project.code_only {
+                        let package = PackageName::new(&seed.name);
+                        self.out.code_only.push(package.clone());
+                        let mut reason = "it has no pyproject.toml, setup.cfg or setup.py".to_owned();
+                        if !tree.projects.is_empty() {
+                            let dirs: Vec<&str> = tree.projects.iter().map(|p| p.dir.as_str()).collect();
+                            reason.push_str(&format!("; the projects in the same source are {}", dirs.join(", ")));
+                        }
+                        self.out.decisions.push(Decision::NotInstalled { package, reason, at: seed.at.clone() });
+                    }
+                    if let (Place::Path(path), false, false) = (&source.place, seed.conda, project.states_build || project.code_only)
                         && let Some(reason) = (self.build)(&self.root.join(within(path, &project.dir)), &self.python.minor())?
                     {
+                        let reason = format!("it states no build system and does not build: {reason}");
                         let package = PackageName::new(&seed.name);
                         self.out.not_installed.push(package.clone());
                         self.out.decisions.push(Decision::NotInstalled { package, reason, at: seed.at.clone() });
                     }
                     let (extras, editable) = (seed.extras.clone(), seed.editable);
-                    queue.push_back(Member { source, tree, project, extras, editable });
+                    let name = project.name.clone().or_else(|| (!project.code_only).then(|| PackageName::new(&seed.name)));
+                    queue.push_back(Member { source, tree, project, name, extras, editable });
                 }
                 None if seed.conda => {
                     self.skip(seed.name.clone(), "this conda source has no Python project to scan", seed.at.clone());
@@ -519,13 +649,79 @@ impl Detection<'_> {
         Ok(members)
     }
 
+    /// A repository that a requirements file names.
+    fn listed<'a>(&mut self, seed: &Seed, listed: &Listed, source: &'a Loaded, tree: &'a Tree, queue: &mut VecDeque<Member<'a>>) -> Result<()> {
+        let mut requirement = listed.requirement.clone();
+        let project = tree.projects.iter().find(|p| p.dir == seed.dir);
+        match project.and_then(|project| project.name.clone()) {
+            Some(name) => requirement.name = name,
+            None if listed.kind == Kind::Unnamed => {
+                let reason = "neither its line nor its project files state the package name literally; add it to pixi.retread.toml";
+                self.skip(seed.name.clone(), reason, seed.at.clone());
+                return Ok(());
+            }
+            None => {}
+        }
+        if self.table.is_declared(&requirement.name, &self.top) {
+            return Ok(());
+        }
+        if let Source::Git { rev, .. } = &mut requirement.source {
+            rev.clone_from(&source.commit);
+        }
+        if let Some(version) = &listed.version {
+            self.versions.insert(requirement.name.clone(), version.clone());
+        }
+        let name = Some(requirement.name.clone());
+        self.add(requirement, listed.reason.clone());
+        if let Some(project) = project {
+            queue.push_back(Member { source, tree, project, name, extras: seed.extras.clone(), editable: false });
+        }
+        Ok(())
+    }
+
+    /// The repositories that the metadata of the projects asks for. uv installs those, but it compiles them with a torch of its
+    /// own choice, or not at all.
+    fn declared_repositories(&mut self, members: &[Member]) -> Result<()> {
+        for member in members {
+            let mut wanted = member.declared();
+            wanted.retain(|r| r.marker.is_none() && !self.table.is_declared(&r.name, &self.top));
+            for r in wanted {
+                let by = member.name.as_ref().map_or(member.project.dir.as_str(), PackageName::as_str);
+                let reason = format!("{by} asks for it, and its build needs packages of the environment");
+                let r = Requirement { at: member.source.at(&r.at), ..r.clone() };
+                self.find(&r, &reason, Kind::Declared)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// Remembers a repository of a requirements file, so that it is read. False when it is known already.
+    fn find(&mut self, requirement: &Requirement, reason: &str, kind: Kind) -> Result<bool> {
+        let Source::Git { url, rev, subdirectory } = &requirement.source else { return Ok(false) };
+        let (place, dir) = (Place::Git { url: url.clone(), rev: rev.clone() }, folder(subdirectory.as_deref().unwrap_or(""), &requirement.at)?);
+        if !self.known.insert((place.clone(), dir.clone())) {
+            return Ok(false);
+        }
+        self.found.push(Seed {
+            name: requirement.name.to_string(),
+            place,
+            dir,
+            extras: requirement.extras.clone(),
+            editable: false,
+            conda: false,
+            at: requirement.at.clone(),
+            listed: Some(Listed { requirement: requirement.clone(), reason: reason.to_owned(), version: None, kind }),
+        });
+        Ok(true)
+    }
+
     fn siblings<'a>(&mut self, member: &Member<'a>, queue: &mut VecDeque<Member<'a>>) -> Result<()> {
         for Sibling { project, extras, why, at, marker, module } in member.siblings(self) {
             let at = member.source.at(&at);
             let Some(name) = &project.name else {
                 self.skip(
                     format!("project `{}`", project.dir),
-                    "it is needed, but its files do not state its name literally; add it to pixi.toml",
+                    "it is needed, but its files do not state its name literally; add it to pixi.retread.toml",
                     at,
                 );
                 continue;
@@ -553,12 +749,12 @@ impl Detection<'_> {
                     ));
                 }
             }
-            // A project that cannot load here is of no use: Isaac Lab, for example, is only there when pixi.toml names it.
+            // A project that cannot load here is of no use: Isaac Lab, for example, is only there when pixi.retread.toml names it.
             if let Some(module) = &module
                 && let Some(needs) = self.cannot_load(project, module)
             {
                 if self.excluded.insert(module.clone()) {
-                    let reason = format!("`{module}` is imported, but its project in the same source cannot load here: it needs `{needs}`, which pixi.toml does not name for this environment");
+                    let reason = format!("`{module}` is imported, but its project in the same source cannot load here: it needs `{needs}`, which pixi.retread.toml does not name for this environment");
                     self.skip(name.to_string(), reason, at);
                 }
                 continue;
@@ -570,13 +766,14 @@ impl Detection<'_> {
                 if self.excluded.contains(module) {
                     continue;
                 }
-                if build::has_native_code(&folder)
+                if self.build_needs(project).is_empty()
+                    && build::has_native_code(&folder)
                     && let Some(error) = (self.build)(&folder, &self.python.minor())?
                 {
                     self.excluded.insert(module.clone());
                     let reason = format!("it is imported, and its project `{name}` in the same source does not build, so it is left out: {error}");
                     let folder = within(path, &project.dir);
-                    let fix = format!("make `{}` build and add `{name}` to pixi.toml, or ignore this if you do not need it here", folder.display());
+                    let fix = format!("make `{}` build and add `{name}` to pixi.retread.toml, or ignore this if you do not need it here", folder.display());
                     self.out.decisions.push(Decision::Missing { module: module.clone(), reason, fix, at });
                     continue;
                 }
@@ -599,9 +796,103 @@ impl Detection<'_> {
             };
             self.add(requirement, format!("{why} {} and part of the same source", shown_project(member.project)));
             let (source, tree, editable) = (member.source, member.tree, member.editable);
-            queue.push_back(Member { source, tree, project, extras, editable });
+            queue.push_back(Member { source, tree, project, name: Some(name.clone()), extras, editable });
         }
         Ok(())
+    }
+
+    /// The modules that the build of `project` imports and does not get by itself.
+    fn build_needs(&self, project: &Project) -> Vec<String> {
+        const BUILD_TOOLS: [&str; 5] = ["setuptools", "distutils", "_distutils_hack", "pkg_resources", "wheel"];
+        let own = Names { pypi: project.build_requires.iter().map(|r| r.name.clone()).collect(), conda: BTreeSet::new() };
+        let missing = |module: &&String| {
+            !BUILD_TOOLS.contains(&module.as_str())
+                && !self.python.standard_library.contains(module.as_str())
+                // Compiled with another torch than that of the environment, it does not load.
+                && (*module == "torch" || self.table.provider(module, &own) != Provider::Declared)
+        };
+        project.build_imports.iter().filter(missing).cloned().collect()
+    }
+
+    /// The projects that have to be compiled with the packages of the environment, and what their builds need there.
+    fn compiled(&mut self, members: &[Member]) -> Result<()> {
+        for member in members {
+            let project = member.project;
+            let needs = self.build_needs(project);
+            let at = member.source.folder(&within(Path::new(&project.dir), "setup.py").to_string_lossy());
+            let Some(name) = member.name.clone().filter(|name| !needs.is_empty() && !self.out.not_installed.contains(name)) else { continue };
+            let mut packages = Vec::new();
+            for module in &needs {
+                let mut names = self.top.clone();
+                names.pypi.extend(self.out.pypi.iter().map(|r| r.name.clone()));
+                match self.table.provider(module, &names) {
+                    Provider::Known(package) => {
+                        packages.push(package.to_string());
+                        self.add_registry(package, String::new(), format!("the build of {name} imports it"), &at);
+                    }
+                    Provider::Declared => packages.push(module.clone()),
+                    Provider::Choice(_) | Provider::Unknown => {
+                        let reason = format!("the build of {name} imports it, and no package of the environment provides it");
+                        let fix = "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml".to_owned();
+                        self.out.decisions.push(Decision::Missing { module: module.clone(), reason, fix, at: at.clone() });
+                    }
+                }
+            }
+            for tool in &project.build_requires {
+                // `facts` chooses setuptools for all of them.
+                if tool.name.as_str() != "setuptools" && !self.table.is_declared(&tool.name, &self.top) {
+                    self.add_registry(tool.name.clone(), tool.specifier.clone(), format!("the build of {name} needs it"), &at);
+                }
+            }
+            if !self.table.is_declared(&PackageName::new("wheel"), &self.top) {
+                self.add_registry(PackageName::new("wheel"), String::new(), format!("the build of {name} needs it"), &at);
+            }
+            let (source, digest) = match &member.source.place {
+                Place::Path(path) => {
+                    let path = within(path, &project.dir);
+                    let digest = source_key(&self.root.join(&path))?;
+                    (Source::Path { path, editable: false }, Some(digest))
+                }
+                Place::Git { url, .. } => {
+                    let subdirectory = (!project.dir.is_empty()).then(|| project.dir.clone());
+                    (Source::Git { url: url.clone(), rev: member.source.commit.clone(), subdirectory }, None)
+                }
+            };
+            self.out.decisions.push(Decision::Compiled { package: name.clone(), needs: packages.clone(), at: at.clone() });
+            // The requirement of a listed repository has the place of its line, that of a neighbour the place of the import.
+            let in_a_list = |file: &str| tree::is_requirements_file(file) || environment::is_environment_file(file);
+            let listed = |r: &Requirement| r.name == name && in_a_list(&r.at.file);
+            let named = self.top.pypi.contains(&name) || self.out.pypi.iter().any(listed) || members.iter().any(|other| other.declared().iter().any(|r| r.name == name));
+            let old_standard = project.old_standard.as_ref().filter(|_| project.builds_cuda && packages.iter().any(|package| package == "torch"));
+            if let Some(flag) = old_standard {
+                self.out.decisions.push(Decision::Skipped {
+                    subject: format!("{flag} of {name}"),
+                    reason: "the headers of torch need C++17, so nvcc gets -std=c++17".into(),
+                    at: at.clone(),
+                });
+            }
+            let version = self.versions.get(&name).or(project.version.as_ref()).cloned().unwrap_or_else(|| "0".into());
+            self.out.compiled.push(Compiled {
+                name,
+                version,
+                source,
+                dependencies: project.dependencies.iter().map(pep508).collect(),
+                extras: project.extras.iter().map(|(extra, list)| (extra.clone(), list.iter().map(pep508).collect())).collect(),
+                needs: packages,
+                cuda: project.builds_cuda,
+                headers: project.system_headers.iter().cloned().collect(),
+                newer_standard: old_standard.is_some(),
+                optional: if named { Vec::new() } else { project.exported.iter().cloned().collect() },
+                digest,
+                at,
+            });
+        }
+        Ok(())
+    }
+
+    fn add_registry(&mut self, name: PackageName, specifier: String, reason: String, at: &Location) {
+        let source = Source::Registry { index: None };
+        self.add(Requirement { name, extras: vec![], specifier, marker: None, source, at: at.clone() }, reason);
     }
 
     /// A module that `project` needs as soon as `module` is imported, and that only the user can choose to have.
@@ -622,8 +913,12 @@ impl Detection<'_> {
             let here = members.iter().filter(|m| m.source.place == source.place);
             let exported: BTreeSet<&str> = here.flat_map(|m| m.project.exported.iter().map(String::as_str)).collect();
             let uses = |i: &Import| i.guard == Guard::Required && exports(&exported, &i.module, i.part.as_deref());
-            let (used, unused): (Vec<_>, Vec<_>) = tree.scripts.iter().partition(|script| script.imports.iter().any(uses));
-            out.extend(used.into_iter().map(|project| Member { source, tree, project, extras: vec![], editable: false }));
+            // The files of a used folder are read with it.
+            let in_folder = |script: &&Project| {
+                members.iter().any(|m| m.source.place == source.place && m.project.code_only && Path::new(&script.dir).starts_with(&m.project.dir))
+            };
+            let (used, unused): (Vec<_>, Vec<_>) = tree.scripts.iter().filter(|script| !in_folder(script)).partition(|script| script.imports.iter().any(uses));
+            out.extend(used.into_iter().map(|project| Member { source, tree, project, name: project.name.clone(), extras: vec![], editable: false }));
             if let Some(first) = unused.first() {
                 let imports = unused.iter().flat_map(|script| &script.imports).filter(|i| i.guard == Guard::Required);
                 let modules: BTreeSet<String> = imports
@@ -632,7 +927,7 @@ impl Detection<'_> {
                     .collect();
                 let files: Vec<&str> = unused.iter().map(|script| script.dir.as_str()).collect();
                 let reason = format!(
-                    "{} Python files outside every project import none of the projects used here; add to pixi.toml what you need \
+                    "{} Python files outside every project import none of the projects used here; add to pixi.retread.toml what you need \
                      of {} for {}",
                     unused.len(),
                     modules.into_iter().collect::<Vec<_>>().join(", "),
@@ -647,6 +942,10 @@ impl Detection<'_> {
     fn whole_trees(&mut self, members: &[Member], loaded: &[Loaded]) {
         for source in loaded {
             let Some(tree) = &source.tree else { continue };
+            // A repository that was read only to see how it builds.
+            if matches!(source.place, Place::Git { .. }) && members.iter().all(|m| m.source.place != source.place) {
+                continue;
+            }
             for note in &tree.notes {
                 self.note(source, note);
             }
@@ -657,7 +956,7 @@ impl Detection<'_> {
                 .collect();
             if !unused.is_empty() {
                 let list = unused.join(", ");
-                let reason = format!("nothing that is installed needs them; add to pixi.toml what you want of {list}");
+                let reason = format!("nothing that is installed needs them; add to pixi.retread.toml what you want of {list}");
                 self.skip("other projects in the same source", reason, source.folder(""));
             }
         }
@@ -692,13 +991,13 @@ impl Detection<'_> {
         self.out.decisions.push(Decision::Detected { package: requirement.name, reason, at: requirement.at });
     }
 
-    fn requirements_and_imports(&mut self, members: &[Member], scripts: &[Member]) {
+    fn requirements_and_imports(&mut self, members: &[Member], scripts: &[Member]) -> Result<()> {
         let mut names = self.top.clone();
         let mut installed: BTreeSet<&str> = BTreeSet::new();
         let mut declared: BTreeMap<&PackageName, (&Member, &Requirement)> = BTreeMap::new();
         for member in members {
-            names.pypi.extend(member.project.name.clone());
-            if member.project.name.as_ref().is_none_or(|name| !self.out.not_installed.contains(name)) {
+            names.pypi.extend(member.name.clone());
+            if member.name.as_ref().is_none_or(|name| !self.out.not_installed.contains(name)) {
                 installed.extend(member.project.exported.iter().map(String::as_str));
             }
             for r in member.declared() {
@@ -717,7 +1016,7 @@ impl Detection<'_> {
             }
             let mut limits: Limits =
                 member.project.requirements.constraints.iter().map(|c| (&c.name, (c, false))).collect();
-            self.requirements_file(member, members, &declared, &mut names, &mut limits);
+            self.requirements_file(member, members, &declared, &mut names, &mut limits)?;
             all_limits.push(limits);
         }
         for (member, mut limits) in members.iter().zip(all_limits) {
@@ -730,6 +1029,7 @@ impl Detection<'_> {
             }
             self.imports(script, &installed, &mut names, &mut Limits::new());
         }
+        Ok(())
     }
 
     fn read(&mut self, member: &Member, kind: &str) {
@@ -754,6 +1054,53 @@ impl Detection<'_> {
         self.out.decisions.push(Decision::Read { subject, what, at: member.source.folder(&project.dir) });
     }
 
+    /// The entries of environment.yml that are Python packages, as PyPI knows them. The other ones are added for conda.
+    fn conda_entries(&mut self, member: &Member, names: &mut Names) -> Result<Vec<Requirement>> {
+        let mut out = Vec::new();
+        for entry in &member.project.requirements.conda {
+            let at = member.source.at(&entry.at);
+            let shown = format!("{} {}", entry.name, entry.version);
+            let top = |conda: &CondaRequirement| conda.name == entry.name;
+            if self.env.conda.iter().chain(&self.out.conda).any(top) {
+                if entry.name == "python" && entry.version != "*" {
+                    self.skip(shown, "pixi.retread.toml states the Python version", at);
+                }
+                continue;
+            }
+            if matches!(entry.name.as_str(), "python" | "pip") {
+                continue;
+            }
+            if matches!(entry.name.as_str(), "cudatoolkit" | "pytorch-cuda") {
+                self.skip(shown, "the packages of PyPI bring CUDA themselves", at);
+                continue;
+            }
+            match (self.conda_names)(&entry.name)?.as_deref() {
+                Some([name, ..]) => {
+                    let specifier = environment::to_pypi(&entry.version);
+                    if specifier.is_none() {
+                        self.skip(shown, "PyPI has no syntax for this version, so any is allowed", at.clone());
+                    }
+                    let source = Source::Registry { index: None };
+                    let specifier = specifier.unwrap_or_default();
+                    // `at` stays relative to the source, as in the other entries.
+                    out.push(Requirement { name: name.clone(), extras: vec![], specifier, marker: None, source, at: entry.at.clone() });
+                }
+                Some([]) => {
+                    names.conda.insert(PackageName::new(&entry.name));
+                    let package = PackageName::new(&entry.name);
+                    self.out.conda.push(CondaRequirement { name: entry.name.clone(), spec: entry.version.clone(), at: at.clone() });
+                    self.out.decisions.push(Decision::Detected { package, reason: "listed in environment.yml".into(), at });
+                }
+                None => {
+                    let reason = "environment.yml asks for it, and conda-forge does not have it".to_owned();
+                    let fix = format!("add the channel that has it to `channels`, and `{} = \"*\"` under [dependencies]", entry.name);
+                    self.out.decisions.push(Decision::Unavailable { package: entry.name.clone(), reason, fix, at });
+                }
+            }
+        }
+        Ok(out)
+    }
+
     fn requirements_file(
         &mut self,
         member: &Member,
@@ -761,14 +1108,15 @@ impl Detection<'_> {
         declared: &BTreeMap<&PackageName, (&Member, &Requirement)>,
         names: &mut Names,
         limits: &mut Limits,
-    ) {
+    ) -> Result<()> {
+        let from_conda = self.conda_entries(member, names)?;
         let file = &member.project.requirements;
         let indexes: String = file.indexes.iter().map(|i| format!("; its index {} is added too", i.url)).collect();
         let mut added = false;
-        for r in &file.entries {
+        for r in from_conda.iter().chain(&file.entries) {
             let at = member.source.at(&r.at);
             // The top level wins, and a project of the same source is already added.
-            let is_member = members.iter().any(|m| m.project.name.as_ref() == Some(&r.name));
+            let is_member = members.iter().any(|m| m.name.as_ref() == Some(&r.name));
             if is_member || self.table.is_declared(&r.name, &self.top) {
                 continue;
             }
@@ -783,8 +1131,20 @@ impl Detection<'_> {
             let mut r = Requirement { at, ..r.clone() };
             limit(&mut r, limits);
             names.pypi.insert(r.name.clone());
-            self.add(r, format!("listed in requirements.txt{indexes}"));
+            let from = r.at.file.rsplit('/').next().unwrap_or_default().to_owned();
+            let reason = format!("listed in {from}{indexes}");
             added = true;
+            if matches!(r.source, Source::Git { .. }) {
+                // `listed` adds it once the repository was read.
+                self.find(&r, &reason, Kind::Named)?;
+                continue;
+            }
+            self.add(r, reason);
+        }
+        for r in &file.unnamed {
+            let r = Requirement { at: member.source.at(&r.at), ..r.clone() };
+            let from = r.at.file.rsplit('/').next().unwrap_or_default().to_owned();
+            self.find(&r, &format!("listed in {from}"), Kind::Unnamed)?;
         }
         for index in &file.indexes {
             let same = |known: &String| known.trim_end_matches('/') == index.url.trim_end_matches('/');
@@ -796,11 +1156,12 @@ impl Detection<'_> {
             } else {
                 self.skip(
                     format!("package index {}", index.url),
-                    "no package of this requirements file is added; if you need the index, add it to extra-index-urls in pixi.toml",
+                    "no package of this requirements file is added; if you need the index, add it to extra-index-urls in pixi.retread.toml",
                     member.source.at(&index.at),
                 );
             }
         }
+        Ok(())
     }
 
     fn imports(&mut self, member: &Member, installed: &BTreeSet<&str>, names: &mut Names, limits: &mut Limits) {
@@ -844,13 +1205,23 @@ impl Detection<'_> {
         }
         for (&(module, _), import) in &needed {
             let at = member.source.at(&import.at);
-            let provider = self.table.provider(module, names);
+            let mut provider = self.table.provider(module, names);
+            let offered = &member.project.requirements.offered;
+            let same_name = PackageName::new(module);
+            let exported = match &provider {
+                Provider::Choice(list) => list.iter().map(|name| PackageName::new(name)).find(|name| offered.contains(name)),
+                Provider::Unknown if import.local.is_none() => Some(same_name).filter(|name| offered.contains(name)),
+                _ => None,
+            };
+            if let Some(name) = exported {
+                provider = Provider::Known(name);
+            }
             if provider == Provider::Declared {
                 // An import before this one added the same distribution.
                 continue;
             }
             if let Some(extra) = member.other_extra(module, self.table) {
-                let reason = format!("it belongs to the extra `{extra}`, which is not requested; request it in pixi.toml if you need it");
+                let reason = format!("it belongs to the extra `{extra}`, which is not requested; request it in pixi.retread.toml if you need it");
                 self.skip(module, reason, at);
                 continue;
             }
@@ -858,6 +1229,19 @@ impl Detection<'_> {
                 Some(local) => format!(". This source has {} too, so it can also be that one", local.file),
                 None => String::new(),
             };
+            let listed = |r: &&Requirement| matches!(r.source, Source::Registry { .. }) && match &provider {
+                Provider::Choice(list) => list.iter().any(|name| PackageName::new(name) == r.name),
+                Provider::Unknown => import.local.is_none() && PackageName::new(top_level(module)) == r.name,
+                Provider::Known(_) | Provider::Declared => false,
+            };
+            if let Some(r) = member.project.unread.iter().find(listed) {
+                let reason = format!("imported as `{module}`, and listed in {}", r.at.file);
+                let mut r = Requirement { at: member.source.at(&r.at), ..r.clone() };
+                limit(&mut r, limits);
+                names.pypi.insert(r.name.clone());
+                self.add(r, reason);
+                continue;
+            }
             let write = match provider {
                 Provider::Known(name) => {
                     let mut r = Requirement {
@@ -882,18 +1266,18 @@ impl Detection<'_> {
                 Provider::Declared | Provider::Unknown => "`<the package that provides it> = \"*\"`".to_owned(),
             };
             let reason = format!("it is imported, but no package of the environment provides it{hint}");
-            let fix = format!("write {write} under [pypi-dependencies] in pixi.toml");
+            let fix = format!("write {write} under [pypi-dependencies] in pixi.retread.toml");
             self.out.decisions.push(Decision::Missing { module: shown_module(import), reason, fix, at });
         }
         for (key, import) in &optional {
             if !needed.contains_key(key) {
-                let reason = "it is an optional import; add its package to pixi.toml if you need it";
+                let reason = "it is an optional import; add its package to pixi.retread.toml if you need it";
                 self.skip(shown_module(import), reason, member.source.at(&import.at));
             }
         }
         for (folder, modules) in side {
             let list = modules.into_iter().collect::<Vec<_>>().join(", ");
-            let reason = format!("this is not part of the installed project; add to pixi.toml what you need of {list}");
+            let reason = format!("this is not part of the installed project; add to pixi.retread.toml what you need of {list}");
             self.skip(format!("imports in {folder}"), reason, member.source.folder(folder));
         }
     }
@@ -907,7 +1291,7 @@ impl Detection<'_> {
         }
         for (file, list) in files {
             let list = list.join(", ");
-            let reason = format!("they limit packages that detection does not add; add to pixi.toml what you need of {list}");
+            let reason = format!("they limit packages that detection does not add; add to pixi.retread.toml what you need of {list}");
             self.skip("constraints", reason, member.source.folder(file));
         }
     }
@@ -931,6 +1315,27 @@ fn and(a: &str, b: &str) -> String {
     }
 }
 
+/// `name[extras]specifier ; marker`, or with where it comes from.
+fn pep508(r: &Requirement) -> String {
+    let mut out = r.name.to_string();
+    if !r.extras.is_empty() {
+        out.push_str(&format!("[{}]", r.extras.join(",")));
+    }
+    match &r.source {
+        Source::Registry { .. } => out.push_str(&r.specifier),
+        Source::Url { url } => out.push_str(&format!(" @ {url}")),
+        Source::Git { url, rev, subdirectory } => {
+            out.push_str(&format!(" @ git+{}", url.strip_prefix("git+").unwrap_or(url)));
+            out.extend(rev.iter().map(|rev| format!("@{rev}")));
+            out.extend(subdirectory.iter().map(|folder| format!("#subdirectory={folder}")));
+        }
+        // Metadata cannot say it; the environment has an entry for it.
+        Source::Path { .. } => {}
+    }
+    out.extend(r.marker.iter().map(|marker| format!(" ; {marker}")));
+    out
+}
+
 fn shown(r: &Requirement) -> String {
     match &r.source {
         Source::Registry { .. } => format!("{}{}", r.name, r.specifier),
@@ -940,7 +1345,11 @@ fn shown(r: &Requirement) -> String {
 }
 
 fn shown_project(project: &Project) -> &str {
-    project.name.as_ref().map_or(project.dir.as_str(), PackageName::as_str)
+    match &project.name {
+        Some(name) => name.as_str(),
+        None if project.dir.is_empty() => "the code of the repository",
+        None => &project.dir,
+    }
 }
 
 fn no_project(seed: &Seed, source: &Loaded, tree: &Tree) -> Box<Problem> {

@@ -43,12 +43,24 @@ fn child_environment() -> BTreeMap<String, OsString> {
         .iter()
         .filter_map(|name| Some((name.to_string(), std::env::var_os(name)?)))
         .collect();
-    all.insert("GIT_CONFIG_COUNT".into(), GIT_CONFIG.len().to_string().into());
-    for (index, (key, value)) in GIT_CONFIG.iter().enumerate() {
+    all.extend(git_environment(0));
+    all
+}
+
+/// The variables that give git `GIT_CONFIG`, after `given` settings that it gets this way already.
+fn git_environment(given: usize) -> BTreeMap<String, OsString> {
+    let mut all = BTreeMap::from([("GIT_CONFIG_COUNT".into(), (given + GIT_CONFIG.len()).to_string().into())]);
+    for (index, (key, value)) in (given..).zip(GIT_CONFIG) {
         all.insert(format!("GIT_CONFIG_KEY_{index}"), key.into());
         all.insert(format!("GIT_CONFIG_VALUE_{index}"), value.into());
     }
     all
+}
+
+/// For an installation, which keeps the user's variables.
+pub fn added_git_environment() -> BTreeMap<String, OsString> {
+    let given = std::env::var("GIT_CONFIG_COUNT").ok().and_then(|count| count.parse().ok());
+    git_environment(given.unwrap_or(0))
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -133,6 +145,11 @@ impl Store {
         let key = sha256_hex(&["git-checkout", CHECKOUT_VERSION, url, &commit]);
         let path = self.cached("git", &key, |dir| git::fetch(url, &commit, dir))?;
         Ok(Checkout { path, commit })
+    }
+
+    /// The names of all tags of a repository.
+    pub fn tags(&self, url: &str) -> Result<Vec<String>> {
+        git::tags(url)
     }
 
     /// Returns the directory for `kind`/`key`, filling it with `build` if nobody has yet.

@@ -10,7 +10,7 @@ Usage: python test_environment.py WORKSPACE ENVIRONMENT OUT.json
    not work in it are named.
 4. If there is an NVIDIA GPU, the driver interfaces that installed packages use are tried in this Python: CUDA, Vulkan, OptiX and
    EGL. If a package uses CUDA, it has to work.
-What a package does with them is not known here. For that, pixi.toml can have a task `smoke` or `smoke-gpu`.
+What a package does with them is not known here. For that, pixi.retread.toml can have a task `smoke` or `smoke-gpu`.
 Own projects are the distributions installed from a folder of WORKSPACE. Runs on Python 3.10, so without tomllib.
 """
 import ast, concurrent.futures, ctypes, importlib.metadata, importlib.util, json, os, pathlib, re, signal, subprocess, sys, tempfile
@@ -107,7 +107,19 @@ def libraries():
 
 
 def load(module):
-    return error_of(f"import {module}")
+    """None, or why it cannot be imported. A package can count on another one to have loaded a library: such a pair is right."""
+    error = error_of(f"import {module}")
+    library = re.search(r"ImportError: ([\w.+-]+): cannot open shared object file", error or "")
+    for owner in owners_of(library.group(1)) if library else ():
+        if not error_of(f"import {owner}; import {module}"):
+            return None
+    return error
+
+
+def owners_of(library):
+    """The top-level modules of the distributions that bring a library."""
+    with_it = {dist.metadata["Name"] for dist in importlib.metadata.distributions() if any(file.name == library for file in dist.files or [])}
+    return sorted(name for name, owners in importlib.metadata.packages_distributions().items() if with_it & set(owners) and name.isidentifier())
 
 
 def error_of(code):

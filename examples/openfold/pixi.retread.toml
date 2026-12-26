@@ -1,0 +1,23 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# Its setup.py imports torch and compiles CUDA code. Its environment.yml mixes conda-forge, bioconda, PyPI, a git repository and
+# flash-attn, which PyPI has only as source. It asks for torch 2.5; what is written here wins.
+
+[workspace]
+channels = ["conda-forge", "bioconda"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.11.*"
+# Programs from bioconda. retread only looks for packages on conda-forge by itself.
+hmmer = "*"
+hhsuite = "*"
+kalign2 = "*"
+
+[pypi-dependencies]
+openfold = { git = "https://github.com/aqlaboratory/openfold", rev = "be2ec1841f16c966c65ae0e7599ebbadc725757d" }
+torch = "==2.7.0"
+
+[tasks]
+smoke = "python -c 'import torch, attn_core_inplace_cuda, flash_attn'"
+# deepspeed, which the model imports, does not load without a GPU.
+smoke-gpu = "python -c 'import torch, flash_attn_2_cuda, openfold.model.model; print(torch.ones(9).cuda().sum())'"

@@ -1,9 +1,10 @@
 //! The known facts of `facts.toml`, applied to one environment. A top-level entry always wins: a fact that it
 //! contradicts is recorded as a decision, or is a `Problem` when the entry cannot meet a security minimum.
 //! A PyPI addition with the name of a top-level entry supplies a source.
-//! It carries a version only where that entry states none; otherwise its specifier is empty.
+//! It carries a version only where that entry states none, or where the version names a build of the stated one; otherwise its
+//! specifier is empty.
 
-use std::{str::FromStr, sync::LazyLock};
+use std::{collections::{BTreeMap, BTreeSet}, str::FromStr, sync::LazyLock};
 
 use pep440_rs::{Version, VersionSpecifiers};
 use serde::Deserialize;
@@ -14,7 +15,7 @@ use crate::types::{
 };
 
 /// Part of the input key of every lock. Raise it whenever `facts.toml` or the rules here change a result.
-pub const VERSION: &str = "3";
+pub const VERSION: &str = "9";
 /// Equal to `facts.toml`; a test checks it.
 pub const MINIMUM_PIXI: &str = "0.86.0";
 /// Equal to `facts.toml`; a test checks it.
@@ -29,7 +30,10 @@ static FACTS: LazyLock<Facts> = LazyLock::new(|| {
 struct Facts {
     minimum: Minimums,
     torch: Torch,
-    pytorch3d: Pytorch3d,
+    torch_builds: TorchBuilds,
+    pairs_with_torch: Vec<PairsWithTorch>,
+    needs_conda: Vec<NeedsConda>,
+    compiler: BTreeMap<String, Floor>,
     activation: Vec<Activation>,
 }
 
@@ -86,20 +90,48 @@ struct TorchRelease {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Pytorch3d {
+struct TorchBuilds {
     index: String,
     reason: String,
     #[serde(rename = "source")]
     _source: String,
-    build: Vec<Pytorch3dBuild>,
+    packages: Vec<String>,
+    from_source: Vec<FromSource>,
 }
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Pytorch3dBuild {
-    torch: String,
-    cuda: String,
+struct FromSource {
+    package: String,
+    repository: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PairsWithTorch {
+    package: String,
+    reason: String,
+    #[serde(rename = "source")]
+    _source: String,
+    fits: Vec<Fits>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NeedsConda {
+    package: String,
+    conda: String,
     version: String,
+    reason: String,
+    #[serde(rename = "source")]
+    _source: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Fits {
+    torch: String,
+    versions: String,
 }
 
 #[derive(Deserialize)]
@@ -113,22 +145,59 @@ struct Activation {
     _source: String,
 }
 
-/// The facts for one environment, as additions. `found` is what detection adds; it is not repeated here.
-/// torchvision and torchaudio that uv selected from another index than torch. PyPI has them for one CUDA version only, and a
-/// package that asks for them does not say which. They are the same versions from the index of torch.
-pub fn companions(additions: &Additions, selected: &[LockedPackage]) -> Additions {
+/// What has to change so that the selected packages fit the selected torch: a version that works with it, torchvision and torchaudio
+/// of the same release and from the same index, and the conda packages whose libraries a selected package loads. PyPI has
+/// torchvision and torchaudio for one CUDA version only, and a package that asks for them can mean those of another torch.
+pub fn companions(env: &Environment, additions: &Additions, selected: &[LockedPackage]) -> Additions {
     let mut out = Additions::default();
+    for pair in &FACTS.pairs_with_torch {
+        let version = |name: &str| Version::from_str(&selected.iter().find(|p| p.name.as_str() == name)?.version).ok();
+        let (Some(torch), Some(ours)) = (version("torch"), version(&pair.package)) else { continue };
+        let allows = |limits: &str, version: &Version| VersionSpecifiers::from_str(limits).is_ok_and(|limits| limits.contains(version));
+        // A torch that the table does not know, such as an older one, proves nothing.
+        let Some(fits) = pair.fits.iter().find(|fits| allows(&fits.torch, &torch)) else { continue };
+        let name = PackageName::new(&pair.package);
+        // Once is enough: a limit of pixi.retread.toml can win against it.
+        if allows(&fits.versions, &ours) || additions.pypi.iter().any(|r| r.name == name && r.at == at()) {
+            continue;
+        }
+        out.pypi.push(Requirement {
+            name,
+            extras: Vec::new(),
+            specifier: fits.versions.clone(),
+            marker: None,
+            source: Source::Registry { index: None },
+            at: at(),
+        });
+        out.decisions.push(Decision::KnownFact { entry: format!("{} {}", pair.package, fits.versions), reason: format!("{}; this is for torch {torch}", pair.reason) });
+    }
+    for need in &FACTS.needs_conda {
+        let has_it = env.conda.iter().chain(&additions.conda).any(|c| c.name == need.conda);
+        if has_it || !selected.iter().any(|p| p.name.as_str() == need.package) {
+            continue;
+        }
+        out.conda.push(CondaRequirement { name: need.conda.clone(), spec: need.version.clone(), at: at() });
+        out.decisions.push(Decision::KnownFact { entry: format!("{} {}", need.conda, need.version), reason: need.reason.clone() });
+    }
     let index_of = |name: &str| selected.iter().find(|p| p.name.as_str() == name);
     let Some(index) = index_of("torch").and_then(|torch| torch.index.as_ref()) else { return out };
     if !index.starts_with(FACTS.torch.index_base.as_str()) {
         return out;
     }
-    for name in ["torchvision", "torchaudio"] {
-        let Some(package) = index_of(name).filter(|p| p.index.as_ref().is_some_and(|theirs| theirs != index)) else { continue };
-        if additions.pypi.iter().any(|r| r.name == package.name) {
+    let public = |version: &str| version.split('+').next().unwrap_or_default().to_owned();
+    let torch = index_of("torch").map(|torch| public(&torch.version)).unwrap_or_default();
+    let release = FACTS.torch.release.iter().find(|release| release.torch == torch);
+    let pairs = [("torchvision", release.and_then(|r| r.torchvision.as_ref())), ("torchaudio", release.and_then(|r| r.torchaudio.as_ref()))];
+    for (name, paired) in pairs {
+        let Some(package) = index_of(name).filter(|p| p.index.is_some()) else { continue };
+        if env.pypi.iter().chain(&additions.pypi).any(|r| r.name == package.name) {
             continue;
         }
-        let version = package.version.split('+').next().unwrap_or(&package.version);
+        let selected = public(&package.version);
+        let version = paired.unwrap_or(&selected);
+        if package.index.as_ref() == Some(index) && *version == selected {
+            continue;
+        }
         out.pypi.push(Requirement {
             name: package.name.clone(),
             extras: Vec::new(),
@@ -145,25 +214,68 @@ pub fn companions(additions: &Additions, selected: &[LockedPackage]) -> Addition
     out
 }
 
-pub fn apply(env: &Environment, found: &Additions) -> Result<Additions> {
+/// The facts for one environment, as additions. `found` is what detection adds; it is not repeated here. `files` gives the names
+/// of the files on a page of an index.
+pub fn apply(env: &Environment, found: &Additions, files: &dyn Fn(&str) -> Result<Vec<String>>) -> Result<Additions> {
+    Ok(applied(env, found, files)?.out)
+}
+
+/// The packages in `found` that have to be compiled from their repository, because nobody built a file that fits. Each still has
+/// its version limit, and no revision.
+pub fn from_source(env: &Environment, found: &Additions, files: &dyn Fn(&str) -> Result<Vec<String>>) -> Result<Vec<Requirement>> {
+    Ok(applied(env, found, files)?.from_source)
+}
+
+fn applied<'a>(env: &'a Environment, found: &'a Additions, files: &'a dyn Fn(&str) -> Result<Vec<String>>) -> Result<Apply<'a>> {
     let mut apply = Apply {
         facts: &FACTS,
         env,
         found,
+        files,
         out: Additions::default(),
+        from_source: Vec::new(),
+        torch_cuda: None,
     };
     apply.python()?;
     apply.floors()?;
     apply.torch()?;
+    apply.compilers()?;
     apply.activation();
-    Ok(apply.out)
+    Ok(apply)
 }
 
 struct Apply<'a> {
     facts: &'static Facts,
     env: &'a Environment,
     found: &'a Additions,
+    files: &'a dyn Fn(&str) -> Result<Vec<String>>,
     out: Additions,
+    from_source: Vec<Requirement>,
+    /// The CUDA version of the chosen torch, `12.8`.
+    torch_cuda: Option<String>,
+}
+
+/// A file such as `pytorch3d-0.7.9+d9839a9pt2.10.0cu128-cp312-cp312-linux_x86_64.whl`.
+struct Build {
+    version: Version,
+    torch: String,
+    cuda: String,
+}
+
+impl Build {
+    /// None when it is for another Python or system.
+    fn read(file: &str, python: (u64, u64)) -> Option<Self> {
+        let tag = format!("cp{}{}", python.0, python.1);
+        let named = file.strip_suffix("-linux_x86_64.whl")?.strip_suffix(&format!("-{tag}-{tag}"))?;
+        let version = named.split_once('-')?.1;
+        let (torch, cuda) = version.split_once('+')?.1.split_once("pt")?.1.split_once("cu")?;
+        Some(Self { version: Version::from_str(version).ok()?, torch: torch.into(), cuda: format!("cu{cuda}") })
+    }
+
+    /// The version that the project itself gave, for a message.
+    fn public(&self) -> String {
+        self.version.to_string().split('+').next().unwrap_or_default().to_owned()
+    }
 }
 
 fn at() -> Location {
@@ -247,7 +359,7 @@ impl<'a> Apply<'a> {
             }
             Some(theirs) if theirs != value => self.note(
                 format!("activation {name}={value}"),
-                &format!("not applied: pixi.toml sets {name} to {theirs}, which wins"),
+                &format!("not applied: pixi.retread.toml sets {name} to {theirs}, which wins"),
             ),
             Some(_) => {}
         }
@@ -391,7 +503,7 @@ impl<'a> Apply<'a> {
         Some((major, parts.next().and_then(|m| m.parse().ok())))
     }
 
-    /// CUDA index, companion versions and pytorch3d builds for a torch that PyPI would otherwise choose.
+    /// CUDA index, companion versions and builds of other packages for a torch that PyPI would otherwise choose.
     fn torch(&mut self) -> Result<()> {
         let all: &'static Facts = self.facts;
         let torch = &all.torch;
@@ -441,6 +553,7 @@ impl<'a> Apply<'a> {
             return skip(format!("no PyTorch index of torch {} fits this CUDA", release.torch));
         };
         let index = format!("{}{cuda}", torch.index_base);
+        self.torch_cuda = cuda.strip_prefix("cu").and_then(|v| v.split_at_checked(v.len() - 1)).map(|(major, minor)| format!("{major}.{minor}"));
         let companions = [
             ("torch", Some(&release.torch)),
             ("torchvision", release.torchvision.as_ref()),
@@ -472,49 +585,90 @@ impl<'a> Apply<'a> {
                 &format!("{}{chosen}", torch.reason),
             );
         }
-        self.pytorch3d(&release.torch, cuda)
+        self.torch_builds(&release.torch, cuda)
     }
 
-    fn pytorch3d(&mut self, torch: &str, cuda: &str) -> Result<()> {
+    /// Files built for the chosen torch, CUDA and Python, for packages that PyPI has no such files of.
+    fn torch_builds(&mut self, torch: &str, cuda: &str) -> Result<()> {
         let all: &'static Facts = self.facts;
-        let facts = &all.pytorch3d;
-        let Some(entry) = self.pypi("pytorch3d") else {
-            return Ok(());
+        let facts = &all.torch_builds;
+        // The resolver explains what is wrong with any other `python` entry.
+        let Some(python) = self.top_conda("python").and_then(|python| crate::resolve::python_minor(&python.spec)) else { return Ok(()) };
+        for name in facts.packages.iter().chain(facts.from_source.iter().map(|row| &row.package)) {
+            let Some(entry) = self.pypi(name) else { continue };
+            // An entry with a source, or with the full version of a build, is already a choice.
+            if !matches!(entry.source, Source::Registry { index: None }) {
+                continue;
+            }
+            let files = (self.files)(&format!("{}/{name}/", facts.index))?;
+            let builds: Vec<Build> = files.iter().filter_map(|file| Build::read(file, python)).collect();
+            let fits = |build: &&Build| build.torch == torch && build.cuda == cuda;
+            let allowed = VersionSpecifiers::from_str(&entry.specifier).unwrap_or_else(|_| VersionSpecifiers::empty());
+            let chosen = builds.iter().filter(fits).filter(|build| allowed.contains(&build.version)).max_by(|a, b| a.version.cmp(&b.version));
+            let Some(build) = chosen else {
+                let has: BTreeSet<String> = builds.iter().map(|build| format!("torch {} {} (version {})", build.torch, build.cuda, build.public())).collect();
+                let what = format!("no build of {name} {} for torch {torch}, {cuda} and Python {}.{}", entry.specifier, python.0, python.1);
+                let source = facts.from_source.iter().find(|row| row.package == *name);
+                if let Some(row) = source {
+                    if self.top_pypi(name).is_none() {
+                        let source = Source::Git { url: row.repository.clone(), rev: None, subdirectory: None };
+                        self.from_source.push(Requirement { source, ..entry.clone() });
+                        continue;
+                    }
+                    let why = vec!["its source on PyPI is built before torch is installed, which fails or leaves the compiled code out".into()];
+                    let fix = format!("compile a release with the torch of the environment: write `{name} = {{ git = \"{}\", tag = \"v<version>\" }}`", row.repository);
+                    return Err(Problem::new(Code::ReleaseUnknown, what, why, Some(entry.at.clone()), fix).about(&entry.name));
+                }
+                let mut why = vec![format!("{name}: {}", facts.reason), format!("{} has these for this Python:", facts.index)];
+                why.extend(has);
+                let fix = format!("state a torch and CUDA version from this list, or give `{name}` your own source, such as its git repository");
+                return Err(Problem::new(Code::ReleaseUnknown, what, why, Some(entry.at.clone()), fix).about(&entry.name));
+            };
+            let specifier = format!("=={}", build.version);
+            self.push_pypi(name, &specifier, Source::Registry { index: Some(facts.index.clone()) });
+            self.note(
+                format!("{name} from {} {specifier}", facts.index),
+                &format!("{}; this is the one for torch {torch}, {cuda} and Python {}.{}", facts.reason, python.0, python.1),
+            );
+        }
+        Ok(())
+    }
+
+    /// What `compile` needs. An entry of pixi.retread.toml for the same compiler wins.
+    fn compilers(&mut self) -> Result<()> {
+        let facts: &'static Facts = self.facts;
+        let Some(first) = self.found.compiled.first() else { return Ok(()) };
+        let mut systems: Vec<&str> = self.env.platforms.iter().map(|p| p.subdir.as_str()).collect();
+        systems.dedup();
+        let [system] = systems.as_slice() else {
+            let what = format!("`{}` has to be compiled, and the environment `{}` is for several systems", first.name, self.env.name);
+            let fix = "give the environment a feature with `platforms` of one system".into();
+            return Err(Problem::new(Code::PlatformUnsupported, what, vec![], Some(first.at.clone()), fix).about(&first.name));
         };
-        if !matches!(entry.source, Source::Registry { index: None }) {
+        for (name, others) in [("setuptools", &[] as &[&str]), ("gxx", &["cxx-compiler", "gxx", "gxx_impl"])] {
+            let Floor { version, reason, .. } = &facts.compiler[name];
+            let conda = if others.is_empty() { name.to_string() } else { format!("{name}_{system}") };
+            let stated = |n: &str| self.top_conda(n).is_some() || self.top_pypi(n).is_some();
+            if !stated(&conda) && !others.iter().any(|n| stated(n)) {
+                self.push_conda(&conda, version);
+                self.note(format!("{conda} {version}"), reason);
+            }
+        }
+        let Some(first) = self.found.compiled.iter().find(|c| c.cuda) else { return Ok(()) };
+        let nvcc = format!("cuda-nvcc_{system}");
+        if [nvcc.as_str(), "cuda-nvcc", "cuda-toolkit", "cuda"].iter().any(|n| self.top_conda(n).is_some()) {
             return Ok(());
         }
-        // A stated limit stays the only one; without one the build for this torch and CUDA is chosen.
-        let (specifier, reason) = if entry.specifier.is_empty() {
-            let build = facts
-                .build
-                .iter()
-                .find(|b| b.torch == torch && b.cuda == cuda);
-            let Some(build) = build else {
-                return Err(Problem::new(
-                    Code::ReleaseUnknown,
-                    format!("no known pytorch3d build for torch {torch} and {cuda}"),
-                    vec![facts.reason.clone()],
-                    Some(entry.at.clone()),
-                    format!(
-                        "write the build, for example `pytorch3d = \"==<version>+pt{torch}{cuda}\"`, or give your own source"
-                    ),
-                )
-                .about(&entry.name));
-            };
-            let reason = format!("{}; this is the build for torch {torch} and {cuda}", facts.reason);
-            (format!("=={}", build.version), reason)
-        } else {
-            (String::new(), facts.reason.clone())
+        let Some(cuda) = self.torch_cuda.clone() else {
+            let what = format!("`{}` compiles CUDA code, and the CUDA version of torch is not known", first.name);
+            let known: Vec<&str> = facts.torch.release.iter().map(|r| r.torch.as_str()).collect();
+            let why = vec![format!("the CUDA version is known for torch {}", known.join(", "))];
+            let fix = format!("state one of these as `torch = \"==...\"` and `cuda` in `platforms`, or `{nvcc}` under [dependencies]");
+            return Err(Problem::new(Code::ReleaseUnknown, what, why, Some(first.at.clone()), fix).about(&first.name));
         };
-        let source = Source::Registry {
-            index: Some(facts.index.clone()),
-        };
-        self.push_pypi("pytorch3d", &specifier, source);
-        self.note(
-            format!("pytorch3d from {} {specifier}", facts.index),
-            &reason,
-        );
+        self.push_conda(&nvcc, &format!("{cuda}.*"));
+        self.note(format!("{nvcc} {cuda}.*"), "the CUDA version of the chosen torch, for the projects that are compiled against it");
+        self.set_variable("CUDA_HOME", "$CONDA_PREFIX", "the build of torch extensions looks for nvcc there");
         Ok(())
     }
 
@@ -628,11 +782,84 @@ mod tests {
         };
         let (cu128, pypi) = ("https://download.pytorch.org/whl/cu128", "https://pypi.org/simple");
         let selected = [package("torch", "2.7.0+cu128", cu128), package("torchaudio", "2.7.0", pypi), package("torchvision", "0.22.0+cu128", cu128)];
-        let found = companions(&Additions::default(), &selected);
+        let env = environment("", "numpy", "");
+        let found = companions(&env, &Additions::default(), &selected);
         let list: Vec<_> = found.pypi.iter().map(|r| (r.name.as_str(), r.specifier.as_str(), &r.source)).collect();
         assert_eq!(list, [("torchaudio", "==2.7.0", &Source::Registry { index: Some(cu128.into()) })]);
-        assert!(companions(&found, &selected).pypi.is_empty(), "asked for once");
-        assert!(companions(&Additions::default(), &[package("torch", "2.7.0", pypi), package("torchaudio", "2.7.0", pypi)]).pypi.is_empty());
+        assert!(companions(&env, &found, &selected).pypi.is_empty(), "asked for once");
+        // Seen with BEHAVIOR-1K: Isaac Sim pins the torchvision of another torch.
+        let pinned = [package("torch", "2.7.0+cu128", cu128), package("torchvision", "0.26.0+cu128", cu128)];
+        assert_eq!(companions(&env, &Additions::default(), &pinned).pypi[0].specifier, "==0.22.0");
+        assert!(companions(&env, &Additions::default(), &[package("torch", "2.7.0", pypi), package("torchaudio", "2.7.0", pypi)]).pypi.is_empty());
+    }
+
+    /// Seen with openpi: torch 2.7.1 with torchcodec 1.0.0.
+    #[test]
+    fn a_version_that_fits_the_selected_torch_is_asked_for_once() {
+        let package = |name: &str, version: &str| LockedPackage { name: PackageName::new(name), version: version.into(), index: None };
+        let env = environment("", "numpy", "");
+        let asked = |torch: &str, codec: &str| {
+            let found = companions(&env, &Additions::default(), &[package("torch", torch), package("torchcodec", codec)]);
+            found.pypi.first().map(|r| r.specifier.clone())
+        };
+        assert_eq!(asked("2.7.1", "1.0.0").as_deref(), Some(">=0.3,<0.6"));
+        assert_eq!(asked("2.10.0+cu128", "0.10.0"), None);
+        assert_eq!(asked("2.12.0", "0.11.0").as_deref(), Some(">=0.12"));
+        assert_eq!(asked("2.1.0", "1.0.0"), None);
+        let selected = [package("torch", "2.7.1"), package("torchcodec", "1.0.0")];
+        let found = companions(&env, &Additions::default(), &selected);
+        assert_eq!(found.conda[0].name, "ffmpeg", "its libraries are not in the wheel");
+        let again = companions(&env, &found, &selected);
+        assert!(again.pypi.is_empty() && again.conda.is_empty());
+    }
+
+    fn environment(torch: &str, package: &str, specifier: &str) -> Environment {
+        let plain = |name: &str, specifier: &str| Requirement {
+            name: PackageName::new(name),
+            extras: Vec::new(),
+            specifier: specifier.into(),
+            marker: None,
+            source: Source::Registry { index: None },
+            at: at(),
+        };
+        let platform = crate::types::Platform { name: "linux-64".into(), subdir: "linux-64".into(), virtual_packages: BTreeMap::from([("cuda".into(), "12".into())]) };
+        Environment {
+            name: "a".into(),
+            features: Vec::new(),
+            channels: vec!["conda-forge".into()],
+            platforms: vec![platform],
+            conda: vec![CondaRequirement { name: "python".into(), spec: "3.12.*".into(), at: at() }],
+            pypi: vec![plain("torch", torch), plain(package, specifier)],
+            extra_indexes: Vec::new(),
+            activation: BTreeMap::new(),
+        }
+    }
+
+    #[test]
+    fn a_build_for_this_torch_cuda_and_python_is_chosen() {
+        // From the page of pytorch3d on 2026-12-26.
+        let files = |_: &str| {
+            Ok(["0.7.9+d9839a9pt2.10.0cu128-cp312-cp312", "0.7.9+pt2.10.0cu128-cp312-cp312", "0.7.9+pt2.10.0cu126-cp312-cp312",
+                "0.7.9+pt2.10.0cu128-cp311-cp311", "0.7.9+pt2.10.0cpu-cp312-cp312", "0.7.8+pt2.7.0cu128-cp312-cp312"]
+                .map(|text| format!("pytorch3d-{text}-linux_x86_64.whl"))
+                .to_vec())
+        };
+        let specifier = |torch: &str, package: &str, stated: &str| {
+            let out = apply(&environment(torch, package, stated), &Additions::default(), &files)?;
+            let name = PackageName::new(package);
+            Ok::<_, Box<Problem>>(out.pypi.iter().find(|r| r.name == name).map(|r| r.specifier.clone()))
+        };
+        assert_eq!(specifier("==2.10.0", "pytorch3d", "").unwrap().as_deref(), Some("==0.7.9+pt2.10.0cu128"));
+        assert_eq!(specifier("==2.7.0", "pytorch3d", "==0.7.8").unwrap().as_deref(), Some("==0.7.8+pt2.7.0cu128"));
+        let problem = specifier("==2.9.1", "pytorch3d", "").unwrap_err();
+        assert!(problem.why.iter().any(|line| line == "torch 2.7.0 cu128 (version 0.7.8)"), "{:?}", problem.why);
+        // PyPI has its source only. An entry of pixi.retread.toml gets the line to write, a detected one is compiled.
+        assert!(specifier("==2.9.1", "flash-attn", "").unwrap_err().fix.contains("flash-attention.git"));
+        let mut env = environment("==2.9.1", "flash-attn", ">=2");
+        let found = Additions { pypi: vec![env.pypi.pop().unwrap()], ..Additions::default() };
+        let sources = from_source(&env, &found, &files).unwrap();
+        assert_eq!((sources[0].specifier.as_str(), sources.len()), (">=2", 1));
+        assert!(matches!(&sources[0].source, Source::Git { url, .. } if url.ends_with("flash-attention.git")));
     }
 
     #[test]

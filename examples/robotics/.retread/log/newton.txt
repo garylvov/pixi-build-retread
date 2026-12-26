@@ -1,0 +1,169 @@
+What retread read and decided for the environment newton. Generated, do not edit.
+
+CODE THAT WAS READ (1)
+  project newton
+      628 Python files, which provide asv.benchmarks, newton
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/
+
+LISTED IN pixi.retread.toml, always wins (3)
+  newton 1.3.0
+      PyPI, any version
+      pixi.retread.toml:85
+  python
+      conda, 3.12.*
+      pixi.retread.toml:82
+  torch 2.10.0+cu128
+      PyPI, ==2.10.0
+      pixi.retread.toml:84
+
+ADDED, because the code or a requirements file needs it (8)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  ipython 9.19.1
+      imported as `IPython`
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py:1372
+  matplotlib 3.11.2
+      imported as `matplotlib`
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py:444
+  networkx 3.7
+      imported as `networkx`
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/sim/builder.py:5223
+  numpy 2.5.5
+      imported as `numpy`
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/actuators/actuator.py:9
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  torch from https://download.pytorch.org/whl/cu128 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+
+IMPORTED, but no package provides it: needs your decision (5)
+  google
+      it is imported, but no package of the environment provides it
+      to fix it, write the one you want of protobuf under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py:307
+  jupyter_server
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py:274
+  openmesh
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py:389
+  point_cloud_utils
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py:395
+  pytetwild
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py:538
+
+IMPORTED, and a file of the same source: nothing to install (3)
+  benchmark_ik
+      it is asv/benchmarks/benchmark_ik.py
+      imported at https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/asv/benchmarks/simulation/bench_cpu.py:29
+  benchmark_mujoco
+      it is asv/benchmarks/benchmark_mujoco.py
+      imported at https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/asv/benchmarks/setup/bench_model.py:21
+  generate_api
+      it is docs/generate_api.py
+      imported at https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/docs/conf.py:487
+
+SEEN AND NOT ADDED (31)
+  PIL
+      it belongs to the extra `examples`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/utils/heightfield.py:38
+  alphashape
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py:594
+  cbor2
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_file.py:23
+  coacd
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/sim/builder.py:7164
+  fast_simplification
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py:621
+  git
+      it belongs to the extra `docs`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/utils/download_assets.py:150
+  imageio_ffmpeg
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/solvers/kamino/_src/utils/sim/viewer.py:623
+  imgui_bundle
+      it belongs to the extra `examples`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/gl/image_logger.py:417
+  imports in asv/benchmarks
+      this is not part of the installed project; add to pixi.retread.toml what you need of asv_runner, numpy
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/asv/benchmarks
+  imports in docs
+      this is not part of the installed project; add to pixi.retread.toml what you need of docutils, pypandoc, sphinx
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/docs
+  imports in docs/tutorials/00_introduction.ipynb
+      this is not part of the installed project; add to pixi.retread.toml what you need of pxr
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/docs/tutorials/00_introduction.ipynb
+  imports in docs/tutorials/01_robotics.ipynb
+      this is not part of the installed project; add to pixi.retread.toml what you need of IPython, numpy
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/docs/tutorials/01_robotics.ipynb
+  imports in newton/_src/solvers/kamino/_src/utils/benchmark
+      this is not part of the installed project; add to pixi.retread.toml what you need of git, h5py, matplotlib, numpy, rich
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/solvers/kamino/_src/utils/benchmark
+  imports in newton/_src/solvers/kamino/examples
+      this is not part of the installed project; add to pixi.retread.toml what you need of PIL, imageio_ffmpeg, numpy, scipy, xbox360controller, yaml
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/solvers/kamino/examples
+  imports in newton/_src/solvers/kamino/tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of matplotlib, numpy, pxr, scipy
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/solvers/kamino/tests
+  imports in newton/examples
+      this is not part of the installed project; add to pixi.retread.toml what you need of matplotlib, numpy, psutil, pxr, trimesh, yaml
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/examples
+  imports in newton/tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of PIL, coverage, git, meshio, numpy, pxr, resolve_robotics_uri_py, scipy
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/tests
+  meshio
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/types.py:1914
+  newton_usd_schemas
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/usd/__init__.py:6
+  open3d
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/remesh.py:1445
+  ovrtx
+      it belongs to the extra `rtx`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_rtx.py:686
+  pxr
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/actuators/usd_parser.py:62
+  pyfqmr
+      it belongs to the extra `remesh`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/remesh.py:1516
+  pyglet
+      it belongs to the extra `examples`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/camera.py:26
+  requests
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/utils/import_urdf.py:42
+  rerun
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_rerun.py:21
+  resolve_robotics_uri_py
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/utils/import_urdf.py:36
+  scipy
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/remesh.py:1604
+  trimesh
+      it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py:400
+  typing_extensions
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/core/types.py:25
+  viser
+      it belongs to the extra `docs`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py:966
+
+66 packages in total, all in ../lock/newton.toml.

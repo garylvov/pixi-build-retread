@@ -1,0 +1,98 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+CODE THAT WAS READ (2)
+  project openpi
+      80 Python files, which provide openpi
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/
+  project openpi-client
+      13 Python files, which provide openpi_client
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/packages/openpi-client
+
+LISTED IN pixi.retread.toml, always wins (2)
+  openpi 0.1.0
+      PyPI, any version
+      pixi.retread.toml:12
+  python
+      conda, 3.11.*
+      pixi.retread.toml:9
+
+ADDED, because the code or a requirements file needs it (16)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  ffmpeg >=4,<8
+      torchcodec loads the shared libraries of FFmpeg, which its wheels do not contain; every release so far works with 4 to 7
+  nvidia-ml-py 13.620.70
+      imported as `pynvml`
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/conftest.py:3
+  openpi-client 0.1.0
+      `openpi_client` is imported by openpi and part of the same source
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/policies/policy.py:12
+  optax 0.2.9
+      imported as `optax`
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/scripts/train.py:15
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  pyarrow 26.0.0 needs numpy>=2.0,<3
+      PyPI does not say so; conda-forge states it for pyarrow-core 26.0.0
+  pyarrow 26.0.1 needs numpy>=2.0,<3
+      PyPI does not say so; conda-forge states it for pyarrow-core 26.0.1
+  pyarrow 27.0.0 needs numpy>=2.0
+      PyPI does not say so; conda-forge states it for pyarrow-core 26.0.1
+  pydantic 2.14.4
+      imported as `pydantic`
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/shared/normalize.py:6
+  pytest 9.2.0
+      imported as `pytest`
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/scripts/train_test.py:5
+  safetensors 0.8.0
+      imported as `safetensors`
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/scripts/train_pytorch.py:36
+  tensorflow 2.22.1
+      imported as `tensorflow`
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/training/droid_rlds_dataset.py:55
+  torchcodec >=0.3,<0.6
+      torchcodec does not load with another torch, and its metadata does not mention torch; this is for torch 2.7.1
+  tqdm 4.70.2
+      imported as `tqdm`
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/scripts/compute_norm_stats.py:9
+
+TAKEN FROM CONDA, because PyPI has only its source (1)
+  evdev 2.0.0
+      as the conda package evdev
+
+LEFT OUT, because it cannot be installed (1)
+  opencv-python-headless
+      it and opencv-python are variants of one release with the same files, and opencv-python stays because it has all code of the other one
+      on linux-64
+      asked for by lerobot
+
+IMPORTED, but no package provides it: needs your decision (2)
+  dlimp
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/training/droid_rlds_dataset.py:54
+  tensorflow_datasets
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/training/droid_rlds_dataset.py:56
+
+SEEN AND NOT ADDED (5)
+  imports in examples
+      this is not part of the installed project; add to pixi.retread.toml what you need of aloha, cv_bridge, dm_env, droid, env, examples, gymnasium, h5py, interbotix_xs_modules, interbotix_xs_msgs, libero, matplotlib, moviepy, orbax, pandas, rospy, safetensors, saver, sensor_msgs, tensorflow, tensorflow_datasets, tqdm
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/examples
+  imports in examples/policy_records.ipynb
+      this is not part of the installed project; add to pixi.retread.toml what you need of pandas
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/examples/policy_records.ipynb
+  other projects in the same source
+      nothing that is installed needs them; add to pixi.retread.toml what you want of third_party/aloha, third_party/libero
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/
+  projects inside this one
+      they have project files of their own, so they count only where something needs them: packages/openpi-client, third_party/aloha, third_party/libero
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/packages/openpi-client
+  submodules
+      code in other git repositories inside this one only counts for the projects there that are used: third_party/aloha, third_party/libero
+      https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/third_party/aloha
+
+219 packages in total, all in ../lock/default.toml.

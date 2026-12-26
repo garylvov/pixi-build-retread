@@ -1,0 +1,15 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# JAX and torch in one environment, a second project in the same repository, and projects from git with exact pins.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.11.*"
+
+[pypi-dependencies]
+openpi = { git = "https://github.com/Physical-Intelligence/openpi", rev = "215abfb217dbac7d5f1273282331b9b1866c0479" }
+
+[tasks]
+smoke = "python -c 'import jax, torch, torchcodec, openpi.models.pi0, openpi_client.websocket_client_policy'"

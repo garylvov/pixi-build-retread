@@ -33,6 +33,25 @@ pub(super) struct Run {
     pub(super) stderr: String,
 }
 
+/// What conda-forge states for a PyPI release.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct CondaRelease {
+    /// Conda name and version.
+    pub(super) name: String,
+    /// False when conda-forge does not have the release yet, and this is the newest one before it.
+    pub(super) same: bool,
+    pub(super) builds: Vec<CondaBuild>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct CondaBuild {
+    pub(super) subdir: String,
+    /// conda-forge builds a release again to correct what it asks for.
+    pub(super) number: u64,
+    /// `depends` and `constrains`, as written.
+    pub(super) asks: Vec<String>,
+}
+
 pub(super) trait Outside {
     /// `held` is a uv.lock to start from: uv keeps its versions where the project allows them.
     fn lock(&self, pyproject: &str, held: Option<&str>, python: (u64, u64)) -> Result<Run>;
@@ -46,6 +65,8 @@ pub(super) trait Outside {
     fn conda_name(&self, name: &PackageName, version: &str) -> Result<Option<String>>;
     /// The names of the packages that a conda-forge release depends on. None when conda-forge does not list the release.
     fn conda_dependencies(&self, conda_name: &str, version: &str) -> Result<Option<Vec<String>>>;
+    /// What conda-forge states for each PyPI release. None where it does not have the package.
+    fn conda_releases(&self, releases: &[&(PackageName, String)]) -> Result<Vec<Option<CondaRelease>>>;
     /// The PyPI names a conda-forge package contains. Empty when it contains none.
     fn pypi_names(&self, conda_name: &str) -> Result<Vec<PackageName>>;
     /// The PyPI names in each conda file. None for a file that the mapping does not know.
@@ -193,6 +214,24 @@ impl<'a> World<'a> {
         }
     }
 
+    /// The PyPI names in a conda-forge package, none when it is no Python package. None when conda-forge does not have it.
+    fn known_pypi_names(&self, conda_name: &str) -> Result<Option<Vec<PackageName>>> {
+        let answer = self.cached("pypi-names", conda_name, || {
+            let all = match self.names.get() {
+                Some(all) => all,
+                None => {
+                    let url = format!("{MAPPING}/compressed-v0/conda-forge/compressed_mapping.json");
+                    let all = self.json(&url)?.ok_or_else(|| {
+                        problem(Code::IndexUnreachable, format!("{url} does not exist"), "the conda to PyPI name mapping moved".into(), "report it to retread")
+                    })?;
+                    self.names.get_or_init(|| all)
+                }
+            };
+            Ok(all.get(conda_name).map(pypi_names_in).map(|names| names.join("\n")))
+        })?;
+        Ok(answer.map(|text| text.lines().map(PackageName::new).collect()))
+    }
+
     fn names_of_file(&self, sha256: &str) -> Result<Option<Vec<PackageName>>> {
         let answer = self.cached("pypi-names-of-file", sha256, || {
             let entry = self.json(&format!("{MAPPING}/hash-v0/{sha256}"))?;
@@ -226,6 +265,28 @@ impl<'a> World<'a> {
             Err(problem) if problem.code == Code::BuildFailed => Ok(Some(problem.why.join("\n"))),
             Err(problem) => Err(problem),
         }
+    }
+
+    fn conda_release(&self, (name, version): &(PackageName, String)) -> Result<Option<CondaRelease>> {
+        // New releases come every day, so the list is asked for once a day. An empty text is a package that conda-forge lacks.
+        let day = std::time::UNIX_EPOCH.elapsed().map_or(0, |time| time.as_secs() / 86_400);
+        let list = self.cached("conda-releases", &format!("{name}-{day}"), || {
+            let answer = self.json(&format!("{MAPPING}/pypi-to-conda-v1/conda-forge/{name}.json"))?;
+            Ok(Some(answer.map_or_else(String::new, |answer| answer["conda_versions"].to_string())))
+        })?;
+        let list: Value = serde_json::from_str(&list.unwrap_or_default()).unwrap_or_default();
+        let Some((conda_name, found, same)) = newest_until(&list, version) else { return Ok(None) };
+        let builds = self.cached("conda-builds-with-numbers", &format!("{conda_name}-{found}"), || {
+            let release = self.json(&format!("{CONDA_FORGE_RELEASES}/{conda_name}/{found}"))?;
+            Ok(release.map(|release| builds_in(&release)))
+        })?;
+        let builds = builds.iter().flat_map(|text| text.lines()).map(|line| {
+            let mut parts = line.split('\t').map(str::to_string);
+            let subdir = parts.next().unwrap_or_default();
+            let number = parts.next().and_then(|number| number.parse().ok()).unwrap_or_default();
+            CondaBuild { subdir, number, asks: parts.collect() }
+        });
+        Ok(Some(CondaRelease { name: format!("{conda_name} {found}"), same, builds: builds.collect() }))
     }
 
     fn one_metadata(&self, wheel: &Wheel) -> Result<Option<String>> {
@@ -319,21 +380,12 @@ impl Outside for World<'_> {
         Ok(answer.map(|text| text.lines().map(str::to_string).collect()))
     }
 
+    fn conda_releases(&self, releases: &[&(PackageName, String)]) -> Result<Vec<Option<CondaRelease>>> {
+        each(releases, |release| self.conda_release(release))
+    }
+
     fn pypi_names(&self, conda_name: &str) -> Result<Vec<PackageName>> {
-        let answer = self.cached("pypi-names", conda_name, || {
-            let all = match self.names.get() {
-                Some(all) => all,
-                None => {
-                    let url = format!("{MAPPING}/compressed-v0/conda-forge/compressed_mapping.json");
-                    let all = self.json(&url)?.ok_or_else(|| {
-                        problem(Code::IndexUnreachable, format!("{url} does not exist"), "the conda to PyPI name mapping moved".into(), "report it to retread")
-                    })?;
-                    self.names.get_or_init(|| all)
-                }
-            };
-            Ok(all.get(conda_name).map(pypi_names_in).map(|names| names.join("\n")))
-        })?;
-        Ok(answer.iter().flat_map(|text| text.lines()).map(PackageName::new).collect())
+        Ok(self.known_pypi_names(conda_name)?.unwrap_or_default())
     }
 
     fn wheel_files(&self, wheels: &[&Wheel]) -> Result<Vec<Option<files::Files>>> {
@@ -346,6 +398,23 @@ impl Outside for World<'_> {
 
     fn wait(&self, attempt: u32) {
         std::thread::sleep(Duration::from_secs(2 << attempt));
+    }
+}
+
+/// For detection, which has no solve yet. See `World::known_pypi_names`.
+pub fn conda_names<'a>(uv: &'a Tool, store: &'a Store) -> impl Fn(&str) -> Result<Option<Vec<PackageName>>> + 'a {
+    let world = World::new(uv, store);
+    move |conda_name| world.known_pypi_names(conda_name)
+}
+
+/// The names of the files on a page of a package index, asked for once a day.
+pub fn files_of_index<'a>(uv: &'a Tool, store: &'a Store) -> impl Fn(&str) -> Result<Vec<String>> + 'a {
+    let world = World::new(uv, store);
+    move |url| {
+        let day = std::time::UNIX_EPOCH.elapsed().map_or(0, |time| time.as_secs() / 86_400);
+        let page = world.cached("index-page", &format!("{}-{day}", url.replace('/', "_")), || world.get(url))?;
+        let page = page.ok_or_else(|| problem(Code::IndexUnreachable, format!("{url} does not exist"), String::new(), "report it to retread"))?;
+        Ok(page.split("</a>").filter_map(|link| Some(link.rsplit_once('>')?.1.trim().to_owned())).filter(|name| !name.is_empty()).collect())
     }
 }
 
@@ -376,6 +445,33 @@ fn conda_dependencies_in(release: &Value) -> BTreeSet<String> {
     names.filter(|name| !name.starts_with("__")).map(str::to_string).collect()
 }
 
+/// The conda name and version of a PyPI release in `{"26.0.1": "pyarrow-core"}`, or of the newest one before it, and whether it
+/// is the same release. None when several conda packages have it.
+fn newest_until(list: &Value, version: &str) -> Option<(String, String, bool)> {
+    let wanted = Version::from_str(version).ok()?;
+    let known = list.as_object()?.iter().filter_map(|(text, name)| Some((Version::from_str(text).ok()?, text, name)));
+    let (found, text, name) = known.filter(|(v, _, _)| *v <= wanted).max_by(|a, b| a.0.cmp(&b.0))?;
+    let name = match name.as_array().map(Vec::as_slice) {
+        Some([only]) => only.as_str()?,
+        Some(_) => return None,
+        None => name.as_str()?,
+    };
+    Some((name.to_string(), text.clone(), found == wanted))
+}
+
+/// One line for each build of a release: its subdir, its number and all it asks for, separated by tabs.
+fn builds_in(release: &Value) -> String {
+    let builds = release["distributions"].as_array().into_iter().flatten().map(|build| &build["attrs"]);
+    let lines: BTreeSet<String> = builds
+        .map(|attrs| {
+            let asks = ["depends", "constrains"].iter().filter_map(|key| attrs[*key].as_array()).flatten().filter_map(Value::as_str);
+            let number = attrs["build_number"].as_u64().unwrap_or_default().to_string();
+            attrs["subdir"].as_str().into_iter().chain([number.as_str()]).chain(asks).collect::<Vec<_>>().join("\t")
+        })
+        .collect();
+    lines.into_iter().collect::<Vec<_>>().join("\n")
+}
+
 /// `["torch"]`, or null for a package without Python distributions.
 fn pypi_names_in(entry: &Value) -> Vec<String> {
     entry.as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_string).collect()
@@ -394,6 +490,20 @@ mod tests {
         .unwrap();
         assert_eq!(conda_name_in(&answer, "4.0.1").as_deref(), Some("flatdict"));
         assert_eq!(conda_name_in(&answer, "4.0.2"), None);
+    }
+
+    #[test]
+    fn a_release_that_conda_forge_lacks_gets_the_one_before_it() {
+        // Shortened from the answers for pyarrow on 2026-12-26.
+        let list = serde_json::json!({"25.0.1": "pyarrow-core", "26.0.1": "pyarrow-core", "26.0.0": "pyarrow-core", "9.0.0": ["pyarrow", "arrow"]});
+        assert_eq!(newest_until(&list, "26.0.0"), Some(("pyarrow-core".into(), "26.0.0".into(), true)));
+        assert_eq!(newest_until(&list, "27.0.0"), Some(("pyarrow-core".into(), "26.0.1".into(), false)));
+        assert_eq!(newest_until(&list, "9.0.0"), None);
+        assert_eq!(newest_until(&Value::Null, "1"), None);
+        let release = serde_json::json!({"distributions": [
+            {"attrs": {"subdir": "linux-64", "build_number": 1, "depends": ["python_abi 3.11.* *_cp311"], "constrains": ["numpy >=2.0,<3"]}},
+        ]});
+        assert_eq!(builds_in(&release), "linux-64\t1\tpython_abi 3.11.* *_cp311\tnumpy >=2.0,<3");
     }
 
     #[test]

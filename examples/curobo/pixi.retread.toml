@@ -1,0 +1,15 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# Compiles its GPU kernels with Warp when it runs.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.11.*"
+
+[pypi-dependencies]
+nvidia-curobo = { git = "https://github.com/NVlabs/curobo", rev = "6ff3042601382963acbd98f73a60f12a4540786c", extras = ["cu12-torch"] }
+
+[tasks]
+smoke = "python -c 'import torch, warp, curobo.motion_planner, curobo.scene, curobo.perception'"

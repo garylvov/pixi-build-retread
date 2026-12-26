@@ -1,0 +1,10 @@
+# Written by retread. Do not edit; commit this folder.
+[project]
+name = "common"
+version = "0"
+dependencies = []
+
+[build-system]
+requires = []
+build-backend = "compile_project"
+backend-path = ["."]

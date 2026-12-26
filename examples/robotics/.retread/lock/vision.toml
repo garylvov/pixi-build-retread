@@ -1,0 +1,822 @@
+# Written by retread. Do not edit; commit this file.
+schema = 14
+environment = "vision"
+input_key = "6ca82b6778f63aa3a1b53a752db8181e8fddd91db7203b1f8d92a463e5663e40"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchvision"
+extras = []
+specifier = "==0.25.0"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchaudio"
+extras = []
+specifier = "==2.10.0"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "pytorch3d"
+extras = []
+specifier = "==0.7.9+pt2.10.0cu128"
+
+[additions.pypi.source.registry]
+index = "https://miropsota.github.io/torch_packages_builder"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu128 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchvision from https://download.pytorch.org/whl/cu128 ==0.25.0"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.25.0 is the version that pairs with torch 2.10.0"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchaudio from https://download.pytorch.org/whl/cu128 ==2.10.0"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==2.10.0 is the version that pairs with torch 2.10.0"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pytorch3d from https://miropsota.github.io/torch_packages_builder ==0.7.9+pt2.10.0cu128"
+reason = "it publishes no files on PyPI that fit one torch and CUDA version; these are built for each; this is the one for torch 2.10.0, cu128 and Python 3.12"
+
+[resolution]
+stand_in = []
+overrides = []
+conda_constraints = []
+conda = []
+solves = 1
+
+[[resolution.packages]]
+name = "addict"
+version = "2.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-doc"
+version = "0.0.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-types"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "anyio"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "26.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "blinker"
+version = "1.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.5.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cloudpickle"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "comm"
+version = "0.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "configargparse"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-bindings"
+version = "12.9.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-pathfinder"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dash"
+version = "4.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "2.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fastjsonschema"
+version = "2.22.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "4.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flask"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.69.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2026.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h11"
+version = "0.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hf-xet"
+version = "1.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore2"
+version = "2.18.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx2"
+version = "2.18.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "huggingface-hub"
+version = "2.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.22"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-metadata"
+version = "10.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "iopath"
+version = "0.1.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "9.19.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython-pygments-lexers"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipywidgets"
+version = "8.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "itsdangerous"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "janus"
+version = "2.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "joblib"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema"
+version = "4.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema-specifications"
+version = "2025.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-core"
+version = "5.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab-widgets"
+version = "3.0.17"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kernels"
+version = "0.19.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kornia"
+version = "0.9.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kornia-rs"
+version = "0.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-importer"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "3.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.11.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "narwhals"
+version = "2.31.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nbformat"
+version = "5.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "2.5.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.8.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.10.2.21"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.3.3.83"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufile-cu12"
+version = "1.13.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.9.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.7.3.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.5.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparselt-cu12"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-ml-py"
+version = "13.620.70"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.27.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvshmem-cu12"
+version = "3.4.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "open3d"
+version = "0.19.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opencv-python"
+version = "5.1.0.95"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandas"
+version = "3.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "13.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plotly"
+version = "7.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "portalocker"
+version = "4.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.53"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "7.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "2.14.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-core"
+version = "2.50.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyquaternion"
+version = "0.9.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytorch3d"
+version = "0.7.9+pt2.10.0cu128"
+index = "https://miropsota.github.io/torch_packages_builder"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "referencing"
+version = "0.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "regex"
+version = "2026.12.25"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.34.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "retrying"
+version = "1.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "15.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rpds-py"
+version = "2026.12.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "safetensors"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-learn"
+version = "1.10.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.18.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools"
+version = "84.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shellingham"
+version = "1.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "threadpoolctl"
+version = "3.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tokenizers"
+version = "0.23.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tomlkit"
+version = "0.15.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.10.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "torchaudio"
+version = "2.10.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "torchvision"
+version = "0.25.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "transformers"
+version = "5.27.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "5.2.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "truststore"
+version = "0.10.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typer"
+version = "0.30.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspection"
+version = "0.4.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tzdata"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ultralytics"
+version = "8.4.260"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ultralytics-platform"
+version = "0.2.24"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ultralytics-thop"
+version = "2.2.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "widgetsnbextension"
+version = "4.0.16"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.decisions]]
+kind = "skipped"
+subject = "comparison of installed files"
+reason = "the index does not serve the list of files of pytorch3d"
+
+[resolution.decisions.at]
+file = "cuda"
+
+[[resolution.decisions]]
+kind = "skipped"
+subject = "open3d 0.20.0"
+reason = "it needs glibc 2.35, platform `cuda` has 2.34"
+
+[resolution.decisions.at]
+file = "https://pypi.org/project/open3d/0.20.0/"
+
+[[resolution.decisions]]
+kind = "skipped"
+subject = "requirements of open3d 0.19.0 for other platforms"
+reason = "its files differ in what they ask for; those of the file that is installed here are used"
+
+[resolution.decisions.at]
+file = "https://pypi.org/project/open3d/0.19.0/"

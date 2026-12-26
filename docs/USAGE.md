@@ -14,18 +14,18 @@ The short version is in `../README.md`, how it works inside in `DESIGN.md`.
 
 A solve starts from the versions in the committed lock of the environment, so a change to one entry does not move unrelated
 packages. An environment without a lock starts from another one with the same Python, platforms and indexes: the first in
-`pixi.toml` with a committed lock, else the first one solved in this run. `--upgrade` starts from nothing, `--upgrade PACKAGE`
+`pixi.retread.toml` with a committed lock, else the first one solved in this run. `--upgrade` starts from nothing, `--upgrade PACKAGE`
 (repeatable) gives up only the version of that package.
 
 If the limits that packages set on each other exclude each other, retread drops as few as possible, and only after uv has
-found no solution with them. The warning names what was tried before. Entries of `pixi.toml` are never dropped.
+found no solution with them. The warning names what was tried before. Entries of `pixi.retread.toml` are never dropped.
 
-A package that `pixi.toml` does not name and that has no file for a platform is left out there with a warning, and so is one that
+A package that `pixi.retread.toml` does not name and that has no file for a platform is left out there with a warning, and so is one that
 has only source and does not build. One that you name is an error. If you name a project that states no build system and does
 not build, its dependencies are installed without it, with a warning; run its code from its own folder.
 
 An index that only a dependency names, in its own `tool.uv.sources`, is not used while the normal indexes have a solution.
-If they have no fitting release, it is used with a warning. Name the index in `pixi.toml` to choose it yourself. The
+If they have no fitting release, it is used with a warning. Name the index in `pixi.retread.toml` to choose it yourself. The
 repositories and paths that a dependency names are always followed.
 
 ## Testing an environment
@@ -62,9 +62,19 @@ Python also loads packages from `~/.local`, where `pip install --user` puts them
 environment. Every environment that retread writes sets `PYTHONNOUSERSITE=1`, so they are not used. Set the variable yourself,
 also to an empty value, to choose otherwise.
 
+## Why the file is not called pixi.toml
+
+`pixi.retread.toml` has the syntax of a `pixi.toml` and is short: retread adds the rest. pixi would solve the short file on its
+own and give you other packages than the lock, so it has a name that pixi does not look for. Tools that need a pixi manifest
+can use the generated one. It also works on a computer without retread, except for the newer glibc on old machines:
+
+    pixi run --frozen --manifest-path .retread/pixi.toml -e ENV COMMAND
+
+To add a package, write it in `pixi.retread.toml` and run `retread lock`.
+
 ## glibc
 
-State in `pixi.toml` the glibc that your packages need, not the one of your machine:
+State in `pixi.retread.toml` the glibc that your packages need, not the one of your machine:
 
     platforms = [{ subdir = "linux-64", glibc = "2.35" }]
 
@@ -73,6 +83,9 @@ On a machine with an older one, `retread install` and `retread run` install a ne
 no container, and other programs keep the machine's glibc. Not covered: programs other than Python that need the newer glibc
 themselves, and an environment folder that is later used from a machine with a newer glibc than the installed one. `pixi run`
 works too once the environment is installed.
+
+`GLIBCXX_... not found` has another cause: some packages load the machine's old C++ library, and all later ones then get it too. Python
+therefore loads the C++ library of the environment first. `retread install` sets both up, so pixi alone does not have them.
 
 Commit `.retread/`. A valid lock is used as it is: no network, no uv.
 
@@ -105,12 +118,12 @@ in a fixed order. Only `retread lock` writes it; `--json` prints the same list u
 `../retread/src/types.rs`, the fields are `Issue` in `../retread/src/issues.rs`.
 
 `.retread/log/<environment>.txt` has every decision in plain words, each with its file and line: the code that was read, what
-pixi.toml lists, what was added and why, what comes from conda, which limits were dropped, what is imported but has no package,
+pixi.retread.toml lists, what was added and why, what comes from conda, which limits were dropped, what is imported but has no package,
 which imports are files of your own, and what was seen and not added.
 
 ## What is read
 
-All Python files and notebooks of every path and git dependency, and the requirements files. Hidden folders, build folders and
+All Python files and notebooks of every path and git dependency, the requirements files, and `environment.yml`. Hidden folders, build folders and
 files that git ignores are not read, unless they are committed. What is read is not always added:
 
 - Added: what the installed projects import, and what scripts outside every project import if they use one of those projects.
@@ -122,5 +135,46 @@ repository (also the parts of a namespace package that several projects share), 
 that the code adds to `sys.path`. The path is worked out from `__file__`, `os.getcwd()`, `os.path` and `pathlib`. If that is not
 possible, a module counts as your own when exactly one place in the repository has its name. Code reached this way is read too,
 and what it imports is added.
+
+### environment.yml
+
+Used when the project does not state its dependencies itself. A conda entry that is a Python package is taken from PyPI, the others come
+from conda. `python`, `pip` and conda's CUDA packages are skipped, because PyPI's torch brings CUDA. An entry that conda-forge lacks is
+the warning `package-unavailable`. A file made by `conda env export` lists everything that was once installed, so only the packages
+that the code imports are added from it, without their versions.
+
+### Other requirements files
+
+retread uses `requirements.txt` and what it includes. From files such as `requirements/dev.txt` it takes only what the code imports, with the
+limits stated there. The log lists these files.
+
+### Git repositories in requirements files
+
+They are read like those in `pixi.retread.toml`: their imports and requirements count too. A line without a package name is fine.
+
+### Repositories without a pyproject.toml
+
+Name one like any other dependency. It cannot be installed, but everything it needs is, and a warning says so. Run its code
+from its own folder.
+
+### Packages that compile against torch
+
+Some setup.py files import torch, so they fail when torch is not installed yet. retread finds them, adds the compilers (nvcc in the
+CUDA version of your torch) and has pixi compile them last. Nothing has to be written for that. The first installation takes minutes;
+the compiled wheel is kept in `~/.cache/retread/compiled` and used again. The log lists them under "COMPILED".
+
+Some code does not compile with a newer torch, and no choice of versions changes that. If you name the project, the installation fails. If
+only an import in some repository asks for it, the rest is installed: `retread install` warns with `not-compiled`, and importing it raises an
+error with the compiler's messages.
+
+Some packages publish no files on PyPI that fit your torch: pytorch3d, detectron2, nvdiffrast, tinycudann, fused-ssim,
+diff-gaussian-rasterization, flash-attn and mmcv. `pytorch3d = "*"` is enough: retread takes the build for your torch, CUDA and Python from
+https://miropsota.github.io/torch_packages_builder, which is not made by the authors of these packages. The log names it. When there is
+none, the error lists the versions that have one. An entry with your own source is left as it is.
+
+retread also chooses torchvision, torchaudio and torchcodec that fit your torch, and adds FFmpeg from conda for torchcodec.
+
+flash-attn and mmcv can also be compiled. When a repository asks for them and no build fits, retread compiles the newest release that its
+limits allow, with your torch and CUDA. If you name them yourself, the error has the line to write.
 
 Exit code: 0, or 1 if anything failed, or 2 for wrong usage.

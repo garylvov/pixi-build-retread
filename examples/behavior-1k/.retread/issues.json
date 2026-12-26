@@ -1,0 +1,241 @@
+[
+  {
+    "code": "no-file-for-platform",
+    "severity": "warning",
+    "environment": "default",
+    "package": "opencv-python-headless",
+    "platforms": [
+      "linux-64"
+    ],
+    "asked_by": [
+      "lerobot"
+    ],
+    "asked": null,
+    "using": null,
+    "at": null,
+    "message": "opencv-python-headless is left out for linux-64: it and opencv-python are variants of one release with the same files, and opencv-python stays because it has all code of the other one",
+    "why": [],
+    "fix": "nothing if it is not needed there; to require it, name `opencv-python-headless` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "no-file-for-platform",
+    "severity": "warning",
+    "environment": "default",
+    "package": "opencv-python-headless-noffmpeg",
+    "platforms": [
+      "linux-64"
+    ],
+    "asked_by": [
+      "isaacsim-core"
+    ],
+    "asked": null,
+    "using": null,
+    "at": null,
+    "message": "opencv-python-headless-noffmpeg is left out for linux-64: it and opencv-python are variants with the same files, so opencv-python stands in for it; opencv-python has no release that fits ==4.14.0.94rc3",
+    "why": [],
+    "fix": "nothing if it is not needed there; to require it, name `opencv-python-headless-noffmpeg` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "cffi",
+    "platforms": [],
+    "asked_by": [
+      "omnigibson 3.9.3"
+    ],
+    "asked": "==1.17.1",
+    "using": "2.1.1",
+    "at": null,
+    "message": "omnigibson 3.9.3 asks for cffi ==1.17.1, and 2.1.1 is used",
+    "why": [
+      "tried without newton==1.9.0: no solution",
+      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `cffi` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "numpy",
+    "platforms": [],
+    "asked_by": [
+      "isaacsim-kernel 6.2.0.0"
+    ],
+    "asked": "==2.3.1",
+    "using": "2.2.6",
+    "at": null,
+    "message": "isaacsim-kernel 6.2.0.0 asks for numpy ==2.3.1, and 2.2.6 is used",
+    "why": [
+      "tried without newton==1.9.0: no solution",
+      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `numpy` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "torch",
+    "platforms": [],
+    "asked_by": [
+      "isaacsim-core 6.2.0.0"
+    ],
+    "asked": "==2.11.0",
+    "using": "2.7.0+cu128",
+    "at": null,
+    "message": "isaacsim-core 6.2.0.0 asks for torch ==2.11.0, and 2.7.0+cu128 is used",
+    "why": [
+      "pixi.retread.toml line 16: torch ==2.7.0",
+      "tried without newton==1.9.0: no solution",
+      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `torch` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "torchaudio",
+    "platforms": [],
+    "asked_by": [
+      "isaacsim-core 6.2.0.0"
+    ],
+    "asked": "==2.11.0",
+    "using": "2.7.0+cu128",
+    "at": null,
+    "message": "isaacsim-core 6.2.0.0 asks for torchaudio ==2.11.0, and 2.7.0+cu128 is used",
+    "why": [
+      "facts.toml: torchaudio ==2.7.0",
+      "tried without newton==1.9.0: no solution",
+      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `torchaudio` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "torchvision",
+    "platforms": [],
+    "asked_by": [
+      "isaacsim-core 6.2.0.0"
+    ],
+    "asked": "==0.26.0",
+    "using": "0.22.0+cu128",
+    "at": null,
+    "message": "isaacsim-core 6.2.0.0 asks for torchvision ==0.26.0, and 0.22.0+cu128 is used",
+    "why": [
+      "facts.toml: torchvision ==0.22.0",
+      "tried without newton==1.9.0: no solution",
+      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution",
+      "tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `torchvision` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "websockets",
+    "platforms": [],
+    "asked_by": [
+      "isaacsim-kernel 6.2.0.0"
+    ],
+    "asked": ">=12.0,<15",
+    "using": "17.4",
+    "at": null,
+    "message": "isaacsim-kernel 6.2.0.0 asks for websockets >=12.0,<15, and 17.4 is used",
+    "why": [
+      "tried without newton==1.9.0: no solution"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `websockets` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/utils/motion_planning_utils.py",
+      "line": 41
+    },
+    "message": "`ompl`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/utils/urdfpy_utils.py",
+      "line": 3347
+    },
+    "message": "`pyrender`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/bddl/generated_data/transition_map/analysis.py",
+      "line": 4
+    },
+    "message": "`tm_submap_params`: it is imported, but no package of the environment provides it. This source has bddl3/bddl/data_generation/tm_submap_params.py too, so it can also be that one",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "dependency-index-used",
+    "severity": "warning",
+    "environment": "default",
+    "package": "torchcodec",
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": "0.5 from https://download.pytorch.org/whl/cpu",
+    "at": null,
+    "message": "torchcodec 0.5 comes from https://download.pytorch.org/whl/cpu, which only a dependency names",
+    "why": [],
+    "fix": "state the version or the index of `torchcodec` in pixi.retread.toml",
+    "output": []
+  }
+]

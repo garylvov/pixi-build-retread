@@ -1,0 +1,974 @@
+# Written by retread. Do not edit; commit this file.
+schema = 14
+environment = "flashsac"
+input_key = "5a5d20dc38451e607252ccd7db4a6affd94f299958a2229a1a4490f25e22b9f3"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "pillow"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/common/logger.py"
+line = 71
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "read"
+subject = "project flashrl"
+what = "46 Python files, which provide flash_rl"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/"
+
+[[additions.decisions]]
+kind = "detected"
+package = "pillow"
+reason = "imported as `PIL`"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/common/logger.py"
+line = 71
+
+[[additions.decisions]]
+kind = "missing"
+module = "brax"
+reason = "it is imported, but no package of the environment provides it"
+fix = "write the one you want of brax under [pypi-dependencies] in pixi.retread.toml"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/mujoco_playground.py"
+line = 7
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "d4rl"
+reason = "it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/d4rl.py"
+line = 3
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "genesis"
+reason = "it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/genesis_envs/go2_backflip.py"
+line = 1
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "humanoid_bench"
+reason = "it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/humanoid_bench.py"
+line = 8
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "isaaclab"
+reason = "it belongs to the extra `isaaclab`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/isaaclab.py"
+line = 68
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "isaaclab_tasks"
+reason = "it belongs to the extra `isaaclab`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/isaaclab.py"
+line = 73
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "mani_skill"
+reason = "it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/maniskill.py"
+line = 9
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "metaworld"
+reason = "it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/metaworld.py"
+line = 6
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "mujoco_playground"
+reason = "it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/mujoco_playground.py"
+line = 10
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "myosuite"
+reason = "it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/myosuite.py"
+line = 55
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[resolution]
+stand_in = []
+overrides = []
+conda_constraints = []
+solves = 2
+
+[[resolution.packages]]
+name = "absl-py"
+version = "2.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiofiles"
+version = "23.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-types"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "arch"
+version = "7.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "25.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "chex"
+version = "0.1.92"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.1.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cloudpickle"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "comm"
+version = "0.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cython"
+version = "0.29.37"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "debugpy"
+version = "1.8.23"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "decorator"
+version = "5.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "distrax"
+version = "0.1.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dm-control"
+version = "1.0.54"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dm-env"
+version = "2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dm-tree"
+version = "0.1.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "etils"
+version = "1.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "2.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "farama-notifications"
+version = "0.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "3.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flashrl"
+version = "0.1.0"
+
+[[resolution.packages]]
+name = "flax"
+version = "0.10.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.55.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "formulaic"
+version = "1.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2024.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gast"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitdb"
+version = "4.0.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitpython"
+version = "3.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "glfw"
+version = "2.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "grpcio"
+version = "1.86.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gym"
+version = "0.26.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gym-notices"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gymnasium"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "humanize"
+version = "4.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hydra-core"
+version = "1.3.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio-ffmpeg"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "interface-meta"
+version = "2.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipykernel"
+version = "7.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "9.19.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython-pygments-lexers"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jax"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jax-cuda12-pjrt"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jax-cuda12-plugin"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jaxlib"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-client"
+version = "8.10.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-core"
+version = "5.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.4.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "labmaze"
+version = "1.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lxml"
+version = "6.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown"
+version = "3.11.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "2.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.10.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ml-dtypes"
+version = "0.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "moviepy"
+version = "2.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "msgpack"
+version = "1.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco"
+version = "4.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco-core"
+version = "4.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco-studio"
+version = "4.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco-studio-wasm"
+version = "4.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "narwhals"
+version = "2.31.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.5.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio2"
+version = "1.7.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "1.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.8.4.1"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.8.90"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvcc-cu12"
+version = "12.9.86"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.8.93"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.8.90"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.10.2.21"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.3.3.83"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cufile-cu12"
+version = "1.13.1.3"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.9.90"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.7.3.90"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.5.8.93"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusparselt-cu12"
+version = "0.7.1"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.27.5"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.8.93"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvshmem-cu12"
+version = "3.3.20"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.8.90"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "omegaconf"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opt-einsum"
+version = "3.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "optax"
+version = "0.2.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "orbax-checkpoint"
+version = "0.11.30"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "23.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandas"
+version = "2.3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "patchelf"
+version = "0.19.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "patsy"
+version = "1.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "11.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "proglog"
+version = "0.1.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.53"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "protobuf"
+version = "6.33.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "7.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "2.11.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-core"
+version = "2.33.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pymeshlab"
+version = "2023.12.post3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyopengl"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.0.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "2.9.0.post0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dotenv"
+version = "1.2.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytz"
+version = "2024.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyzmq"
+version = "27.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.32.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "15.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rliable"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.15.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "seaborn"
+version = "0.13.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sentry-sdk"
+version = "2.29.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools"
+version = "65.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shimmy"
+version = "2.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "simplejson"
+version = "4.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "smmap"
+version = "5.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "statsmodels"
+version = "0.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.13.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard"
+version = "2.22.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard-data-server"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorstore"
+version = "0.1.87"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "termcolor"
+version = "3.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tfp-nightly"
+version = "0.26.0.dev20261226"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "toolz"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tornado"
+version = "6.6.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspection"
+version = "0.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tzdata"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wandb"
+version = "0.23.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "websockets"
+version = "17.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wrapt"
+version = "1.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.conda]]
+name = "antlr-python-runtime"
+spec = "==4.9.3"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/antlr4-python3-runtime/4.9.3/"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "antlr4-python3-runtime"
+version = "4.9.3"
+conda_name = "antlr-python-runtime"

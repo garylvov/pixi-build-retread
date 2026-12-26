@@ -1,0 +1,13 @@
+# Written by retread. Do not edit; commit this folder.
+[project]
+name = "openfold"
+version = "2.2.0"
+dependencies = []
+
+[project.optional-dependencies]
+cuequivariance = ["cuequivariance-torch ; sys_platform != 'darwin'", "triton>=3.3.0 ; sys_platform != 'darwin'"]
+
+[build-system]
+requires = []
+build-backend = "compile_project"
+backend-path = ["."]

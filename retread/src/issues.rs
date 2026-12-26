@@ -62,11 +62,16 @@ pub fn of_decision(decision: &Decision) -> Option<Issue> {
         | Decision::Detected { .. }
         | Decision::Local { .. }
         | Decision::Skipped { .. }
+        | Decision::Compiled { .. }
         | Decision::TakenFromConda { .. }
         | Decision::KnownFact { .. } => return None,
         Decision::Missing { module, reason, fix, at } => Issue {
             at: Some(at.clone()),
             ..plain(Severity::Warning, Code::ImportMissing, format!("`{module}`: {reason}"), fix.clone())
+        },
+        Decision::Unavailable { package, reason, fix, at } => Issue {
+            at: Some(at.clone()),
+            ..plain(Severity::Warning, Code::PackageUnavailable, format!("`{package}`: {reason}"), fix.clone())
         },
         Decision::Clash { package, other, count, files } => Issue {
             package: Some(package.clone()),
@@ -74,7 +79,7 @@ pub fn of_decision(decision: &Decision) -> Option<Issue> {
                 Severity::Warning,
                 Code::FilesClash,
                 format!("{package} and {other} both install {count} files, with different content, such as {}", files.join(", ")),
-                format!("state a version of `{package}`, `{other}` or what asks for them in pixi.toml, so that only one of them is needed"),
+                format!("state a version of `{package}`, `{other}` or what asks for them in pixi.retread.toml, so that only one of them is needed"),
             )
         },
         Decision::NotInstalled { package, reason, at } => Issue {
@@ -83,8 +88,8 @@ pub fn of_decision(decision: &Decision) -> Option<Issue> {
             ..plain(
                 Severity::Warning,
                 Code::BuildFailed,
-                format!("`{package}` states no build system and does not build, so only its dependencies are installed: {reason}"),
-                format!("run its code from its own folder; to have `{package}` installed, add a [build-system] that builds it to its pyproject.toml"),
+                format!("`{package}` is not installed, only its dependencies: {reason}"),
+                format!("run its code from its own folder; to have `{package}` installed, give it a pyproject.toml with a [build-system] that builds it"),
             )
         },
         Decision::Dropped { package, reason, platforms, asked_by } => Issue {
@@ -95,7 +100,7 @@ pub fn of_decision(decision: &Decision) -> Option<Issue> {
                 Severity::Warning,
                 Code::NoFileForPlatform,
                 format!("{package} is left out for {}: {reason}", platforms.join(", ")),
-                format!("nothing if it is not needed there; to require it, name `{package}` in pixi.toml"),
+                format!("nothing if it is not needed there; to require it, name `{package}` in pixi.retread.toml"),
             )
         },
         Decision::DependencyIndex { package, version, index, named_by } => Issue {
@@ -106,7 +111,7 @@ pub fn of_decision(decision: &Decision) -> Option<Issue> {
                 Severity::Warning,
                 Code::DependencyIndexUsed,
                 format!("{package} {version} comes from {index}, which only a dependency names"),
-                format!("state the version or the index of `{package}` in pixi.toml"),
+                format!("state the version or the index of `{package}` in pixi.retread.toml"),
             )
         },
         Decision::Relaxed { package, asked_by, asked, using, because } => Issue {
@@ -119,7 +124,7 @@ pub fn of_decision(decision: &Decision) -> Option<Issue> {
                 Severity::Warning,
                 Code::LimitRelaxed,
                 format!("{asked_by} asks for {package} {asked}, and {using} is used"),
-                format!("nothing if it works; otherwise state a version of `{package}` in pixi.toml"),
+                format!("nothing if it works; otherwise state a version of `{package}` in pixi.retread.toml"),
             )
         },
     })
@@ -169,7 +174,7 @@ fn imports_together<'a>(groups: Vec<(Issue, Vec<&'a str>, &'a [String])>) -> Vec
                 Code::ImportMissing,
                 format!("no package of the environment provides these imports: {}", list.join(", ")),
                 format!(
-                    "write the packages you need under [pypi-dependencies] in pixi.toml; .retread/{FILE} has the place and the fix of each import"
+                    "write the packages you need under [pypi-dependencies] in pixi.retread.toml; .retread/{FILE} has the place and the fix of each import"
                 ),
             )];
         }
@@ -224,7 +229,7 @@ mod tests {
     use super::*;
 
     fn failed(environment: &str, output: &str) -> EnvironmentReport {
-        let at = Some(Location { file: "pixi.toml".into(), line: Some(41) });
+        let at = Some(Location { file: "pixi.retread.toml".into(), line: Some(41) });
         let why = vec!["a needs b<1".into()];
         let problem = Problem::new(Code::NoSolution, "nothing fits".into(), why, at, "change line 41".into());
         let outcome = Outcome::Failed { problem: problem.printed(vec![output.into()]) };
@@ -247,7 +252,7 @@ mod tests {
         let issues = collect(&[failed("sage", "first"), failed("gpu", "second")], &[]);
         assert_eq!(issues.len(), 2);
         let out = text(&issues);
-        for part in ["no-solution  [gpu, sage]", "nothing fits", "a needs b<1", "pixi.toml:41", "change line 41", "second"] {
+        for part in ["no-solution  [gpu, sage]", "nothing fits", "a needs b<1", "pixi.retread.toml:41", "change line 41", "second"] {
             assert_eq!(out.matches(part).count(), 1, "{part} in {out}");
         }
         let json: serde_json::Value = serde_json::from_str(&json(&issues)).unwrap();

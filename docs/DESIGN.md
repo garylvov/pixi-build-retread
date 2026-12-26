@@ -5,7 +5,7 @@ How retread works inside. How to use it: `USAGE.md`. Modules: `../retread/INTERF
 
 ## Rules
 
-1. The top-level `pixi.toml` is the highest authority. Its entries are never relaxed, dropped or reordered.
+1. The top-level `pixi.retread.toml` is the highest authority. Its entries are never relaxed, dropped or reordered.
 2. Detection is on by default for every path, git and pack dependency.
 3. No hidden failures. Every fallback, skip, drop or relaxation is an error or a line in the report. Nothing important is
    logged only at debug level.
@@ -16,7 +16,7 @@ How retread works inside. How to use it: `USAGE.md`. Modules: `../retread/INTERF
 
 Facts are collected first, then everything is solved once.
 
-1. `intent` reads pixi.toml.
+1. `intent` reads pixi.retread.toml.
 2. `detect` reads the whole source of every path and git dependency: imports, requirements, neighbour projects, `sys.path`.
 3. `facts` adds the known-facts table: PyTorch builds for a CUDA version, minimum tool versions.
 4. pixi solves the conda part alone. What conda brings is read from its lock, and the PyPI names of each file are looked up
@@ -29,19 +29,34 @@ Facts are collected first, then everything is solved once.
 
 Steps 4 and 5 repeat only when uv has to take a package from conda that it cannot build, or when conda breaks a limit.
 
+## Projects that compile against torch
+
+pixi asks a project for its dependencies before it installs PyPI's torch, so a setup.py that imports torch cannot answer. For each such
+project `compile` writes a small one to `.retread/build/`. Its pyproject.toml states the dependencies that detection read, and its
+build backend (`compile_project.py`) fetches the real source and compiles it. The generated manifest lists it under
+`no-build-isolation`, so pixi builds it after everything else, with torch present.
+
+The backend needs nothing of retread, so pixi alone can install from the lock. It sets what such projects expect of the machine: `CUDA_HOME`,
+the GPU architectures that this torch was built for, the headers in torch's own CUDA packages, folders such as `/usr/include/eigen3`
+in the environment, and C++17 for nvcc when the project asks for an older standard than torch's headers allow. The source is not
+changed. The wheel is cached by the source, the versions of what it needs, the headers, the compilers and the architectures.
+
 ## What is left out, and how it is told
 
 Everything here is a warning in `.retread/issues.json` and in the log of the environment.
 
 | Case | What happens |
 |---|---|
-| A package that pixi.toml does not name has no file for the platform, or has only source that does not build | left out |
+| Two variants of a package with the same files, in different versions, such as opencv-python and opencv-python-headless | one stays, within the limits stated for both |
+| A limit asks for a release that has only source and does not build | the limit is dropped, and another release is tried once |
+| A package that pixi.retread.toml does not name has no file for the platform, or has only source that does not build | left out |
 | A neighbour project that only an import asks for does not build, or cannot load without something only the user can choose | left out |
-| A project of pixi.toml states no build system and does not build | its dependencies are installed, not the project |
-| A package that pixi.toml names cannot be installed | error |
+| A neighbour project that only an import asks for does not compile against torch, which shows when it is installed | a stand-in is installed that raises the compiler's errors when it is imported; `retread install` warns |
+| A project of pixi.retread.toml states no build system and does not build | its dependencies are installed, not the project |
+| A package that pixi.retread.toml names cannot be installed | error |
 
 Not seen by any solver: a library that needs another version than its metadata says. The import check after an install
-(`retread test`) finds those. The remedy is a limit in pixi.toml, because the metadata is wrong at its source.
+(`retread test`) finds those. The remedy is a limit in pixi.retread.toml, because the metadata is wrong at its source.
 
 ## Parallel work
 
@@ -85,7 +100,7 @@ place is in `.retread/log/<environment>.txt`:
     simulation     resolved   18.4s   311       6         2
     training       FAILED     9.0s
 
-    simulation   relaxed   numpy: scipy asked <1.28, using 2.2.6 (pixi.toml line 41 wins)
+    simulation   relaxed   numpy: scipy asked <1.28, using 2.2.6 (pixi.retread.toml line 41 wins)
     training     FAILED    <what>, <which two requirements>, <file and line>, <what to change>
 
 The same data is written as JSON with `--json`. Any failed environment gives a non-zero exit code; the others still finish.

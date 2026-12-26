@@ -1,5 +1,5 @@
 //! The generated uv project of one solve.
-use crate::types::{LockedPackage, PackageName, Requirement, Source};
+use crate::types::{Compiled, LockedPackage, PackageName, Requirement, Source};
 use serde::Serialize;
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -39,6 +39,8 @@ pub(super) struct Project<'a> {
     pub(super) removed: Vec<PackageName>,
     /// Releases conda provides. uv must select them without building them.
     pub(super) not_built: Vec<(PackageName, String)>,
+    /// Projects that uv must not build, because their build needs packages of the environment.
+    pub(super) compiled: &'a [Compiled],
     /// Releases for which uv reads the requirements of a file for another platform.
     pub(super) stated: BTreeMap<(PackageName, String), Stated>,
     /// Packages whose index in the `tool.uv.sources` of a dependency is not used. uv skips the whole entry, also one of
@@ -240,14 +242,20 @@ impl Project<'_> {
                     override_dependencies: overrides,
                     index,
                     dependency_metadata: self
-                        .not_built
+                        .compiled
                         .iter()
-                        .map(|(name, version)| Metadata {
+                        .map(|c| Metadata {
+                            name: c.name.to_string(),
+                            version: c.version.clone(),
+                            requires_dist: c.requires_dist(),
+                            provides_extra: c.extras.keys().cloned().collect(),
+                        })
+                        .chain(self.not_built.iter().map(|(name, version)| Metadata {
                             name: name.to_string(),
                             version: version.clone(),
                             requires_dist: Vec::new(),
                             provides_extra: Vec::new(),
-                        })
+                        }))
                         .chain(self.stated.iter().map(|((name, version), stated)| Metadata {
                             name: name.to_string(),
                             version: version.clone(),
@@ -290,7 +298,7 @@ fn source_entry(source: &Source, root: &Path, index: &mut Vec<Index>) -> Option<
             subdirectory: subdirectory.clone(),
             ..Default::default()
         },
-        // Never editable here, whatever pixi.toml says: that matters only for the installation, and pixi locks without it too.
+        // Never editable here, whatever pixi.retread.toml says: that matters only for the installation, and pixi locks without it too.
         // uv keeps what it builds of an editable project in another place, where pixi does not find it. Pixi then builds the
         // project again, and installs the whole environment first.
         Source::Path { path, .. } => {
@@ -314,7 +322,7 @@ mod tests {
             specifier: specifier.into(),
             marker: None,
             source,
-            at: Location { file: "pixi.toml".into(), line: Some(1) },
+            at: Location { file: "pixi.retread.toml".into(), line: Some(1) },
         }
     }
 
@@ -352,6 +360,7 @@ mod tests {
             not_built: vec![(PackageName::new("flatdict"), "4.0.1".into())],
             stated: BTreeMap::new(),
             sources_ignored: vec![PackageName::new("mujoco")],
+            compiled: &[],
             held: &[
                 LockedPackage { name: PackageName::new("numpy"), version: "2.2.6".into(), index: Some("https://pypi.org/simple".into()) },
                 LockedPackage { name: PackageName::new("isaaclab"), version: "0.54.2".into(), index: None },

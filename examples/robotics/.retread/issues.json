@@ -1,0 +1,994 @@
+[
+  {
+    "code": "no-file-for-platform",
+    "severity": "warning",
+    "environment": "gr00t",
+    "package": "opencv-python-headless",
+    "platforms": [
+      "isaac"
+    ],
+    "asked_by": [
+      "isaacsim-core"
+    ],
+    "asked": null,
+    "using": null,
+    "at": null,
+    "message": "opencv-python-headless is left out for isaac: it and opencv-python are variants of one release with the same files, and opencv-python stays because it has all code of the other one",
+    "why": [],
+    "fix": "nothing if it is not needed there; to require it, name `opencv-python-headless` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": "numpy",
+    "platforms": [],
+    "asked_by": [
+      "holosoma-retargeting 0.1.0"
+    ],
+    "asked": "==2.3.5",
+    "using": "1.26.4",
+    "at": null,
+    "message": "holosoma-retargeting 0.1.0 asks for numpy ==2.3.5, and 1.26.4 is used",
+    "why": [
+      "pixi.retread.toml line 76: numpy ==1.26.4"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `numpy` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "flashsac",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/mujoco_playground.py",
+      "line": 7
+    },
+    "message": "`brax`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write the one you want of brax under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "gr00t",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/envs/base_task/loco_manip_base.py",
+      "line": 54
+    },
+    "message": "`isaacgym`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "gr00t",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/utils/terrain.py",
+      "line": 7
+    },
+    "message": "`legged_gym`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/agents/callbacks/payload.py",
+      "line": 144
+    },
+    "message": "`isaaclab`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/booster/booster_sdk2py_bridge.py",
+      "line": 2
+    },
+    "message": "`booster_robotics_sdk`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/ros2/ros2_bridge.py",
+      "line": 5
+    },
+    "message": "`rclpy`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/ros2/ros2_bridge.py",
+      "line": 6
+    },
+    "message": "`far_msgs`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/ros2/ros2_bridge.py",
+      "line": 7
+    },
+    "message": "`geometry_msgs`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/ros2/ros2_bridge.py",
+      "line": 9
+    },
+    "message": "`std_msgs`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/unitree/unitree_sdk2py_bridge.py",
+      "line": 2
+    },
+    "message": "`unitree_interface`: it is imported, but no package of the environment provides it. This source has src/holosoma_inference/holosoma_inference/sdk/unitree/unitree_interface.py too, so it can also be that one",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/isaaclab_viewpoint_camera_controller.py",
+      "line": 14
+    },
+    "message": "`omni`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write the one you want of isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/isaaclab_viewpoint_camera_controller.py",
+      "line": 191
+    },
+    "message": "`pxr`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write the one you want of usd-core, isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/isaacsim.py",
+      "line": 484
+    },
+    "message": "`isaacsim.util`: it is imported, but no package of the environment provides it. This source has src/holosoma/holosoma/simulator/isaacsim/isaacsim.py too, so it can also be that one",
+    "why": [],
+    "fix": "write the one you want of isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/isaacsim.py",
+      "line": 873
+    },
+    "message": "`carb`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write the one you want of isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/spawners/from_files.py",
+      "line": 53
+    },
+    "message": "`isaacsim.core`: it is imported, but no package of the environment provides it. This source has src/holosoma/holosoma/simulator/isaacsim/isaacsim.py too, so it can also be that one",
+    "why": [],
+    "fix": "write the one you want of isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/inputs/impl/ros2.py",
+      "line": 35
+    },
+    "message": "`rclpy`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/inputs/impl/ros2.py",
+      "line": 65
+    },
+    "message": "`geometry_msgs`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/inputs/impl/ros2.py",
+      "line": 66
+    },
+    "message": "`std_msgs`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/policies/base.py",
+      "line": 109
+    },
+    "message": "`booster_robotics_sdk`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_retargeting/holosoma_retargeting/data_utils/extract_global_positions.py",
+      "line": 11
+    },
+    "message": "`lafan1`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "holosoma",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_retargeting/holosoma_retargeting/data_utils/prep_amass_smplx_for_rt.py",
+      "line": 10
+    },
+    "message": "`human_body_prior`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/core/neural_wbc/core/reference_motion.py",
+      "line": 22
+    },
+    "message": "`smpl_sim`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/hw_wrappers/hw_wrappers/h1_sdk_wrapper.py",
+      "line": 21
+    },
+    "message": "`unitree_sdk2py`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py",
+      "line": 42
+    },
+    "message": "`isaacgym`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py",
+      "line": 65
+    },
+    "message": "`pyvirtualdisplay`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py",
+      "line": 295
+    },
+    "message": "`ipdb`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py",
+      "line": 41
+    },
+    "message": "`uhc`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py",
+      "line": 46
+    },
+    "message": "`smpl_sim`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/network_builder.py",
+      "line": 102
+    },
+    "message": "`sru`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/network_loader.py",
+      "line": 7
+    },
+    "message": "`easydict`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/run.py",
+      "line": 73
+    },
+    "message": "`horovod`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_local_robot.py",
+      "line": 28
+    },
+    "message": "`stl`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_parser.py",
+      "line": 7
+    },
+    "message": "`smplx`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/logger.py",
+      "line": 14
+    },
+    "message": "`termcolor`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/logger.py",
+      "line": 95
+    },
+    "message": "`tensorboard_logger`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "hover",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/transform_utils.py",
+      "line": 5
+    },
+    "message": "`copycat`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "newton",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py",
+      "line": 389
+    },
+    "message": "`openmesh`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "newton",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py",
+      "line": 395
+    },
+    "message": "`point_cloud_utils`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "newton",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py",
+      "line": 538
+    },
+    "message": "`pytetwild`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "newton",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py",
+      "line": 274
+    },
+    "message": "`jupyter_server`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "newton",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py",
+      "line": 307
+    },
+    "message": "`google`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write the one you want of protobuf under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/devices/realsense_t265.py",
+      "line": 36
+    },
+    "message": "`pyrealsense2`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/devices/rokoko_glove.py",
+      "line": 62
+    },
+    "message": "`lz4`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/leap/articulation_drive/dynamixel_client.py",
+      "line": 98
+    },
+    "message": "`dynamixel_sdk`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/ur5/articulation_drive/ur_driver.py",
+      "line": 12
+    },
+    "message": "`pymodbus`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/ur5/articulation_drive/ur_driver.py",
+      "line": 13
+    },
+    "message": "`urx`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/xarm/articulation_drive/xarm_driver.py",
+      "line": 102
+    },
+    "message": "`xarm`: it is imported, but no package of the environment provides it. This source has source/uwlab_assets/uwlab_assets/robots/xarm/__init__.py too, so it can also be that one",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab-and-pace",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/devices/realsense_t265.py",
+      "line": 36
+    },
+    "message": "`pyrealsense2`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab-and-pace",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/devices/rokoko_glove.py",
+      "line": 62
+    },
+    "message": "`lz4`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab-and-pace",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/leap/articulation_drive/dynamixel_client.py",
+      "line": 98
+    },
+    "message": "`dynamixel_sdk`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab-and-pace",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/ur5/articulation_drive/ur_driver.py",
+      "line": 12
+    },
+    "message": "`pymodbus`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab-and-pace",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/ur5/articulation_drive/ur_driver.py",
+      "line": 13
+    },
+    "message": "`urx`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "uwlab-and-pace",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/xarm/articulation_drive/xarm_driver.py",
+      "line": 102
+    },
+    "message": "`xarm`: it is imported, but no package of the environment provides it. This source has source/uwlab_assets/uwlab_assets/robots/xarm/__init__.py too, so it can also be that one",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  }
+]

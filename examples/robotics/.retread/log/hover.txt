@@ -1,0 +1,212 @@
+What retread read and decided for the environment hover. Generated, do not edit.
+
+CODE THAT WAS READ (9)
+  project hw-wrappers
+      5 Python files, which provide hw_wrappers
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/hw_wrappers
+  project mujoco-python-viewer
+      4 Python files, which provide mujoco_viewer
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/mujoco_viewer
+  project neural-wbc-core
+      24 Python files, which provide neural_wbc.core
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/core
+  project neural-wbc-data
+      3 Python files, which provide neural_wbc.data
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/data
+  project neural-wbc-inference-env
+      14 Python files, which provide inference_env
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env
+  project neural-wbc-isaac-lab-wrapper
+      21 Python files, which provide neural_wbc.isaac_lab_wrapper
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper
+  project neural-wbc-mujoco-wrapper
+      10 Python files, which provide mujoco_wrapper
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/mujoco_wrapper
+  project neural-wbc-student-policy
+      9 Python files, which provide neural_wbc.student_policy, neural_wbc.tests
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/student_policy
+  project phc
+      75 Python files, which provide phc
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc
+
+LISTED IN pixi.retread.toml, always wins (5)
+  isaaclab 2.0.0
+      PyPI, ==2.0.0
+      pixi.retread.toml:64
+  neural-wbc-inference-env 0.1.0
+      PyPI, any version
+      pixi.retread.toml:67
+  neural-wbc-isaac-lab-wrapper 0.1.0
+      PyPI, any version
+      pixi.retread.toml:66
+  python
+      conda, 3.10.*
+      pixi.retread.toml:62
+  torch 2.5.1+cu124
+      PyPI, ==2.5.1
+      pixi.retread.toml:65
+
+ADDED, because the code or a requirements file needs it (27)
+  aiohttp 3.14.5
+      imported as `aiohttp`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py:53
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  gym 0.26.2
+      imported as `gym`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/vec_task.py:29
+  gymnasium 1.4.0
+      imported as `gymnasium`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/__init__.py:17
+  hw-wrappers 0.1.0
+      `hw_wrappers.unitree_h1` is imported by neural-wbc-inference-env and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/scripts/s2r_player.py:22
+  joblib 1.6.0
+      imported as `joblib`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py:39
+  lxml 6.2.1
+      imported as `lxml`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_local_robot.py:15
+  matplotlib 3.10.9
+      imported as `matplotlib`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_amp.py:37
+  mujoco-python-viewer 0.1.4
+      required by neural-wbc-inference-env and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:27
+  neural-wbc-core 0.1.0
+      `neural_wbc.core` is imported by neural-wbc-isaac-lab-wrapper and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/body_state.py:19
+  neural-wbc-data 0.1.0
+      `neural_wbc.data` is imported by neural-wbc-isaac-lab-wrapper and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/neural_wbc_env_cfg_h1.py:22
+  neural-wbc-mujoco-wrapper 0.1.0
+      required by neural-wbc-inference-env and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:28
+  neural-wbc-student-policy 0.0.0
+      required by neural-wbc-inference-env and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:29
+  open3d 0.20.0
+      imported as `open3d`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im.py:25
+  opencv-python 4.11.0.86
+      imported as `cv2`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py:53
+  phc 1.0.0
+      `phc.utils` is imported by neural-wbc-isaac-lab-wrapper and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/rewards/rewards.py:30
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  requests 2.34.2
+      imported as `requests`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_mcp_demo.py:25
+  rl-games 1.6.5
+      imported as `rl_games`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_mcp.py:7
+  scikit-image 0.25.2
+      imported as `skimage`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/draw_utils.py:2
+  scipy 1.15.3
+      imported as `scipy`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py:49
+  tensorboardx 2.6.5
+      imported as `tensorboardX`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/amp_agent.py:20
+  torch from https://download.pytorch.org/whl/cu124 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchvision 0.20.1+cu124
+      imported as `torchvision`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/unrealego/network.py:8
+  torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1
+  wandb 0.28.0
+      imported as `wandb`
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/common_agent.py:31
+
+TAKEN FROM CONDA, because PyPI has only its source (1)
+  antlr4-python3-runtime 4.9.3
+      as the conda package antlr-python-runtime
+
+IMPORTED, but no package provides it: needs your decision (15)
+  copycat
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/transform_utils.py:5
+  easydict
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/network_loader.py:7
+  horovod
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/run.py:73
+  ipdb
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py:295
+  isaacgym
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py:42
+  pyvirtualdisplay
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py:65
+  smpl_sim
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/core/neural_wbc/core/reference_motion.py:22
+  smpl_sim
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py:46
+  smplx
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_parser.py:7
+  sru
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/network_builder.py:102
+  stl
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_local_robot.py:28
+  tensorboard_logger
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/logger.py:95
+  termcolor
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/logger.py:14
+  uhc
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py:41
+  unitree_sdk2py
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/hw_wrappers/hw_wrappers/h1_sdk_wrapper.py:21
+
+IMPORTED, and a file of the same source: nothing to install (3)
+  env
+      it is third_party/human2humanoid/phc/phc/env/__init__.py
+      imported at https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_amp_getup.py:34
+  learning
+      it is third_party/human2humanoid/phc/phc/learning/__init__.py
+      imported at https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/amp_agent.py:17
+  utils
+      it is third_party/human2humanoid/phc/phc/utils/__init__.py
+      imported at https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_getup.py:38
+
+SEEN AND NOT ADDED (2)
+  other projects in the same source
+      nothing that is installed needs them; add to pixi.retread.toml what you want of the root folder, third_party/human2humanoid/legged_gym, third_party/human2humanoid/rsl_rl, third_party/rsl_rl
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/
+  submodules
+      code in other git repositories inside this one only counts for the projects there that are used: third_party/human2humanoid
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid
+
+214 packages in total, all in ../lock/hover.toml.

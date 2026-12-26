@@ -1,0 +1,14 @@
+{
+  "name": "mmcv",
+  "version": "2.1.0",
+  "git": "https://github.com/open-mmlab/mmcv.git",
+  "rev": "57c4e25e06e2d4f8a9357c84bcd24089a284dc88",
+  "subdirectory": "",
+  "cuda": true,
+  "headers": [],
+  "newer_standard": true,
+  "optional": [],
+  "needs": [
+    "torch"
+  ]
+}

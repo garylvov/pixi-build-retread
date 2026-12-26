@@ -1,6 +1,6 @@
 //! The contract between the steps. Every module depends on this file and on nothing of another module's internals.
 use serde::{Deserialize, Serialize};
-use std::{collections::BTreeMap, fmt, path::PathBuf};
+use std::{collections::{BTreeMap, BTreeSet}, fmt, path::PathBuf};
 
 /// A distribution name in PEP 503 normal form. The only way to make one is `PackageName::new`.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -51,7 +51,7 @@ impl fmt::Display for Location {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Code {
-    /// pixi.toml is not valid, or says something retread does not support.
+    /// pixi.retread.toml is not valid, or says something retread does not support.
     ManifestInvalid,
     /// Two entries exclude each other.
     EntriesContradict,
@@ -94,6 +94,8 @@ pub enum Code {
     LimitRelaxed,
     /// No package of the environment provides an imported module.
     ImportMissing,
+    /// A package of a dependency file is in no channel of the environment.
+    PackageUnavailable,
     /// A package comes from an index that only the development settings of a dependency name.
     DependencyIndexUsed,
     /// An index has no answer to a question. Never shown: whoever asks handles it.
@@ -162,22 +164,26 @@ pub enum Decision {
     Skipped { subject: String, reason: String, at: Location },
     /// Two packages install the same files with different content, so one overwrites the other. `files` are examples.
     Clash { package: PackageName, other: PackageName, count: usize, files: Vec<String> },
-    /// A project of pixi.toml that states no build system and does not build, so only its dependencies are installed.
+    /// A project that is compiled with packages of the environment, because its build imports them.
+    Compiled { package: PackageName, needs: Vec<String>, at: Location },
+    /// An entry of pixi.retread.toml that is no project or does not build, so only its dependencies are installed.
     NotInstalled { package: PackageName, reason: String, at: Location },
     /// An import of a file in the same source, which is not a package to install.
     Local { module: String, file: String, at: Location },
-    /// An import that neither pixi.toml, the known modules nor the resolved packages provide.
+    /// An import that neither pixi.retread.toml, the known modules nor the resolved packages provide.
     Missing { module: String, reason: String, fix: String, at: Location },
-    /// A package that pixi.toml does not name and that has no file for some platforms, so it is left out there.
+    /// A package that a dependency file asks for and that the conda channels do not have under this name.
+    Unavailable { package: String, reason: String, fix: String, at: Location },
+    /// A package that pixi.retread.toml does not name and that has no file for some platforms, so it is left out there.
     Dropped { package: PackageName, reason: String, platforms: Vec<String>, asked_by: Vec<String> },
     /// A package from an index that only `tool.uv.sources` of a dependency names, because the normal indexes do not have it.
     DependencyIndex { package: PackageName, version: String, index: String, named_by: Option<Location> },
-    /// A limit of a transitive dependency that was not honoured. `because` has the entry of pixi.toml that wins and the other
+    /// A limit of a transitive dependency that was not honoured. `because` has the entry of pixi.retread.toml that wins and the other
     /// choices that were tried.
     Relaxed { package: PackageName, asked_by: String, asked: String, using: String, because: Vec<String> },
     /// PyPI has only a source release for this version and conda-forge has it built, so it comes from conda.
     TakenFromConda { package: PackageName, version: String, conda_name: String },
-    /// An entry added from the known-facts table.
+    /// An entry added from the known-facts table, or a limit that only conda-forge states.
     KnownFact { entry: String, reason: String },
 }
 
@@ -216,7 +222,7 @@ pub struct Platform {
     pub virtual_packages: BTreeMap<String, String>,
 }
 
-/// One environment as the top-level pixi.toml states it, features merged. Never modified after `intent::load`.
+/// One environment as the top-level pixi.retread.toml states it, features merged. Never modified after `intent::load`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Environment {
     pub name: String,
@@ -245,9 +251,52 @@ pub struct Additions {
     pub pypi: Vec<Requirement>,
     pub extra_indexes: Vec<String>,
     pub activation: BTreeMap<String, String>,
-    /// Projects of pixi.toml that cannot be installed. Their dependencies are installed instead, see `Resolution::stand_in`.
+    /// Projects of pixi.retread.toml that cannot be installed. Their dependencies are installed instead, see `Resolution::stand_in`.
     pub not_installed: Vec<PackageName>,
+    /// Entries of pixi.retread.toml that name a folder with code and without a project. What it needs is in `conda` and `pypi`.
+    pub code_only: Vec<PackageName>,
+    pub compiled: Vec<Compiled>,
     pub decisions: Vec<Decision>,
+}
+
+/// A project whose build needs packages of the environment, see `compile`.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Compiled {
+    pub name: PackageName,
+    pub version: String,
+    /// A folder of the workspace, or a repository at a commit.
+    pub source: Source,
+    /// PEP 508 texts.
+    pub dependencies: Vec<String>,
+    pub extras: BTreeMap<String, Vec<String>>,
+    /// The packages that the build imports.
+    pub needs: Vec<String>,
+    /// It compiles for the GPU.
+    pub cuda: bool,
+    /// Folders in `include` of the environment that the project looks for in `/usr/include`.
+    pub headers: Vec<String>,
+    /// nvcc gets C++17 in place of the older standard that the project asks for.
+    pub newer_standard: bool,
+    /// The modules it provides, when only an import asks for it. If it does not compile, they say so when they are imported, and
+    /// the rest is installed. Empty when pixi.retread.toml or a project names it: then the installation fails.
+    pub optional: Vec<String>,
+    /// Of the files, for a folder of the workspace.
+    pub digest: Option<String>,
+    pub at: Location,
+}
+
+impl Compiled {
+    /// All dependencies as the metadata of a wheel states them.
+    pub fn requires_dist(&self) -> Vec<String> {
+        let mut out = self.dependencies.clone();
+        for (extra, list) in &self.extras {
+            out.extend(list.iter().map(|text| match text.split_once(" ; ") {
+                Some((requirement, marker)) => format!("{requirement} ; ({marker}) and extra == '{extra}'"),
+                None => format!("{text} ; extra == '{extra}'"),
+            }));
+        }
+        out
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -270,7 +319,10 @@ pub struct Resolution {
     pub conda_constraints: Vec<CondaRequirement>,
     pub conda: Vec<CondaRequirement>,
     pub decisions: Vec<Decision>,
-    pub solves: u8,
+    /// The missing imports that a selected wheel provides after all, for `detect::settle_missing`, which drops their warnings.
+    #[serde(skip)]
+    pub modules: BTreeSet<String>,
+    pub solves: u32,
 }
 
 /// The committed lock of one environment, `.retread/lock/<environment>.toml`.

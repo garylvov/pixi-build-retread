@@ -1,5 +1,6 @@
 //! The scan of one source tree. It depends on the content only, so environments share it through the store.
 use super::{
+    environment::is_environment_file,
     imports::{self, Folder, Guard, Imports, join},
     metadata::{self, Metadata},
     modules::{self, Modules, Names, Provider},
@@ -17,7 +18,7 @@ use std::{
 };
 
 /// Raise it when the scan of unchanged files gives a different result.
-const SCAN_VERSION: &str = "9";
+const SCAN_VERSION: &str = "15";
 /// Folders whose imports are reported and not added.
 const SIDE_FOLDERS: [&str; 9] =
     ["test", "tests", "doc", "docs", "example", "examples", "benchmark", "benchmarks", "scratch"];
@@ -47,11 +48,20 @@ pub struct Note {
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Tree {
     pub projects: Vec<Project>,
+    /// Folders with code and dependencies, and without project files: nothing there can be installed. `code_only` is set.
+    pub folders: Vec<Project>,
     /// Python files outside every project, such as `scripts/train.py`, one entry per file. `dir` is the file.
     pub scripts: Vec<Project>,
     /// Folders whose project files cannot be read. Only a problem when that project is needed.
     pub broken: BTreeMap<String, Problem>,
     pub notes: Vec<Note>,
+}
+
+/// The folders below `/usr/include` and `/usr/local/include` that a setup.py names.
+fn system_headers(script: &str) -> BTreeSet<String> {
+    let named = ["/usr/include/", "/usr/local/include/"].into_iter().flat_map(|root| script.split(root).skip(1));
+    let folder = |rest: &str| rest.split(|c: char| !(c.is_ascii_alphanumeric() || "+-._/".contains(c))).next().map(|name| name.trim_end_matches('/').to_owned());
+    named.filter_map(folder).filter(|name| !name.is_empty() && !name.contains("..")).collect()
 }
 
 #[derive(Debug, Default, Serialize, Deserialize)]
@@ -77,8 +87,23 @@ pub struct Project {
     /// Modules that a folder on `sys.path` provides, with the file or folder there and the first import.
     pub local: BTreeMap<String, (String, Location)>,
     pub requirements: Requirements,
+    /// Of requirements files that nothing includes. An import takes its package from them.
+    pub unread: Vec<Requirement>,
     pub notes: Vec<Note>,
     pub states_build: bool,
+    /// None when no file states it literally.
+    pub version: Option<String>,
+    pub build_requires: Vec<Requirement>,
+    /// What setup.py cannot run without, except for files beside it, and torch in any case.
+    pub build_imports: BTreeSet<String>,
+    /// setup.py compiles for the GPU.
+    pub builds_cuda: bool,
+    /// What setup.py wants from `/usr/include`, such as `eigen3`. The environment has it in its own `include`.
+    pub system_headers: BTreeSet<String>,
+    /// The C++ standard that setup.py asks for, when it is older than the headers of torch allow.
+    pub old_standard: Option<String>,
+    /// It has no project files, so only its dependencies can be installed.
+    pub code_only: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -127,7 +152,7 @@ fn below<'a>(folder: &str, file: &'a str) -> Option<&'a str> {
     if folder.is_empty() { Some(file) } else { file.strip_prefix(folder)?.strip_prefix('/') }
 }
 
-fn child(folder: &str, name: &str) -> String {
+pub fn child(folder: &str, name: &str) -> String {
     if folder.is_empty() { name.to_owned() } else { format!("{folder}/{name}") }
 }
 
@@ -140,7 +165,7 @@ pub fn collect(root: &Path, use_gitignore: bool) -> Result<Files> {
         let base = name.rsplit('/').next().unwrap_or(name);
         // Isaac-style setup.py files read their version and dependencies from extension.toml. It only counts for the key.
         let is_metadata = metadata::FILES.contains(&base) || base == "extension.toml";
-        if is_code(name) || is_metadata || is_requirements_file(name) {
+        if is_code(name) || is_metadata || is_requirements_file(name) || is_environment_file(name) {
             paths.push(name.to_owned());
         }
     };
@@ -226,7 +251,7 @@ pub fn collect(root: &Path, use_gitignore: bool) -> Result<Files> {
         files.tree_notes.push(Note { subject: "submodules".into(), reason, at: Location { file: first.clone(), line: None } });
     }
     if let Some(first) = gitignores.first() {
-        let reason = "files that git ignores are not scanned unless they are committed; add to pixi.toml what they need".to_owned();
+        let reason = "files that git ignores are not scanned unless they are committed; add to pixi.retread.toml what they need".to_owned();
         files.tree_notes.push(Note { subject: ".gitignore".into(), reason, at: Location { file: first.clone(), line: None } });
     }
     while let Some(name) = paths.pop() {
@@ -315,7 +340,7 @@ fn ignored_and_tracked(folder: &Path) -> std::result::Result<Vec<String>, String
     if why.contains("not a git repository") { Ok(Vec::new()) } else { Err(why) }
 }
 
-fn is_requirements_file(name: &str) -> bool {
+pub fn is_requirements_file(name: &str) -> bool {
     let mut parts = name.rsplit('/');
     let base = parts.next().unwrap_or(name);
     let folder = parts.next().unwrap_or_default();
@@ -402,15 +427,24 @@ pub fn scan(files: &Files, table: &Modules) -> Tree {
     let scan = Scan::new(files, table, dirs);
     let mut projects = Vec::new();
     for (dir, metadata) in found {
-        match scan.project(dir, metadata) {
+        match scan.project(dir, metadata, false) {
             Ok(project) => projects.push(project),
             Err(problem) => {
                 broken.insert(dir.to_owned(), *problem);
             }
         }
     }
+    let mut folders = Vec::new();
+    for dir in scan.code_folders() {
+        match scan.project(&dir, Metadata::default(), true) {
+            Ok(project) => folders.push(project),
+            Err(problem) => {
+                broken.insert(dir, *problem);
+            }
+        }
+    }
     let scripts = scan.scripts();
-    Tree { projects, scripts, broken, notes: files.tree_notes.clone() }
+    Tree { projects, folders, scripts, broken, notes: files.tree_notes.clone() }
 }
 
 struct Scan<'a> {
@@ -567,12 +601,27 @@ impl<'a> Scan<'a> {
         file.into_iter().chain(inside).collect()
     }
 
+    /// Outside every project, and in this repository.
+    fn is_outside(&self, file: &str) -> bool {
+        self.project_of(file).is_none() && !self.in_submodule(file)
+    }
+
+    /// The folders outside every project that state dependencies, and the root when nothing else says what the tree is.
+    fn code_folders(&self) -> BTreeSet<String> {
+        let texts = self.files.texts.keys().filter(|file| self.is_outside(file) && side_folder("", file).is_none());
+        let states = |file: &str| is_environment_file(file) || file.rsplit('/').next() == Some("requirements.txt");
+        let mut out: BTreeSet<String> = texts.clone().filter(|file| states(file)).map(|file| folder_of(file).to_owned()).collect();
+        if out.is_empty() && self.dirs.iter().all(|dir| self.in_submodule(&child(dir, "setup.py"))) && texts.clone().any(|file| is_code(file)) {
+            out.insert(String::new());
+        }
+        out
+    }
+
     fn scripts(&self) -> Vec<Project> {
         // Folders of the tree look like modules when a script runs from the root of the tree.
         let is_folder = |top: &str| self.importable.get("").is_some_and(|names| names.contains(top));
-        let outside = |file: &str| self.project_of(file).is_none() && !self.in_submodule(file);
         let mut out = Vec::new();
-        for &script in self.parsed.keys().filter(|file| outside(file) && side_folder("", file).is_none()) {
+        for &script in self.parsed.keys().filter(|file| self.is_outside(file) && side_folder("", file).is_none()) {
             // Python looks for modules in the folder of the script first.
             let first = Added { folder: Some(folder_of(script).to_owned()), only_file: None, only_side: None };
             let mut found = self.imports_of("", BTreeSet::from([script]), vec![first], &BTreeSet::new());
@@ -602,9 +651,12 @@ impl<'a> Scan<'a> {
         parts.into_keys().map(|part| format!("{name}.{part}")).collect()
     }
 
-    fn project(&self, dir: &str, metadata: Metadata) -> Result<Project> {
+    fn project(&self, dir: &str, metadata: Metadata, code_only: bool) -> Result<Project> {
         let files = self.files;
-        let owns = |file: &str| self.project_of(file) == Some(dir);
+        let owns = |file: &str| match code_only {
+            true => self.is_outside(file) && below(dir, file).is_some(),
+            false => self.project_of(file) == Some(dir),
+        };
         let src = child(dir, "src");
         let has_src = files.modules.iter().any(|f| below(&src, f).is_some() && owns(f))
             && !files.modules.contains(&child(&src, "__init__.py"));
@@ -647,6 +699,19 @@ impl<'a> Scan<'a> {
         let python: BTreeSet<&str> =
             self.parsed.keys().copied().filter(|file| owns(file) && **file != *build_script).collect();
         let count = python.len();
+        // `try: import torch` ends the build too when torch is missing: such a setup.py has nothing to build without it.
+        let mut build_imports = BTreeSet::new();
+        if let Some(Ok(script)) = self.parsed.get(build_script.as_str()) {
+            let needed = script.at_load.iter().filter(|(dots, _)| *dots == 0).map(|(_, module)| module.as_str());
+            let torch = script.imports.iter().map(|import| import.module.as_str()).filter(|module| module.split('.').next() == Some("torch"));
+            let here = |top: &str| self.importable.get(dir).is_some_and(|names| names.contains(top));
+            let tops = needed.chain(torch).filter_map(|module| module.split('.').next());
+            build_imports.extend(tops.filter(|top| !here(top)).map(str::to_owned));
+        }
+        let script = files.texts.get(&build_script).map_or("", |text| text.as_str());
+        let builds_cuda = script.contains("CUDAExtension") || script.contains("nvcc");
+        let system_headers = system_headers(script);
+        let old_standard = ["-std=c++11", "-std=c++14"].into_iter().find(|flag| script.contains(flag)).map(str::to_owned);
         let found = self.imports_of(dir, python, Vec::new(), &own);
         notes.extend(found.notes);
         let inside = |other: &&str| *other != dir && self.project_of(other) == Some(dir);
@@ -660,11 +725,18 @@ impl<'a> Scan<'a> {
         }
 
         let main = child(dir, "requirements.txt");
-        let requirements = if files.texts.contains_key(&main) {
-            requirements::read(files, &main, dir, &self.dirs)?
-        } else {
-            Requirements::default()
-        };
+        let environments = ["environment.yml", "environment.yaml"].map(|name| child(dir, name));
+        let mut stated: Vec<&str> = environments.iter().chain([&main]).map(String::as_str).filter(|file| files.texts.contains_key(*file)).collect();
+        if metadata.dependencies.as_ref().is_some_and(|list| !list.is_empty()) {
+            for file in stated.extract_if(.., |file| is_environment_file(file)) {
+                notes.push(Note {
+                    subject: file.to_owned(),
+                    reason: "the project states its dependencies itself, so this file is not used; add to pixi.retread.toml what you need of it".into(),
+                    at: Location { file: file.to_owned(), line: None },
+                });
+            }
+        }
+        let requirements = requirements::read_all(files, &stated, dir, &self.dirs)?;
         let unread: Vec<&str> = files
             .texts
             .keys()
@@ -675,10 +747,14 @@ impl<'a> Scan<'a> {
         if let Some(first) = unread.first() {
             notes.push(Note {
                 subject: "other requirements files".into(),
-                reason: format!("only requirements.txt is used; add what you need from {} to pixi.toml", unread.join(", ")),
+                reason: format!("only requirements.txt is used in full, and what the code imports from {}; add to pixi.retread.toml what else you need", unread.join(", ")),
                 at: Location { file: (*first).to_owned(), line: None },
             });
         }
+
+        // One that cannot be read is one more file that is not used.
+        let read = |file: &&str| requirements::read(files, file, dir, &self.dirs).map(|read| read.entries).unwrap_or_default();
+        let unread = unread.iter().flat_map(read).collect();
 
         Ok(Project {
             dir: dir.to_owned(),
@@ -688,14 +764,23 @@ impl<'a> Scan<'a> {
             extras: metadata.extras,
             uv_sources: metadata.uv_sources,
             loads: exported.iter().map(|name| (name.clone(), self.loads(&roots, name))).collect(),
-            exported,
+            // Python finds the modules of a folder only from the folder itself.
+            exported: if code_only { BTreeSet::new() } else { exported },
             files: count,
             reached: found.reached,
             imports: found.imports,
             local: found.local,
             requirements,
+            unread,
             notes,
             states_build: metadata.states_build,
+            version: metadata.version,
+            build_requires: metadata.build_requires,
+            build_imports,
+            builds_cuda,
+            system_headers,
+            old_standard,
+            code_only,
         })
     }
 

@@ -1,0 +1,105 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# Nine robot learning projects and a set of vision packages that do not fit one environment: two releases of Isaac Lab, three of torch, two of numpy.
+# Listed is what a person decides, and limits that the packages forgot to state. retread finds the rest and settles the conflicts.
+# To run Isaac Sim you have to accept NVIDIA's licence yourself: OMNI_KIT_ACCEPT_EULA=YES.
+[workspace]
+name = "robotics"
+channels = ["conda-forge"]
+platforms = [
+  { name = "cpu", subdir = "linux-64", glibc = "2.34" },
+  { name = "cuda", subdir = "linux-64", glibc = "2.34", cuda = "12" },
+  { name = "isaac", subdir = "linux-64", glibc = "2.35", cuda = "12" },
+]
+
+[environments]
+unitree-rl-lab = { features = ["isaac", "isaaclab", "unitree-rl-lab"] }
+gr00t = { features = ["isaac", "isaaclab", "gr00t"] }
+uwlab = { features = ["isaac", "isaaclab", "uwlab"] }
+pace = { features = ["isaac", "isaaclab", "pace"] }
+# Two projects in one environment.
+uwlab-and-pace = { features = ["isaac", "isaaclab", "uwlab", "pace"] }
+hover = { features = ["isaac", "hover"] }
+flashsac = { features = ["isaac", "python-3-11", "flashsac"] }
+holosoma = { features = ["cuda", "python-3-11", "holosoma"] }
+newton = { features = ["cuda", "newton"] }
+unitree-sdk = { features = ["cpu", "python-3-11", "unitree-sdk"] }
+vision = { features = ["cuda", "vision"] }
+
+[feature.cpu]
+platforms = ["cpu"]
+[feature.cuda]
+platforms = ["cuda"]
+[feature.isaac]
+platforms = ["isaac"]
+[feature.isaac.pypi-options]
+extra-index-urls = ["https://pypi.nvidia.com"]
+
+[feature.python-3-11.dependencies]
+python = "3.11.*"
+
+# Isaac Sim needs a newer libstdc++ than some computers have.
+[feature.isaaclab.dependencies]
+python = "3.11.*"
+libstdcxx-ng = ">=13"
+[feature.isaaclab.pypi-dependencies]
+isaaclab = { version = "==2.3.*", extras = ["isaacsim", "all"] }
+torch = "==2.7.0"
+
+[feature.unitree-rl-lab.pypi-dependencies]
+unitree_rl_lab = { git = "https://github.com/unitreerobotics/unitree_rl_lab.git", rev = "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3", subdirectory = "source/unitree_rl_lab" }
+
+[feature.gr00t.pypi-dependencies]
+gr00t = { git = "https://github.com/NVlabs/GR00T-VisualSim2Real.git", rev = "92bf0863d4a9b6ee29849736152b7769bd45c49c" }
+
+[feature.uwlab.pypi-dependencies]
+uwlab_tasks = { git = "https://github.com/UW-Lab/UWLab.git", rev = "36d98afe1166f546083fc6e3c5d5bee04b486d84", subdirectory = "source/uwlab_tasks" }
+uwlab_rl = { git = "https://github.com/UW-Lab/UWLab.git", rev = "36d98afe1166f546083fc6e3c5d5bee04b486d84", subdirectory = "source/uwlab_rl" }
+
+[feature.pace.pypi-dependencies]
+pace_sim2real = { git = "https://github.com/leggedrobotics/pace-sim2real.git", rev = "9de8094bf50942516c89b66f48555058a7d3b632", subdirectory = "source/pace_sim2real" }
+
+[feature.hover.dependencies]
+python = "3.10.*"
+[feature.hover.pypi-dependencies]
+isaaclab = { version = "==2.0.0", extras = ["isaacsim"] }
+torch = "==2.5.1"
+neural_wbc_isaac_lab_wrapper = { git = "https://github.com/NVlabs/HOVER.git", rev = "8088f6cfb42a8f307dc614735197796a86ce8490", subdirectory = "neural_wbc/isaac_lab_wrapper" }
+neural_wbc_inference_env = { git = "https://github.com/NVlabs/HOVER.git", rev = "8088f6cfb42a8f307dc614735197796a86ce8490", subdirectory = "neural_wbc/inference_env" }
+
+[feature.flashsac.pypi-dependencies]
+flashrl = { git = "https://github.com/Holiday-Robot/FlashSAC.git", rev = "87edc9061150ae9e962dd84e6544e27a1554b3ab" }
+# rliable needs arch 7, which does not load with pandas 3, without saying so.
+pandas = "<3"
+
+[feature.holosoma.pypi-dependencies]
+torch = "==2.10.0"
+numpy = "==1.26.4"
+holosoma = { git = "https://github.com/amazon-far/holosoma.git", rev = "c5c836c68f423ac4565f57801ff4ff47ea56e5ac", subdirectory = "src/holosoma" }
+holosoma-inference = { git = "https://github.com/amazon-far/holosoma.git", rev = "c5c836c68f423ac4565f57801ff4ff47ea56e5ac", subdirectory = "src/holosoma_inference" }
+holosoma-retargeting = { git = "https://github.com/amazon-far/holosoma.git", rev = "c5c836c68f423ac4565f57801ff4ff47ea56e5ac", subdirectory = "src/holosoma_retargeting" }
+
+[feature.newton.dependencies]
+python = "3.12.*"
+[feature.newton.pypi-dependencies]
+torch = "==2.10.0"
+newton = { git = "https://github.com/newton-physics/newton.git", rev = "ce11136b3a28390944f7fe5a32801b31d8aa5670", extras = ["sim"] }
+
+# pytorch3d is not on PyPI. retread takes the build for this torch and CUDA from https://github.com/MiroPsota/torch_packages_builder
+[feature.vision.dependencies]
+python = "3.12.*"
+[feature.vision.pypi-dependencies]
+torch = "==2.10.0"
+torchvision = "*"
+torchaudio = "*"
+pytorch3d = "*"
+open3d = "*"
+kornia = "*"
+transformers = "*"
+ultralytics = "*"
+trimesh = "*"
+
+# The C library that cyclonedds is built with.
+[feature.unitree-sdk.dependencies]
+cyclonedds = "==0.10.5"
+[feature.unitree-sdk.pypi-dependencies]
+unitree_sdk2py = { git = "https://github.com/unitreerobotics/unitree_sdk2_python.git", rev = "4f12b0134e87ae33f3401bebf1c49f527dff4abd" }

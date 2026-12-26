@@ -30,6 +30,8 @@ pub(super) struct Script {
     metadata: BTreeMap<&'static str, &'static str>,
     conda: BTreeMap<(&'static str, &'static str), &'static str>,
     conda_dependencies: BTreeMap<&'static str, &'static str>,
+    /// What conda-forge asks for in a PyPI release, one build for linux-64.
+    conda_asks: BTreeMap<(&'static str, &'static str), &'static str>,
     /// The code in a wheel, by file name.
     code: BTreeMap<&'static str, Vec<(&'static str, u32)>>,
     /// Packages that do not build, with the error.
@@ -81,6 +83,14 @@ impl Outside for Script {
     }
     fn conda_dependencies(&self, conda_name: &str, _: &str) -> Result<Option<Vec<String>>> {
         Ok(Some(self.conda_dependencies.get(conda_name).map(|name| name.to_string()).into_iter().collect()))
+    }
+    fn conda_releases(&self, releases: &[&(PackageName, String)]) -> Result<Vec<Option<CondaRelease>>> {
+        let build = |ask: &&str| CondaBuild { subdir: "linux-64".into(), number: 0, asks: vec!["python_abi 3.11.* *_cp311".into(), ask.to_string()] };
+        let of = |(name, version): &(PackageName, String)| {
+            let release = (name.as_str(), version.as_str());
+            self.conda_asks.get(&release).or(self.conda.get(&release).map(|_| &"libfoo")).map(build)
+        };
+        Ok(releases.iter().map(|r| Some(CondaRelease { name: format!("{}-core {}", r.0, r.1), same: true, builds: vec![of(r)?] })).collect())
     }
     fn pypi_names(&self, conda_name: &str) -> Result<Vec<PackageName>> {
         Ok(self.pypi.get(conda_name).map(|name| PackageName::new(name)).into_iter().collect())
@@ -134,7 +144,7 @@ fn held(name: &str, version: &str) -> LockedPackage {
 }
 
 pub(super) fn at(line: usize) -> Location {
-    Location { file: "pixi.toml".into(), line: Some(line) }
+    Location { file: "pixi.retread.toml".into(), line: Some(line) }
 }
 
 fn environment(pypi: &[(&str, &str)]) -> Environment {
@@ -208,6 +218,44 @@ fn the_requirements_of_the_file_that_is_installed_count() {
     let projects = script.projects.borrow();
     let told = &projects[1]["tool"]["uv"]["dependency-metadata"][0];
     assert_eq!((told["name"].as_str(), told["requires-dist"][0].as_str()), (Some("core"), Some("networkx==3.3")));
+}
+
+/// Seen with Isaac Sim: pyarrow 26 has no requirements on PyPI and does not load with numpy 1.
+#[test]
+fn a_limit_that_only_conda_forge_states_is_kept() {
+    let answer = |pyarrow: &str| {
+        let wheel = package("pyarrow", pyarrow, &[]).replace("py3-none-any", "cp311-cp311-manylinux_2_28_x86_64");
+        locked(&(root(&["pyarrow", "numpy"]) + &wheel + &package("numpy", "1.26.0", &[])))
+    };
+    let mut script = Script::new(vec![answer("26.0.1"), answer("25.0.1")]);
+    script.metadata.insert("pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl", "Name: pyarrow\n\ntext");
+    script.metadata.insert("pyarrow-25.0.1-cp311-cp311-manylinux_2_28_x86_64.whl", "Name: pyarrow\n\ntext");
+    script.conda_asks.insert(("pyarrow", "26.0.1"), "numpy >=2.0,<3");
+    script.conda_asks.insert(("pyarrow", "25.0.1"), "numpy >=1.23,<3");
+    let result = run(&environment(&[("pyarrow", ""), ("numpy", "==1.26.0")]), &script).unwrap();
+    assert!(result.packages.contains(&held("pyarrow", "25.0.1")));
+    let projects = script.projects.borrow();
+    let told = &projects[1]["tool"]["uv"]["dependency-metadata"][0];
+    assert_eq!(told["name"].as_str(), Some("pyarrow"));
+    assert!(told["requires-dist"][0].as_str().unwrap().starts_with("numpy>=2.0,<3 ; "), "{told}");
+    let Decision::KnownFact { entry, .. } = &result.decisions[0] else { panic!("{:?}", result.decisions) };
+    assert_eq!(entry, "pyarrow 26.0.1 needs numpy>=2.0,<3");
+}
+
+#[test]
+fn conda_builds_that_disagree_and_old_upper_limits_do_not_count() {
+    let build = |ask: &str| CondaBuild { subdir: "linux-64".into(), number: 0, asks: vec![ask.into()] };
+    let release = |same, asks: &[&str]| CondaRelease { name: "x 1".into(), same, builds: asks.iter().map(|a| build(a)).collect() };
+    let limits = |release: &CondaRelease| conda_limits(release, "linux-64", (3, 11), &PackageName::new("numpy")).map(|l| l.text);
+    assert_eq!(limits(&release(true, &["numpy >=2.0,<3"])).as_deref(), Some(">=2.0,<3"));
+    assert_eq!(limits(&release(false, &["numpy >=2.0,<3"])).as_deref(), Some(">=2.0"));
+    assert_eq!(limits(&release(true, &["numpy >=2.0,<3", "numpy >=1.23,<3"])), None);
+    assert_eq!(limits(&release(true, &["numpy >=2.0,<3", "scipy"])), None);
+    assert_eq!(limits(&release(true, &["numpy"])), None);
+    // pyarrow-core 26.0.0 was built again with the right limit.
+    let mut corrected = release(true, &["numpy >=1.23,<3", "numpy >=2.0,<3"]);
+    corrected.builds[1].number = 1;
+    assert_eq!(limits(&corrected).as_deref(), Some(">=2.0,<3"));
 }
 
 #[test]
@@ -341,6 +389,21 @@ fn a_source_only_release_is_taken_from_conda_without_a_failure() {
     assert_eq!(result.conda[0].name, "flatdict");
 }
 
+/// Seen with pyopengl 3.1.0, which conda-forge has for Python 2.7 to 3.6.
+#[test]
+fn a_conda_package_for_another_python_is_not_taken() {
+    let graph = root(&["flatdict"])
+        + "[[package]]\nname = \"flatdict\"\nversion = \"4.0.1\"\nsource = { registry = \"https://pypi.org/simple\" }\n\
+           sdist = { url = \"https://files.pythonhosted.org/flatdict-4.0.1.tar.gz\" }\n";
+    for (python, taken) in [("python 3.6*", false), ("python 2.7*", false), ("python >=3.11,<3.12.0a0", true), ("python >=3.6", true)] {
+        let mut script = Script::new(vec![locked(&graph)]);
+        script.conda.insert(("flatdict", "4.0.1"), "flatdict");
+        script.conda_asks.insert(("flatdict", "4.0.1"), python);
+        let result = run(&environment(&[("flatdict", "==4.0.1")]), &script).unwrap();
+        assert_eq!(!result.conda.is_empty(), taken, "{python}");
+    }
+}
+
 /// Seen with sentence-transformers 2.2.2: conda's package brought conda's torch into an environment with torch from PyPI.
 #[test]
 fn a_conda_package_that_brings_its_own_copy_of_a_pypi_package_is_not_taken() {
@@ -368,7 +431,7 @@ fn a_top_level_entry_wins_and_the_loser_is_recorded() {
     assert_eq!(result.overrides[0].at, at(11));
     assert!(matches!(
         result.decisions.as_slice(),
-        [Decision::Relaxed { because, using, .. }] if using == "2.2.6" && *because == ["pixi.toml line 11: numpy ==2.2.6"]
+        [Decision::Relaxed { because, using, .. }] if using == "2.2.6" && *because == ["pixi.retread.toml line 11: numpy ==2.2.6"]
     ));
 }
 
@@ -386,7 +449,7 @@ fn an_override_keeps_the_extras_another_package_asks_for() {
 fn contradicting_top_level_entries_fail_before_uv_runs() {
     let script = Script::new(Vec::new());
     let problem = run(&environment(&[("numpy", "==1.26.4"), ("numpy", ">=2")]), &script).unwrap_err();
-    assert_eq!(problem.why, ["pixi.toml line 10: numpy ==1.26.4", "pixi.toml line 11: numpy >=2"]);
+    assert_eq!(problem.why, ["pixi.retread.toml line 10: numpy ==1.26.4", "pixi.retread.toml line 11: numpy >=2"]);
 }
 
 /// Seen with nsight-compute, which the table by name calls pip.
@@ -435,8 +498,8 @@ fn a_conflict_without_a_package_to_relax_stops_and_names_the_lines() {
     let script = Script::new(vec![failed("", text)]);
     let problem = run(&environment(&[("numpy", "==99")]), &script).unwrap_err();
     assert!(problem.output.iter().any(|line| line.contains("no version of numpy==99")));
-    assert_eq!(problem.why, ["pixi.toml line 10: numpy ==99"]);
-    assert!(problem.fix.contains("pixi.toml line 10"));
+    assert_eq!(problem.why, ["pixi.retread.toml line 10: numpy ==99"]);
+    assert!(problem.fix.contains("pixi.retread.toml line 10"));
 }
 
 #[test]
@@ -669,7 +732,7 @@ fn a_release_for_a_newer_glibc_is_passed_over() {
     let script = Script::new(vec![open3d("0.20.0", "manylinux_2_35_x86_64"), failed("", text)]);
     let problem = resolve_with(Path::new("/work/space"), &env, &add, &[], &[], &script).unwrap_err();
     assert!(problem.what.contains("glibc 2.34, but 2.35 is needed"));
-    assert!(problem.why[0].contains("asked for by detection (pixi.toml line 3)"));
+    assert!(problem.why[0].contains("asked for by detection (pixi.retread.toml line 3)"));
     assert!(problem.output.last().unwrap().contains("only open3d>=0.20.0 is available"));
 }
 
@@ -726,6 +789,29 @@ fn a_release_that_does_not_build_is_left_out_unless_someone_wants_it() {
     assert!(run(&env, &script).unwrap().packages.contains(&held("cyclonedds", "0.10.2")), "conda has the library");
 }
 
+/// Seen with openfold, which pins dm-tree 0.1.6. That has only source, and later releases have wheels.
+#[test]
+fn a_pin_on_a_release_that_does_not_build_is_dropped_before_the_package() {
+    let source = package("dm-tree", "0.1.6", &[]).replace("wheels = [{", "sdist = { url = \"https://files.pythonhosted.org/d.tar.gz\" }\nunused = [{");
+    let pinned = || locked(&(root(&["a", "dm-tree"]) + &package("a", "1", &[]) + &source));
+    let pin = Requirement { specifier: "==0.1.6".into(), at: at(3), ..environment(&[("dm-tree", "")]).pypi.remove(0) };
+    let add = Additions { pypi: vec![pin], ..Additions::default() };
+    let solve = |second: Vec<Run>| {
+        let mut script = Script::new(std::iter::once(pinned()).chain(second).collect());
+        script.broken.insert("dm-tree", "no CMake");
+        let result = resolve_with(Path::new("/work/space"), &environment(&[("a", "")]), &add, &[], &[], &script).unwrap();
+        (script, result)
+    };
+    let (script, result) = solve(vec![locked(&(root(&["a", "dm-tree"]) + &package("a", "1", &[]) + &package("dm-tree", "0.1.9", &[])))]);
+    assert!(result.packages.contains(&held("dm-tree", "0.1.9")), "{:?}", result.packages);
+    let limits = script.projects.borrow()[1]["tool"]["uv"]["constraint-dependencies"].to_string();
+    assert!(limits.contains("dm-tree!=0.1.6"), "{limits}");
+
+    let none = failed("", "error: No solution found when resolving dependencies\n  cause: Because only dm-tree==0.1.6 is available, your project cannot be used\n");
+    let (_, result) = solve(vec![none, locked(&(root(&["a"]) + &package("a", "1", &[])))]);
+    assert!(result.decisions.iter().any(|d| matches!(d, Decision::Dropped { package, .. } if package.as_str() == "dm-tree")));
+}
+
 /// Seen with mujoco 3.8 beside mujoco-core 4.2, which the newest mujoco-mjx asks for.
 #[test]
 fn an_older_release_is_used_when_the_newest_one_brings_files_of_another_package() {
@@ -747,7 +833,9 @@ fn an_older_release_is_used_when_the_newest_one_brings_files_of_another_package(
     let limits = script.projects.borrow()[1]["tool"]["uv"]["constraint-dependencies"].to_string();
     assert!(limits.contains("mujoco-core<0"), "{limits}");
 
-    let script = with_files(vec![clash(), failed("", "error: No solution found when resolving dependencies\n  cause: Because mujoco-mjx==4.2.0 depends on mujoco-core>=4.2.0\n")]);
+    // The second one is for mujoco in place of mujoco-core.
+    let none = || failed("", "error: No solution found when resolving dependencies\n  cause: Because mujoco-mjx==4.2.0 depends on mujoco-core>=4.2.0\n");
+    let script = with_files(vec![clash(), none(), none()]);
     let result = run(&env, &script).unwrap();
     assert!(result.decisions.iter().any(|d| matches!(d, Decision::Clash { .. })), "nothing else fits, so it is a warning");
 }
@@ -768,12 +856,43 @@ fn of_two_variants_of_a_release_the_one_with_less_code_is_left_out() {
     let headless = package("cv-headless", "4", &[]);
     let script = with_files(vec![locked(&(named.clone() + &package("cv", "4", &[]) + &headless)), locked(&(named.replace("{ name = \"cv\" }", "") + &headless))]);
     run(&environment(&[("a", ""), ("b", ""), ("cv-headless", "")]), &script).unwrap();
-    assert_eq!(script.overrides(1), ["cv ; python_version < '0'"], "the one that pixi.toml names stays");
+    assert_eq!(script.overrides(1), ["cv ; python_version < '0'"], "the one that pixi.retread.toml names stays");
 
     let script = with_files(vec![both, one]);
     let result = run(&environment(&[("a", ""), ("b", "")]), &script).unwrap();
     assert_eq!(script.overrides(1), ["cv-headless ; python_version < '0'"]);
     assert!(result.decisions.iter().any(|d| matches!(d, Decision::Dropped { package, .. } if package.as_str() == "cv-headless")));
+}
+
+/// Seen with BEHAVIOR-1K: lerobot asks for an older opencv-python-headless than the opencv-python of others.
+#[test]
+fn a_variant_stands_in_for_another_one_within_its_limits() {
+    let lock = root(&["a", "b"]) + &package("a", "1", &["cv"]) + &package("b", "1", &["cv-headless"]) + &package("cv", "5", &[]) + &package("cv-headless", "4", &[]);
+    let both = Run { stderr: "DEBUG Adding transitive dependency for b==1: cv-headless<4.14\n".into(), ..locked(&lock) };
+    let one = || locked(&(root(&["a", "b"]) + &package("a", "1", &["cv"]) + &package("b", "1", &[]) + &package("cv", "4", &[])));
+    let none = || failed("", "error: No solution found when resolving dependencies\n  cause: Because b==1 depends on cv-headless, your project cannot be used\n");
+    // The first two answers are for doing without one of them.
+    let mut script = Script::new(vec![both, none(), none(), one(), one()]);
+    script.code.insert("cv-5-py3-none-any.whl", vec![("cv2/__init__.py", 1), ("cv2/config-5.py", 3)]);
+    script.code.insert("cv_headless-4-py3-none-any.whl", vec![("cv2/__init__.py", 2), ("cv2/config-4.py", 3)]);
+    let result = run(&environment(&[("a", ""), ("b", "")]), &script).unwrap();
+    assert!(result.packages.contains(&held("cv", "4")), "{:?}", result.packages);
+    let limits = script.projects.borrow()[3]["tool"]["uv"]["constraint-dependencies"].to_string();
+    assert!(limits.contains("cv<4.14"), "{limits}");
+    assert!(result.decisions.iter().any(|d| matches!(d, Decision::Dropped { package, reason, .. } if package.as_str() == "cv-headless" && reason.contains("stands in"))));
+}
+
+/// Seen with openpi, which imports orbax and asks for orbax-checkpoint.
+#[test]
+fn a_selected_wheel_can_provide_a_missing_import() {
+    let missing = |module: &str| Decision::Missing { module: module.into(), reason: String::new(), fix: String::new(), at: at(1) };
+    let add = Additions { decisions: ["orbax", "orb", "dlimp", "single", "native"].map(missing).to_vec(), ..Additions::default() };
+    let mut script = Script::new(vec![locked(&(root(&["orbax-checkpoint"]) + &package("orbax-checkpoint", "1", &[])))]);
+    let files = vec![("orbax/checkpoint/__init__.py", 1), ("single.py", 2), ("native.cpython-311-x86_64-linux-gnu.so", 3)];
+    script.code.insert("orbax_checkpoint-1-py3-none-any.whl", files);
+    let env = environment(&[("orbax-checkpoint", "")]);
+    let result = resolve_with(Path::new("/work/space"), &env, &add, &[], &[], &script).unwrap();
+    assert_eq!(result.modules.iter().map(String::as_str).collect::<Vec<_>>(), ["native", "orbax", "single"]);
 }
 
 #[test]

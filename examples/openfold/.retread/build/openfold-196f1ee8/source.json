@@ -1,0 +1,14 @@
+{
+  "name": "openfold",
+  "version": "2.2.0",
+  "git": "https://github.com/aqlaboratory/openfold",
+  "rev": "be2ec1841f16c966c65ae0e7599ebbadc725757d",
+  "subdirectory": "",
+  "cuda": true,
+  "headers": [],
+  "newer_standard": false,
+  "optional": [],
+  "needs": [
+    "torch"
+  ]
+}

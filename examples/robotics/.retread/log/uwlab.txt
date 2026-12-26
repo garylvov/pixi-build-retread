@@ -1,0 +1,154 @@
+What retread read and decided for the environment uwlab. Generated, do not edit.
+
+CODE THAT WAS READ (4)
+  project uwlab
+      109 Python files, which provide uwlab.actuators, uwlab.assets, uwlab.controllers, uwlab.devices, uwlab.envs, uwlab.genes, uwlab.managers, uwlab.scene, uwlab.sim, uwlab.terrains, uwlab.ui, uwlab.utils
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab
+  project uwlab-assets
+      57 Python files, which provide uwlab_assets
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets
+  project uwlab-rl
+      12 Python files, which provide uwlab_rl.rsl_rl, uwlab_rl.skrl, uwlab_rl.wrappers
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_rl
+  project uwlab-tasks
+      179 Python files, which provide uwlab_tasks
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks
+
+LISTED IN pixi.retread.toml, always wins (6)
+  isaaclab 2.3.2.post1
+      PyPI, ==2.3.*
+      pixi.retread.toml:45
+  libstdcxx-ng
+      conda, >=13
+      pixi.retread.toml:43
+  python
+      conda, 3.11.*
+      pixi.retread.toml:42
+  torch 2.7.0+cu128
+      PyPI, ==2.7.0
+      pixi.retread.toml:46
+  uwlab-rl 0.1.3
+      PyPI, any version
+      pixi.retread.toml:56
+  uwlab-tasks 0.13.8
+      PyPI, any version
+      pixi.retread.toml:55
+
+ADDED, because the code or a requirements file needs it (19)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  gymnasium 1.2.0
+      imported as `gymnasium`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/direct/cartpole/__init__.py:10
+  matplotlib 3.10.3
+      imported as `matplotlib`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/ui/widgets/image_plot.py:9
+  numpy 1.26.0
+      imported as `numpy`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/factory_extension/mdp/actions/task_space_actions_nist.py:8
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  prettytable 3.3.0
+      imported as `prettytable`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/assets/articulation/articulation.py:13
+  pyyaml 6.0.2
+      imported as `yaml`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/utils.py:17
+  requests 2.32.3
+      imported as `requests`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/envs/mdp/actions/pca_actions.py:13
+  scipy 1.15.3
+      imported as `scipy`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/events.py:12
+  tensordict 0.14.3
+      imported as `tensordict`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/classic/cartpole/mdp/symmetry.py:11
+  toml 0.10.2
+      imported as `toml`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/__init__.py:9
+  torch from https://download.pytorch.org/whl/cu128 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchaudio from https://download.pytorch.org/whl/cu128 ==2.7.0
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
+  torchvision from https://download.pytorch.org/whl/cu128 ==0.22.0
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
+  trimesh 4.5.1
+      imported as `trimesh`. This source has source/uwlab/uwlab/terrains/trimesh/__init__.py too, so it can also be that one
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/events.py:14
+  uwlab 0.8.6
+      `uwlab.genes` is imported by uwlab-tasks and part of the same source
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/locomotion/risky_terrains/config/anymal_c/agents/genome_cfg.py:8
+  uwlab-assets 0.5.2
+      `uwlab_assets.UWLAB_CLOUD_ASSETS_DIR` is imported by uwlab-tasks and part of the same source
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/factory_extension/factory_assets_cfg.py:13
+  warp-lang 1.20.1
+      imported as `warp`
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/collision_analyzer.py:13
+
+TAKEN FROM CONDA, because PyPI has only its source (2)
+  antlr4-python3-runtime 4.9.3
+      as the conda package antlr-python-runtime
+  pyperclip 1.8.0
+      as the conda package pyperclip
+
+IMPORTED, but no package provides it: needs your decision (6)
+  dynamixel_sdk
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/leap/articulation_drive/dynamixel_client.py:98
+  lz4
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/devices/rokoko_glove.py:62
+  pymodbus
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/ur5/articulation_drive/ur_driver.py:12
+  pyrealsense2
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/devices/realsense_t265.py:36
+  urx
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/ur5/articulation_drive/ur_driver.py:13
+  xarm
+      it is imported, but no package of the environment provides it. This source has source/uwlab_assets/uwlab_assets/robots/xarm/__init__.py too, so it can also be that one
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/xarm/articulation_drive/xarm_driver.py:102
+
+SEEN AND NOT ADDED (10)
+  extra `all`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_rl/setup.py:40
+  hydra
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/utils/hydra.py:10
+  imports in source/uwlab_assets/test
+      this is not part of the installed project; add to pixi.retread.toml what you need of pytest
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/test
+  imports in source/uwlab_tasks/test
+      this is not part of the installed project; add to pixi.retread.toml what you need of carb, env_test_utils, gymnasium, hydra, isaacsim, omni, pytest
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/test
+  install_requires
+      it is not a literal list, so only the build knows all of it; an import it covers can be added again
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/setup.py:64
+  omegaconf
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/utils/hydra.py:14
+  requirements of isaacsim-core 5.1.0.0 for other platforms
+      its files differ in what they ask for; those of the file that is installed here are used
+      https://pypi.nvidia.com/isaacsim-core/
+  uwlab
+      `uwlab.assets` is imported, but its project in the same source cannot load here: it needs `isaacsim`, which pixi.retread.toml does not name for this environment
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/track_goal/config/xarm_leap/track_goal_xarm_leap_deployment.py:20
+  uwlab
+      `uwlab.envs` is imported, but its project in the same source cannot load here: it needs `isaacsim`, which pixi.retread.toml does not name for this environment
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/locomotion/advance_skills/mdp/__init__.py:10
+  uwlab
+      `uwlab.scene` is imported, but its project in the same source cannot load here: it needs `isaacsim`, which pixi.retread.toml does not name for this environment
+      https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/track_goal/config/xarm_leap/track_goal_xarm_leap_deployment.py:23
+
+219 packages in total, all in ../lock/uwlab.toml.

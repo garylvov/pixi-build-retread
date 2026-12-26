@@ -1,0 +1,9 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+ADDED, because the code or a requirements file needs it (2)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+
+0 packages in total, all in ../lock/default.toml.
