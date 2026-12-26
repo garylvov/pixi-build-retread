@@ -1,0 +1,109 @@
+# The only table of facts that no package metadata states. Every row has a reason and a source.
+# "fixture" is the pixi.toml of the workspace that retread was first tried on, written by hand before retread.
+# Changing this file changes results: raise VERSION in facts.rs.
+
+[minimum.uv]
+version = "0.13.10"
+reason = "advisory of 2026-10-26 (0.13.4), then GHSA-vjvj-3m3f-fgmm; raised by the maintainer"
+source = "https://github.com/astral-sh/uv/security/advisories/GHSA-vjvj-3m3f-fgmm"
+
+[minimum.pixi]
+version = "0.86.0"
+reason = "first release with the uv security fix; raised by the maintainer"
+source = "https://github.com/prefix-dev/pixi/releases/tag/v0.86.0"
+
+[minimum.python]
+version = "3.9"
+reason = "Python 3.8 is not supported"
+source = "maintainer decision of 2026-12-25"
+
+[minimum.pip]
+version = "26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+source = "maintainer decision of 2026-12-25"
+# conda-forge has no pip this new below this Python, so a conda `pip` entry there cannot meet the floor.
+conda_needs_python = "3.11"
+
+[minimum.certifi]
+version = "2026.10.19"
+reason = "security floor"
+source = "maintainer decision of 2026-12-25"
+
+[minimum.ca-certificates]
+version = "2026.10.19"
+reason = "security floor"
+source = "maintainer decision of 2026-12-25"
+
+[minimum.sigstore]
+version = "4.5.1"
+reason = "security floor, applied only where sigstore is used"
+source = "maintainer decision of 2026-12-25"
+
+[torch]
+index_base = "https://download.pytorch.org/whl/"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+source = "https://pytorch.org/get-started/previous-versions/ and https://download.pytorch.org/whl/"
+
+[[torch.release]]
+torch = "2.0.0"
+cuda = ["cu117", "cu118"]
+
+[[torch.release]]
+torch = "2.5.1"
+torchvision = "0.20.1"
+torchaudio = "2.5.1"
+cuda = ["cu118", "cu121", "cu124"]
+
+[[torch.release]]
+torch = "2.7.0"
+torchvision = "0.22.0"
+torchaudio = "2.7.0"
+cuda = ["cu118", "cu126", "cu128"]
+
+[[torch.release]]
+torch = "2.9.1"
+torchvision = "0.24.1"
+torchaudio = "2.9.1"
+cuda = ["cu126", "cu128", "cu130"]
+
+[[torch.release]]
+torch = "2.10.0"
+torchvision = "0.25.0"
+torchaudio = "2.10.0"
+cuda = ["cu126", "cu128", "cu130"]
+
+[[torch.release]]
+torch = "2.11.0"
+torchvision = "0.26.0"
+torchaudio = "2.11.0"
+cuda = ["cu126", "cu128", "cu130"]
+
+[pytorch3d]
+index = "https://miropsota.github.io/torch_packages_builder"
+reason = "pytorch3d publishes no wheels on PyPI; these are built per torch and CUDA version"
+source = "https://github.com/facebookresearch/pytorch3d/discussions/1752"
+
+[[pytorch3d.build]]
+torch = "2.7.0"
+cuda = "cu128"
+version = "0.7.8+pt2.7.0cu128"
+
+[[pytorch3d.build]]
+torch = "2.10.0"
+cuda = "cu128"
+version = "0.7.9+d9839a9pt2.10.0cu128"
+
+# Activation variables that depend only on a conda package being listed.
+[[activation]]
+when_conda = ["cuda-toolkit", "cuda-nvcc_linux-64"]
+name = "CUDA_HOME"
+value = "$CONDA_PREFIX"
+reason = "torch.compile and Triton look for ptxas under CUDA_HOME"
+source = "fixture pixi.toml, feature gpu"
+
+[[activation]]
+when_conda = ["cyclonedds"]
+name = "CYCLONEDDS_HOME"
+value = "$CONDA_PREFIX"
+reason = "the Python binding finds the CycloneDDS C library through it"
+source = "fixture pixi.toml, features jetson and h1-2-real"

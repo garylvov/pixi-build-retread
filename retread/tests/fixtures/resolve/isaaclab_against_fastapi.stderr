@@ -1,0 +1,9 @@
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (27.2MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Using CPython 3.11.18
+   Updating https://github.com/isaac-sim/IsaacLab.git (37ddf626871758333d6ed89cf64ad702aef127d0)
+    Updated https://github.com/isaac-sim/IsaacLab.git (37ddf626871758333d6ed89cf64ad702aef127d0)
+error: No solution found when resolving dependencies for split (markers: platform_machine == 'x86_64' and sys_platform == 'linux')
+  cause: Because fastapi==0.115.7 depends on starlette>=0.40.0,<0.46.0 and isaaclab==0.54.2 depends on starlette==0.49.1, we can conclude that fastapi==0.115.7 and isaaclab==0.54.2 are incompatible.
+         And because only isaaclab==0.54.2 is available, we can conclude that fastapi==0.115.7 and all versions of isaaclab are incompatible.
+         And because your project depends on fastapi==0.115.7 and isaaclab, we can conclude that your project's requirements are unsatisfiable.

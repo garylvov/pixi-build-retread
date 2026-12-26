@@ -1,2 +1,0 @@
-failed to download repodata
-network timeout while fetching channel metadata
