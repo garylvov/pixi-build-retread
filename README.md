@@ -10,7 +10,7 @@ Linux, uv 0.13.10 or newer, pixi 0.86.0 or newer.
 ```toml
 [workspace]
 channels = ["conda-forge"]
-platforms = [{ platform = "linux-64", glibc = "2.35", cuda = "12" }]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
 
 [dependencies]
 python = "3.12.*"
@@ -28,4 +28,4 @@ torch = "==2.10.0"
 - **Old machines:** if the machine's glibc is older than you declare, Python gets a newer one. No root, no container.
 - **No silent failures:** warnings are in `.retread/issues.json`, every decision is in `.retread/log/`.
 
-More: [using it](docs/USAGE.md), [how it works](docs/DESIGN.md).
+More: [an example](example/pixi.toml), [using it](docs/USAGE.md), [how it works](docs/DESIGN.md).

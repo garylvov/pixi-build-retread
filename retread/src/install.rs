@@ -17,6 +17,7 @@ use crate::{
     lockfile::{self, LockState},
     run_pixi,
     store::Store,
+    tested,
     tools,
     types::{Code, Environment, Problem, Result, Workspace},
     version_parts,
@@ -141,6 +142,7 @@ pub fn install(workspace: &Workspace, store: &Store, name: &str) -> Result<()> {
 pub fn run(workspace: &Workspace, store: &Store, name: &str, command: &[String]) -> Box<Problem> {
     let start = || -> Result<std::convert::Infallible> {
         install(workspace, store, name)?;
+        tested::tell(workspace, name);
         let error = pixi(workspace, store)?.args(["run", "--frozen", "-e", name, "--manifest-path"]).arg(generated(workspace)).args(command).exec();
         Err(problem(Code::ToolMissing, "pixi could not be run".into(), vec![error.to_string()], "check the pixi installation"))
     };
@@ -170,14 +172,21 @@ pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
         .arg(folder.join(format!("{name}.json")))
         .status();
     let status = status.map_err(|e| problem(Code::ToolMissing, "pixi could not be run".into(), vec![e.to_string()], "check the pixi installation"))?;
-    let mut works = status.success();
+    let mut failures = Vec::new();
+    if !status.success() {
+        failures.push("the test of imports and drivers failed".to_string());
+    }
     let gpu = output(Command::new("nvidia-smi").arg("-L")).is_ok_and(|cards| cards.contains("GPU 0:"));
     for task in SMOKE_TASKS.iter().filter(|task| gpu || !task.ends_with("-gpu")) {
         if has_task(workspace, environment(workspace, name)?, task)? {
-            works &= smoke(workspace, name, task, &folder)?;
+            failures.extend(smoke(workspace, name, task, &folder)?.map(|why| format!("task {task}: {why}")));
         } else if gpu && task.ends_with("-gpu") {
             println!("  task {task}: pixi.toml has none for `{name}`, so a crash while the GPU works would not be seen");
         }
+    }
+    let works = failures.is_empty();
+    if gpu {
+        tested::remember(workspace, name, (!works).then(|| failures.join("; ")));
     }
     Ok(works)
 }
@@ -193,8 +202,8 @@ fn has_task(workspace: &Workspace, environment: &Environment, task: &str) -> Res
     Ok(environment.features.iter().filter_map(feature).any(|tasks| tasks.get(task).is_some()))
 }
 
-/// Runs a task of pixi.toml and keeps all it prints. Returns whether it ended well.
-fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result<bool> {
+/// Runs a task of pixi.toml and keeps all it prints. Returns why it failed.
+fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result<Option<String>> {
     let log = folder.join(format!("{name}.{task}.log"));
     let out = std::fs::File::create(&log).map_err(|e| io("write", &log, &e))?;
     let err = out.try_clone().map_err(|e| io("write", &log, &e))?;
@@ -217,17 +226,19 @@ fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result
         .map_err(|e| problem(Code::ToolMissing, "`timeout` could not be run".into(), vec![e.to_string()], "install coreutils"))?;
     let result = if status.success() { "works".to_string() } else { format!("FAILED, {status}") };
     println!("  task {task}: {result}, {:.0}s, all it printed: {}", started.elapsed().as_secs_f64(), log.display());
-    if !status.success() {
-        let text = String::from_utf8_lossy(&std::fs::read(&log).map_err(|e| io("read", &log, &e))?).into_owned();
-        if let Some(crash) = crash(status.code(), &text) {
-            println!("    {crash}");
-        }
-        let bad = |line: &&str| ["error", "fatal", "exception"].iter().any(|word| line.to_lowercase().contains(word));
-        for line in text.lines().filter(bad).take(SMOKE_ERRORS) {
-            println!("    {line}");
-        }
+    if status.success() {
+        return Ok(None);
     }
-    Ok(status.success())
+    let text = String::from_utf8_lossy(&std::fs::read(&log).map_err(|e| io("read", &log, &e))?).into_owned();
+    let crash = crash(status.code(), &text);
+    if let Some(crash) = &crash {
+        println!("    {crash}");
+    }
+    let bad = |line: &&str| ["error", "fatal", "exception"].iter().any(|word| line.to_lowercase().contains(word));
+    for line in text.lines().filter(bad).take(SMOKE_ERRORS) {
+        println!("    {line}");
+    }
+    Ok(Some(crash.unwrap_or_else(|| status.to_string())))
 }
 
 /// Says that a program crashed instead of failing with an error: the signal, the library at the top of the crash report that is

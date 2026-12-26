@@ -49,6 +49,10 @@ Everything runs in a process of its own, so a crash cannot hide. If one crashes 
 so, with the signal, the library that crashed if there is a crash report, and the line of Python that ran. A crash that needs
 real work, such as rendering, only shows with a smoke task.
 
+No package says which NVIDIA drivers it works with, so retread remembers each test on a GPU in `.retread/tested.json`. Commit that
+file. `retread install` and `retread run` then warn if the driver of a computer failed with this lock or was not tested with it,
+and name the drivers that work.
+
 It prints the glibc and the GPU driver, because the result depends on them. The results and the whole output of what failed
 are in `.retread/test/`, which git ignores.
 
@@ -62,7 +66,7 @@ also to an empty value, to choose otherwise.
 
 State in `pixi.toml` the glibc that your packages need, not the one of your machine:
 
-    platforms = [{ platform = "linux-64", glibc = "2.35" }]
+    platforms = [{ subdir = "linux-64", glibc = "2.35" }]
 
 On a machine with an older one, `retread install` and `retread run` install a newer glibc from conda-forge (locked in
 `.retread/glibc/`) and make the Python of the environment start with it. They print a line when they do. It needs no root and

@@ -9,6 +9,7 @@ mod lockfile;
 mod report;
 mod resolve;
 mod store;
+mod tested;
 mod tools;
 mod types;
 
@@ -196,7 +197,11 @@ fn main() -> ExitCode {
         Ok(Action::Install { environments, manifest }) => {
             let install = || {
                 let (workspace, store) = open(&manifest)?;
-                environments.iter().try_for_each(|name| install::install(&workspace, &store, name))
+                environments.iter().try_for_each(|name| -> Result<()> {
+                    install::install(&workspace, &store, name)?;
+                    tested::tell(&workspace, name);
+                    Ok(())
+                })
             };
             match install() {
                 Ok(()) => ExitCode::SUCCESS,
