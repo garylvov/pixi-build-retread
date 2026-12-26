@@ -16,11 +16,13 @@ LISTED IN pixi.retread.toml, always wins (3)
       PyPI, ==2.10.0
       pixi.retread.toml:20
 
-ADDED, because the code or a requirements file needs it (6)
+ADDED, because the code or a requirements file needs it (7)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
       security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   numpy 2.5.5
       imported as `numpy`
       my_project/__main__.py:4

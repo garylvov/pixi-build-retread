@@ -32,21 +32,21 @@ CODE THAT WAS READ (9)
 LISTED IN pixi.retread.toml, always wins (5)
   isaaclab 2.0.0
       PyPI, ==2.0.0
-      pixi.retread.toml:64
+      pixi.retread.toml:62
   neural-wbc-inference-env 0.1.0
       PyPI, any version
-      pixi.retread.toml:67
+      pixi.retread.toml:65
   neural-wbc-isaac-lab-wrapper 0.1.0
       PyPI, any version
-      pixi.retread.toml:66
+      pixi.retread.toml:64
   python
       conda, 3.10.*
-      pixi.retread.toml:62
+      pixi.retread.toml:60
   torch 2.5.1+cu124
       PyPI, ==2.5.1
-      pixi.retread.toml:65
+      pixi.retread.toml:63
 
-ADDED, because the code or a requirements file needs it (27)
+ADDED, because the code or a requirements file needs it (29)
   aiohttp 3.14.5
       imported as `aiohttp`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py:53
@@ -66,6 +66,8 @@ ADDED, because the code or a requirements file needs it (27)
   joblib 1.6.0
       imported as `joblib`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py:39
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   lxml 6.2.1
       imported as `lxml`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_local_robot.py:15
@@ -120,6 +122,8 @@ ADDED, because the code or a requirements file needs it (27)
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/unrealego/network.py:8
   torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1
       PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1
+  transformers <5.20
+      transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.5.1+cu124
   wandb 0.28.0
       imported as `wandb`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/common_agent.py:31

@@ -308,9 +308,14 @@ def main():
     required = {name: at for name, at in required.items() if name not in known}
     missing = {name: at for name, at in sorted(required.items()) if name not in own and not found(name)}
     missing_optional = {name: at for name, at in sorted(optional.items()) if name not in known | set(own) | set(required) and not found(name)}
+    log_text = (workspace / ".retread" / "log" / f"{environment}.txt").read_text()
+    # Code that cannot be installed is not found here. The log names what it imports.
+    for name in re.findall(r"^ +imported as `(\w+)", log_text, re.M):
+        if name not in known and found(name):
+            required.setdefault(name, f"the log of {environment}")
     known_to_retread = reported(workspace, environment)
     told = {name: at for name, at in missing.items() if name in known_to_retread}
-    log = set(re.findall(r"\w+", (workspace / ".retread" / "log" / f"{environment}.txt").read_text()))
+    log = set(re.findall(r"\w+", log_text))
     noted = {name: at for name, at in missing.items() if name not in told and name in log}
     inside = inside_packages(set(missing) - set(told) - set(noted))
     missing = {name: at for name, at in missing.items() if name not in told and name not in noted and name not in inside}

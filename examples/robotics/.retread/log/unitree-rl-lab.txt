@@ -5,24 +5,21 @@ CODE THAT WAS READ (1)
       39 Python files, which provide unitree_rl_lab
       https://github.com/unitreerobotics/unitree_rl_lab.git@4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab
 
-LISTED IN pixi.retread.toml, always wins (5)
+LISTED IN pixi.retread.toml, always wins (4)
   isaaclab 2.3.2.post1
       PyPI, ==2.3.*
-      pixi.retread.toml:45
-  libstdcxx-ng
-      conda, >=13
       pixi.retread.toml:43
   python
       conda, 3.11.*
-      pixi.retread.toml:42
+      pixi.retread.toml:41
   torch 2.7.0+cu128
       PyPI, ==2.7.0
-      pixi.retread.toml:46
+      pixi.retread.toml:44
   unitree-rl-lab 0.2.1
       PyPI, any version
-      pixi.retread.toml:49
+      pixi.retread.toml:47
 
-ADDED, because the code or a requirements file needs it (9)
+ADDED, because the code or a requirements file needs it (10)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
@@ -30,6 +27,8 @@ ADDED, because the code or a requirements file needs it (9)
   gymnasium 1.2.0
       imported as `gymnasium`
       https://github.com/unitreerobotics/unitree_rl_lab.git@4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/tasks/locomotion/robots/g1/29dof/__init__.py:1
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   numpy 1.26.0
       imported as `numpy`
       https://github.com/unitreerobotics/unitree_rl_lab.git@4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/tasks/mimic/mdp/commands.py:4

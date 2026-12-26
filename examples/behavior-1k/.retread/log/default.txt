@@ -31,7 +31,7 @@ LISTED IN pixi.retread.toml, always wins (5)
       PyPI, ==2.7.0
       pixi.retread.toml:16
 
-ADDED, because the code or a requirements file needs it (26)
+ADDED, because the code or a requirements file needs it (27)
   activation CUDA_HOME=$CONDA_PREFIX
       the build of torch extensions looks for nvcc there
   av 15.1.0
@@ -53,6 +53,8 @@ ADDED, because the code or a requirements file needs it (26)
       torchcodec loads the shared libraries of FFmpeg, which its wheels do not contain; every release so far works with 4 to 7
   gxx_linux-64 12.*
       GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   nvidia-curobo 0
       omnigibson asks for it, and its build needs packages of the environment
       https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/setup.py:82

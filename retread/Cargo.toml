@@ -13,8 +13,10 @@ pep440_rs = "0.7"
 pep508_rs = "0.9"
 ruff_python_ast = "=0.0.10"
 ruff_python_parser = "=0.0.10"
+rmp-serde = "1"
 rustix = { version = "1.1", features = ["fs", "process"] }
 serde = { version = "1", features = ["derive"] }
+serde_bytes = "0.11"
 serde_json = "1"
 serde_yaml = "0.9"
 sha2 = "0.10"
@@ -24,6 +26,7 @@ toml = "1.1"
 toml_edit = { version = "0.25", features = ["serde"] }
 ureq = "3"
 zip = { version = "6", default-features = false, features = ["deflate"] }
+zstd = "0.13"
 
 [profile.dev]
 debug = "line-tables-only"

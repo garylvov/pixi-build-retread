@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
 schema = 14
 environment = "gr00t"
-input_key = "ad03784f55073db561f48aa956bbaa89e2b4fe73ae518c1c89bdaac4365128f2"
+input_key = "b60cce754bc5ca3f6a86052533a4db95e456ae0c4d94250f059d8c08df02242f"
 uv_version = "0.14.0"
 
 [additions]
@@ -20,6 +20,13 @@ file = "facts.toml"
 [[additions.conda]]
 name = "ca-certificates"
 spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
 
 [additions.conda.at]
 file = "facts.toml"
@@ -186,6 +193,11 @@ reason = "security floor"
 kind = "known-fact"
 entry = "ca-certificates >=2026.10.19"
 reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
 
 [[additions.decisions]]
 kind = "known-fact"
@@ -1418,7 +1430,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "typer"
-version = "0.30.0"
+version = "0.30.1"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]

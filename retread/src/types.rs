@@ -256,6 +256,9 @@ pub struct Additions {
     /// Entries of pixi.retread.toml that name a folder with code and without a project. What it needs is in `conda` and `pypi`.
     pub code_only: Vec<PackageName>,
     pub compiled: Vec<Compiled>,
+    /// The versions in an exported environment.yml. The code worked with them, so uv takes them where they fit. They are no limits.
+    #[serde(skip)]
+    pub preferred: Vec<LockedPackage>,
     pub decisions: Vec<Decision>,
 }
 

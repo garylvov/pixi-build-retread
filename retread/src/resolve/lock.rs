@@ -8,7 +8,7 @@ use std::{
     str::FromStr,
 };
 
-pub(super) const PYPI: &str = "https://pypi.org/simple";
+pub const PYPI: &str = "https://pypi.org/simple";
 
 /// One `source = { ... }` table. A local project has another key (`directory`, `editable`), which nothing here needs.
 #[derive(Debug, Default, Deserialize)]

@@ -7,7 +7,7 @@ use super::{
 use crate::types::{Code, Location, PackageName, Problem, Requirement, Result, Source};
 use pep508_rs::{Pep508Url, VersionOrUrl};
 use serde::{Deserialize, Serialize};
-use std::{collections::BTreeSet, convert::Infallible, fmt, path::Path, str::FromStr};
+use std::{collections::{BTreeMap, BTreeSet}, convert::Infallible, fmt, path::Path, str::FromStr};
 
 /// What a requirements file and the files it includes say. All locations are relative to the source tree.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -20,8 +20,8 @@ pub struct Requirements {
     pub indexes: Vec<Index>,
     /// Entries of environment.yml, whose names are conda's.
     pub conda: Vec<CondaEntry>,
-    /// What an exported environment.yml lists. It is added when the code imports it.
-    pub offered: BTreeSet<PackageName>,
+    /// What an exported environment.yml lists, with its version. It is added when the code imports it.
+    pub offered: BTreeMap<PackageName, String>,
     pub notes: Vec<Note>,
     /// Every file that was read.
     pub files: BTreeSet<String>,
@@ -208,18 +208,22 @@ impl Reader<'_> {
             }
             return read.pip.iter().try_for_each(|(entry, line)| self.line(entry, false, &at(Some(*line))));
         }
-        self.out.offered.extend(read.conda.iter().map(|(entry, _)| PackageName::new(environment::spec(entry).name)));
+        let exact = |version: &str| version.strip_prefix("==").unwrap_or_default().to_owned();
+        for (entry, _) in &read.conda {
+            let spec = environment::spec(entry);
+            self.out.offered.insert(PackageName::new(spec.name), exact(&spec.version));
+        }
         for (entry, line) in &read.pip {
             match parse_requirement(entry, at(Some(*line))) {
                 Ok(r) if matches!(r.source, Source::Registry { .. }) => {
-                    self.out.offered.insert(r.name);
+                    self.out.offered.insert(r.name, exact(&r.specifier));
                 }
                 _ => self.line(entry, false, &at(Some(*line)))?,
             }
         }
         let count = read.conda.len() + read.pip.len();
         let reason = format!(
-            "it is an export of {count} installed packages, so the ones that the code imports are added, without the exported versions"
+            "it is an export of {count} installed packages, so the ones that the code imports are added, and the exported versions are used where they fit"
         );
         self.note(file, reason, &at(None));
         Ok(())

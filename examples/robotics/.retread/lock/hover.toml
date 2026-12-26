@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
 schema = 14
 environment = "hover"
-input_key = "e6be0aa01e344fdde3bbd5f653ae8f53cbf57eb292c32d74029c06dd2e96c605"
+input_key = "b2dcf28c26529cf8ed128add4383c00f739c322cfde3979cfd0656d62db0cd04"
 uv_version = "0.14.0"
 
 [additions]
@@ -20,6 +20,13 @@ file = "facts.toml"
 [[additions.conda]]
 name = "ca-certificates"
 spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
 
 [additions.conda.at]
 file = "facts.toml"
@@ -305,6 +312,16 @@ specifier = ""
 
 [additions.pypi.source.registry]
 index = "https://download.pytorch.org/whl/cu124"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "transformers"
+extras = []
+specifier = "<5.20"
+
+[additions.pypi.source.registry]
 
 [additions.pypi.at]
 file = "facts.toml"
@@ -791,6 +808,11 @@ reason = "security floor"
 
 [[additions.decisions]]
 kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
 entry = "torch from https://download.pytorch.org/whl/cu124 "
 reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
 
@@ -798,6 +820,11 @@ reason = "PyPI serves one CUDA build of torch; the others and their companions a
 kind = "known-fact"
 entry = "torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1"
 reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "transformers <5.20"
+reason = "transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.5.1+cu124"
 
 [resolution]
 stand_in = []
@@ -1768,7 +1795,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "transformers"
-version = "5.20.2"
+version = "5.19.0"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]

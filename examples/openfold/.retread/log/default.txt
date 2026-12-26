@@ -28,7 +28,7 @@ LISTED IN pixi.retread.toml, always wins (6)
       PyPI, ==2.7.0
       pixi.retread.toml:18
 
-ADDED, because the code or a requirements file needs it (37)
+ADDED, because the code or a requirements file needs it (38)
   absl-py 2.5.1
       imported as `absl`
       https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/openfold/data/tools/hmmbuild.py:21
@@ -77,6 +77,8 @@ ADDED, because the code or a requirements file needs it (37)
   jax 0.10.2
       imported as `jax`
       https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/experiments/test_templates_openfold.py:21
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   mkl
       listed in environment.yml
       https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:29

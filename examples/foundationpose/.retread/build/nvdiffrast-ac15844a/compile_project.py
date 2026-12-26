@@ -149,14 +149,38 @@ def stand_in(source, output, folder):
     return wheel
 
 
+def killed_for_memory():
+    """How many processes of this job the system has killed because the memory ran out. 0 when it does not tell."""
+    for line in pathlib.Path("/proc/self/cgroup").read_text().splitlines():
+        _, controllers, group = line.split(":", 2)
+        file = f"/sys/fs/cgroup{group}/memory.events" if not controllers else f"/sys/fs/cgroup/memory{group}/memory.oom_control"
+        if not controllers or "memory" in controllers.split(","):
+            try:
+                return int(re.search(r"^oom_kill (\d+)", pathlib.Path(file).read_text(), re.M).group(1))
+            except (OSError, AttributeError):
+                continue
+    return 0
+
+
 def compile_wheel(source, folder):
     if "git" in source:
         fetch(source, folder / "source")
     project = folder / "source" / source["subdirectory"]
     (folder / "wheel").mkdir()
     build = "import sys; sys.path.insert(0, '.'); from setuptools import build_meta; build_meta.build_wheel(sys.argv[1])"
-    done = subprocess.run([sys.executable, "-c", build, str(folder / "wheel")], cwd=project, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    def run(**more):
+        before = killed_for_memory()
+        done = subprocess.run([sys.executable, "-c", build, str(folder / "wheel")], cwd=project, env={**os.environ, **more}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+        return done, done.returncode != 0 and killed_for_memory() > before
+
+    done, no_memory = run()
+    if no_memory:
+        # The compiler that was killed prints nothing.
+        say(f"the memory ran out while {source['name']} compiled, so it is tried again with one file at a time")
+        done, no_memory = run(MAX_JOBS="1", NVCC_APPEND_FLAGS=f"{os.environ.get('NVCC_APPEND_FLAGS', '')} --threads=1".strip())
     if done.returncode:
+        if no_memory:
+            done.stdout += "\nError: the memory ran out, also with one file at a time; install on a computer with more memory\n"
         # pixi shows this only when the build fails as a whole.
         print(done.stdout, file=sys.stderr, flush=True)
         raise DoesNotCompile(done.stdout)

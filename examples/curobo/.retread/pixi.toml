@@ -32,6 +32,7 @@ channels = []
 [feature.retread-default.dependencies]
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 
 [feature.retread-default.pypi-dependencies]
 lxml = "*"

@@ -33,7 +33,7 @@
     },
     "message": "`foundationpose` is not installed, only its dependencies: it has no pyproject.toml, setup.cfg or setup.py; the projects in the same source are bundlesdf/mycuda",
     "why": [],
-    "fix": "run its code from its own folder; to have `foundationpose` installed, give it a pyproject.toml with a [build-system] that builds it",
+    "fix": "run its code from its own folder; to have `foundationpose` installed, its pyproject.toml needs a [build-system] and sources that work on this computer",
     "output": []
   },
   {

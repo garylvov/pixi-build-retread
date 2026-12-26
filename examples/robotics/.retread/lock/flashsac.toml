@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
 schema = 14
 environment = "flashsac"
-input_key = "5a5d20dc38451e607252ccd7db4a6affd94f299958a2229a1a4490f25e22b9f3"
+input_key = "75a22a86b37d46715204738c43983b737907a6a041cb81c889788168e0ca02b8"
 uv_version = "0.14.0"
 
 [additions]
@@ -24,6 +24,13 @@ spec = ">=2026.10.19"
 [additions.conda.at]
 file = "facts.toml"
 
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
 [[additions.pypi]]
 name = "pillow"
 extras = []
@@ -39,6 +46,16 @@ line = 71
 name = "pip"
 extras = []
 specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "pandas"
+extras = []
+specifier = "<3"
 
 [additions.pypi.source.registry]
 
@@ -169,6 +186,16 @@ reason = "security floor"
 kind = "known-fact"
 entry = "ca-certificates >=2026.10.19"
 reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pandas <3"
+reason = "arch 7 does not load with pandas 3; this is for arch 7.2.0"
 
 [resolution]
 stand_in = []
@@ -772,7 +799,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "pytz"
-version = "2024.1"
+version = "2026.6"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]

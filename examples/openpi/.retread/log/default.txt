@@ -16,13 +16,15 @@ LISTED IN pixi.retread.toml, always wins (2)
       conda, 3.11.*
       pixi.retread.toml:9
 
-ADDED, because the code or a requirements file needs it (16)
+ADDED, because the code or a requirements file needs it (17)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
       security floor
   ffmpeg >=4,<8
       torchcodec loads the shared libraries of FFmpeg, which its wheels do not contain; every release so far works with 4 to 7
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   nvidia-ml-py 13.620.70
       imported as `pynvml`
       https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/conftest.py:3

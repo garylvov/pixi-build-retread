@@ -32,7 +32,7 @@
     "at": null,
     "message": "holosoma-retargeting 0.1.0 asks for numpy ==2.3.5, and 1.26.4 is used",
     "why": [
-      "pixi.retread.toml line 76: numpy ==1.26.4"
+      "pixi.retread.toml line 72: numpy ==1.26.4"
     ],
     "fix": "nothing if it works; otherwise state a version of `numpy` in pixi.retread.toml",
     "output": []

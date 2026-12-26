@@ -1,0 +1,18 @@
+# Written by retread. Do not edit; commit this folder.
+[project]
+name = "nvidia-curobo"
+version = "0"
+dependencies = ["pybind11", "networkx", "numpy", "numpy-quaternion", "pyyaml", "setuptools-scm>=6.2", "torch>=1.10", "trimesh", "yourdfpy>=0.0.53", "warp-lang>=0.9.0", "scipy>=1.7.0", "tqdm", "wheel", "importlib-resources", "scikit-image"]
+
+[project.optional-dependencies]
+ci = ["anybadge", "black", "build", "flake8", "flake8-docstrings", "flake8-isort", "pytest>6.2.5", "pytest-cov", "twine", "sphinx", "sphinx-rtd-theme", "graphviz>=0.20.1", "furo", "sphinx-copybutton"]
+dev = ["ipdb", "ipython", "black", "flake8", "flake8-docstrings", "flake8-isort", "pytest>6.2.5", "pytest-cov"]
+doc = ["sphinx", "sphinx-rtd-theme", "graphviz>=0.20.1", "furo", "sphinx-copybutton"]
+isaacsim = ["tomli", "wheel", "ninja"]
+smooth = ["trajectory-smoothing @ https://github.com/balakumar-s/trajectory_smoothing/raw/main/dist/trajectory_smoothing-0.3-cp38-cp38-linux_x86_64.whl"]
+usd = ["usd-core"]
+
+[build-system]
+requires = []
+build-backend = "compile_project"
+backend-path = ["."]

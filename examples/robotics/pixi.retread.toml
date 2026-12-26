@@ -37,10 +37,8 @@ extra-index-urls = ["https://pypi.nvidia.com"]
 [feature.python-3-11.dependencies]
 python = "3.11.*"
 
-# Isaac Sim needs a newer libstdc++ than some computers have.
 [feature.isaaclab.dependencies]
 python = "3.11.*"
-libstdcxx-ng = ">=13"
 [feature.isaaclab.pypi-dependencies]
 isaaclab = { version = "==2.3.*", extras = ["isaacsim", "all"] }
 torch = "==2.7.0"
@@ -68,8 +66,6 @@ neural_wbc_inference_env = { git = "https://github.com/NVlabs/HOVER.git", rev = 
 
 [feature.flashsac.pypi-dependencies]
 flashrl = { git = "https://github.com/Holiday-Robot/FlashSAC.git", rev = "87edc9061150ae9e962dd84e6544e27a1554b3ab" }
-# rliable needs arch 7, which does not load with pandas 3, without saying so.
-pandas = "<3"
 
 [feature.holosoma.pypi-dependencies]
 torch = "==2.10.0"

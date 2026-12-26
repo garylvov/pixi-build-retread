@@ -1,0 +1,19 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# Its server/pyproject.toml names folders on its author's computer, and three projects of the same repository that contradict each other.
+# To run Isaac Sim you have to accept NVIDIA's licence yourself: OMNI_KIT_ACCEPT_EULA=YES.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.10.*"
+
+[pypi-options]
+extra-index-urls = ["https://pypi.nvidia.com"]
+
+[pypi-dependencies]
+server = { git = "https://github.com/NVlabs/sage", rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d", subdirectory = "server" }
+# PyPI has only an empty package of this name. Sage does not say which release it needs; 0.8 removed modules that it imports.
+nvidia-curobo = { git = "https://github.com/NVlabs/curobo", tag = "v0.7.8" }
+torch = "==2.5.1"

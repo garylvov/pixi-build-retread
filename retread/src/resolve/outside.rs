@@ -6,9 +6,11 @@ use crate::{
     types::{Code, PackageName, Problem, Result},
 };
 use pep440_rs::Version;
+use serde::Deserialize;
+use serde_bytes::ByteBuf;
 use serde_json::Value;
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
     process::{Command, Stdio},
@@ -19,7 +21,10 @@ use std::{
 
 /// Published by prefix.dev from conda-forge's packages; endpoints documented at https://github.com/prefix-dev/parselmouth.
 const MAPPING: &str = "https://conda-mapping.prefix.dev";
-const CONDA_FORGE_RELEASES: &str = "https://api.anaconda.org/release/conda-forge";
+/// The server that pixi downloads from. `repodata_shards.msgpack.zst` in each folder names one small file per package.
+const CONDA_FORGE: &str = "https://conda.anaconda.org/conda-forge";
+/// The systems that retread supports.
+const SUBDIRS: [&str; 3] = ["linux-64", "linux-aarch64", "noarch"];
 /// Tries after the first one, for uv and for downloads alike.
 pub(super) const RETRIES: u32 = 2;
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(60);
@@ -52,6 +57,35 @@ pub(super) struct CondaBuild {
     pub(super) asks: Vec<String>,
 }
 
+#[derive(Deserialize)]
+struct ShardIndex {
+    info: ShardInfo,
+    shards: BTreeMap<String, ByteBuf>,
+}
+
+#[derive(Deserialize)]
+struct ShardInfo {
+    shards_base_url: String,
+}
+
+/// All builds of one package in one folder.
+#[derive(Deserialize)]
+struct Shard {
+    packages: BTreeMap<String, Record>,
+    #[serde(rename = "packages.conda")]
+    conda: BTreeMap<String, Record>,
+}
+
+#[derive(Deserialize)]
+struct Record {
+    version: String,
+    build_number: u64,
+    #[serde(default)]
+    depends: Vec<String>,
+    #[serde(default)]
+    constrains: Vec<String>,
+}
+
 pub(super) trait Outside {
     /// `held` is a uv.lock to start from: uv keeps its versions where the project allows them.
     fn lock(&self, pyproject: &str, held: Option<&str>, python: (u64, u64)) -> Result<Run>;
@@ -81,6 +115,8 @@ pub(super) struct World<'a> {
     store: &'a Store,
     agent: ureq::Agent,
     names: OnceLock<Value>,
+    /// For each of `SUBDIRS`: where the file of each package is.
+    packages: [OnceLock<BTreeMap<String, String>>; SUBDIRS.len()],
 }
 
 fn problem(code: Code, what: String, why: String, fix: &str) -> Box<Problem> {
@@ -100,19 +136,23 @@ fn read(path: &Path) -> Result<String> {
 impl<'a> World<'a> {
     pub(super) fn new(uv: &'a Tool, store: &'a Store) -> Self {
         let config = ureq::Agent::config_builder().timeout_global(Some(DOWNLOAD_TIMEOUT)).build();
-        Self { uv, store, agent: config.into(), names: OnceLock::new() }
+        Self { uv, store, agent: config.into(), names: OnceLock::new(), packages: Default::default() }
     }
 
-    fn get_once(&self, url: &str) -> std::result::Result<String, ureq::Error> {
-        self.agent.get(url).call()?.body_mut().with_config().limit(DOWNLOAD_LIMIT).read_to_string()
+    fn get_once(&self, url: &str) -> std::result::Result<Vec<u8>, ureq::Error> {
+        self.agent.get(url).call()?.body_mut().with_config().limit(DOWNLOAD_LIMIT).read_to_vec()
+    }
+
+    fn get(&self, url: &str) -> Result<Option<String>> {
+        Ok(self.bytes(url)?.map(|bytes| String::from_utf8_lossy(&bytes).into_owned()))
     }
 
     /// None when the server says there is no such file. S3 indexes answer 403 for that.
-    fn get(&self, url: &str) -> Result<Option<String>> {
+    fn bytes(&self, url: &str) -> Result<Option<Vec<u8>>> {
         let mut attempt = 0;
         loop {
             match self.get_once(url) {
-                Ok(text) => return Ok(Some(text)),
+                Ok(bytes) => return Ok(Some(bytes)),
                 Err(ureq::Error::StatusCode(403 | 404)) => return Ok(None),
                 Err(_) if attempt < RETRIES => {
                     attempt += 1;
@@ -269,24 +309,62 @@ impl<'a> World<'a> {
 
     fn conda_release(&self, (name, version): &(PackageName, String)) -> Result<Option<CondaRelease>> {
         // New releases come every day, so the list is asked for once a day. An empty text is a package that conda-forge lacks.
-        let day = std::time::UNIX_EPOCH.elapsed().map_or(0, |time| time.as_secs() / 86_400);
-        let list = self.cached("conda-releases", &format!("{name}-{day}"), || {
+        let list = self.cached("conda-releases", &format!("{name}-{}", today()), || {
             let answer = self.json(&format!("{MAPPING}/pypi-to-conda-v1/conda-forge/{name}.json"))?;
             Ok(Some(answer.map_or_else(String::new, |answer| answer["conda_versions"].to_string())))
         })?;
         let list: Value = serde_json::from_str(&list.unwrap_or_default()).unwrap_or_default();
         let Some((conda_name, found, same)) = newest_until(&list, version) else { return Ok(None) };
-        let builds = self.cached("conda-builds-with-numbers", &format!("{conda_name}-{found}"), || {
-            let release = self.json(&format!("{CONDA_FORGE_RELEASES}/{conda_name}/{found}"))?;
-            Ok(release.map(|release| builds_in(&release)))
-        })?;
-        let builds = builds.iter().flat_map(|text| text.lines()).map(|line| {
-            let mut parts = line.split('\t').map(str::to_string);
-            let subdir = parts.next().unwrap_or_default();
-            let number = parts.next().and_then(|number| number.parse().ok()).unwrap_or_default();
-            CondaBuild { subdir, number, asks: parts.collect() }
+        let builds = self.conda_builds(&conda_name, &found)?;
+        let builds = builds.into_iter().map(|(mut build, constrains)| {
+            build.asks.extend(constrains);
+            build
         });
         Ok(Some(CondaRelease { name: format!("{conda_name} {found}"), same, builds: builds.collect() }))
+    }
+
+    /// The builds of a release on conda-forge, with what each depends on in `asks`, and what it constrains.
+    fn conda_builds(&self, name: &str, version: &str) -> Result<Vec<(CondaBuild, Vec<String>)>> {
+        // An environment asks for hundreds of releases, so the answer for each is kept, and not only the large files that it is from.
+        let text = self.cached("conda-builds-of-release", &format!("{name}-{version}-{}", today()), || {
+            let mut out = String::new();
+            for (subdir, packages) in SUBDIRS.iter().zip(&self.packages) {
+                let Some(url) = self.packages_in(subdir, packages)?.get(name) else { continue };
+                let hash = url.rsplit('/').next().unwrap_or(url);
+                let builds = self.cached("conda-builds", hash, || {
+                    let Some(bytes) = self.bytes(url)? else { return Ok(None) };
+                    Ok(Some(builds_in(&unpack::<Shard>(url, &bytes)?)))
+                })?;
+                let lines = builds.iter().flat_map(|text| text.lines()).filter(|line| build_in(line, subdir, version).is_some());
+                out.extend(lines.map(|line| format!("{subdir}\t{line}\n")));
+            }
+            Ok(Some(out))
+        })?;
+        let text = text.unwrap_or_default();
+        Ok(text.lines().filter_map(|line| line.split_once('\t')).filter_map(|(subdir, line)| build_in(line, subdir, version)).collect())
+    }
+
+    /// Where the file of each package in a folder of conda-forge is.
+    fn packages_in<'p>(&self, subdir: &str, known: &'p OnceLock<BTreeMap<String, String>>) -> Result<&'p BTreeMap<String, String>> {
+        if let Some(packages) = known.get() {
+            return Ok(packages);
+        }
+        let folder = format!("{CONDA_FORGE}/{subdir}");
+        let text = self.cached("conda-packages", &format!("{subdir}-{}", today()), || {
+            let url = format!("{folder}/repodata_shards.msgpack.zst");
+            let missing = || problem(Code::IndexUnreachable, format!("{url} does not exist"), String::new(), "report it to retread");
+            let index: ShardIndex = unpack(&url, &self.bytes(&url)?.ok_or_else(missing)?)?;
+            let base = match index.info.shards_base_url.trim_end_matches('/') {
+                base if base.contains("://") => base.to_string(),
+                "" | "." => folder.clone(),
+                base => format!("{folder}/{}", base.trim_start_matches("./")),
+            };
+            let hex = |hash: &ByteBuf| hash.iter().map(|byte| format!("{byte:02x}")).collect::<String>();
+            Ok(Some(index.shards.iter().map(|(name, hash)| format!("{name}\t{base}/{}.msgpack.zst\n", hex(hash))).collect()))
+        })?;
+        let text = text.unwrap_or_default();
+        let packages = text.lines().filter_map(|line| line.split_once('\t')).map(|(name, url)| (name.to_string(), url.to_string()));
+        Ok(known.get_or_init(|| packages.collect()))
     }
 
     fn one_metadata(&self, wheel: &Wheel) -> Result<Option<String>> {
@@ -300,6 +378,11 @@ impl<'a> World<'a> {
             None => self.get(&url),
         }
     }
+}
+
+/// The number of today, for answers that are asked for once a day.
+fn today() -> u64 {
+    std::time::UNIX_EPOCH.elapsed().map_or(0, |time| time.as_secs() / 86_400)
 }
 
 /// The answers for all of `items`, in their order, `DOWNLOADS` at a time.
@@ -373,11 +456,8 @@ impl Outside for World<'_> {
     }
 
     fn conda_dependencies(&self, conda_name: &str, version: &str) -> Result<Option<Vec<String>>> {
-        let answer = self.cached("conda-dependencies", &format!("{conda_name}-{version}"), || {
-            let release = self.json(&format!("{CONDA_FORGE_RELEASES}/{conda_name}/{version}"))?;
-            Ok(release.map(|release| conda_dependencies_in(&release).into_iter().collect::<Vec<_>>().join("\n")))
-        })?;
-        Ok(answer.map(|text| text.lines().map(str::to_string).collect()))
+        let builds = self.conda_builds(conda_name, version)?;
+        Ok((!builds.is_empty()).then(|| dependencies_of(&builds).into_iter().collect()))
     }
 
     fn conda_releases(&self, releases: &[&(PackageName, String)]) -> Result<Vec<Option<CondaRelease>>> {
@@ -411,7 +491,7 @@ pub fn conda_names<'a>(uv: &'a Tool, store: &'a Store) -> impl Fn(&str) -> Resul
 pub fn files_of_index<'a>(uv: &'a Tool, store: &'a Store) -> impl Fn(&str) -> Result<Vec<String>> + 'a {
     let world = World::new(uv, store);
     move |url| {
-        let day = std::time::UNIX_EPOCH.elapsed().map_or(0, |time| time.as_secs() / 86_400);
+        let day = today();
         let page = world.cached("index-page", &format!("{}-{day}", url.replace('/', "_")), || world.get(url))?;
         let page = page.ok_or_else(|| problem(Code::IndexUnreachable, format!("{url} does not exist"), String::new(), "report it to retread"))?;
         Ok(page.split("</a>").filter_map(|link| Some(link.rsplit_once('>')?.1.trim().to_owned())).filter(|name| !name.is_empty()).collect())
@@ -436,13 +516,16 @@ fn conda_name_in(answer: &Value, version: &str) -> Option<String> {
     }
 }
 
-/// `{"distributions": [{"attrs": {"depends": ["pytorch >=1.6.0"]}}]}`: the names in all builds of a release, without
-/// virtual packages such as `__glibc`.
-fn conda_dependencies_in(release: &Value) -> BTreeSet<String> {
-    let builds = release.get("distributions").and_then(Value::as_array).into_iter().flatten();
-    let depends = builds.filter_map(|build| build.get("attrs")?.get("depends")?.as_array()).flatten();
-    let names = depends.filter_map(|spec| spec.as_str()?.split_whitespace().next());
+/// The names in all builds of a release, without virtual packages such as `__glibc`.
+fn dependencies_of(builds: &[(CondaBuild, Vec<String>)]) -> BTreeSet<String> {
+    let names = builds.iter().flat_map(|(build, _)| &build.asks).filter_map(|spec| spec.split_whitespace().next());
     names.filter(|name| !name.starts_with("__")).map(str::to_string).collect()
+}
+
+fn unpack<T: serde::de::DeserializeOwned>(url: &str, packed: &[u8]) -> Result<T> {
+    let failed = |why: String| problem(Code::IndexUnreachable, format!("{url} cannot be read"), why, "run again later");
+    let text = zstd::decode_all(packed).map_err(|e| failed(e.to_string()))?;
+    rmp_serde::from_slice(&text).map_err(|e| failed(e.to_string()))
 }
 
 /// The conda name and version of a PyPI release in `{"26.0.1": "pyarrow-core"}`, or of the newest one before it, and whether it
@@ -459,17 +542,29 @@ fn newest_until(list: &Value, version: &str) -> Option<(String, String, bool)> {
     Some((name.to_string(), text.clone(), found == wanted))
 }
 
-/// One line for each build of a release: its subdir, its number and all it asks for, separated by tabs.
-fn builds_in(release: &Value) -> String {
-    let builds = release["distributions"].as_array().into_iter().flatten().map(|build| &build["attrs"]);
-    let lines: BTreeSet<String> = builds
-        .map(|attrs| {
-            let asks = ["depends", "constrains"].iter().filter_map(|key| attrs[*key].as_array()).flatten().filter_map(Value::as_str);
-            let number = attrs["build_number"].as_u64().unwrap_or_default().to_string();
-            attrs["subdir"].as_str().into_iter().chain([number.as_str()]).chain(asks).collect::<Vec<_>>().join("\t")
+/// One line for each build: its version, its number and all it asks for, separated by tabs. What it only constrains starts with `~`.
+fn builds_in(shard: &Shard) -> String {
+    let lines: BTreeSet<String> = shard
+        .packages
+        .values()
+        .chain(shard.conda.values())
+        .map(|build| {
+            let constrains = build.constrains.iter().map(|spec| format!("~{spec}"));
+            let start = [build.version.clone(), build.build_number.to_string()];
+            start.into_iter().chain(build.depends.iter().cloned()).chain(constrains).collect::<Vec<_>>().join("\t")
         })
         .collect();
     lines.into_iter().collect::<Vec<_>>().join("\n")
+}
+
+/// A line of `builds_in`, when it is of this version.
+fn build_in(line: &str, subdir: &str, version: &str) -> Option<(CondaBuild, Vec<String>)> {
+    let mut parts = line.strip_prefix(version)?.strip_prefix('\t')?.split('\t');
+    let number = parts.next()?.parse().ok()?;
+    let (constrains, asks): (Vec<&str>, Vec<&str>) = parts.partition(|spec| spec.starts_with('~'));
+    let asks = asks.into_iter().map(str::to_string).collect();
+    let constrains = constrains.into_iter().map(|spec| spec[1..].to_string()).collect();
+    Some((CondaBuild { subdir: subdir.into(), number, asks }, constrains))
 }
 
 /// `["torch"]`, or null for a package without Python distributions.
@@ -500,20 +595,25 @@ mod tests {
         assert_eq!(newest_until(&list, "27.0.0"), Some(("pyarrow-core".into(), "26.0.1".into(), false)));
         assert_eq!(newest_until(&list, "9.0.0"), None);
         assert_eq!(newest_until(&Value::Null, "1"), None);
-        let release = serde_json::json!({"distributions": [
-            {"attrs": {"subdir": "linux-64", "build_number": 1, "depends": ["python_abi 3.11.* *_cp311"], "constrains": ["numpy >=2.0,<3"]}},
-        ]});
-        assert_eq!(builds_in(&release), "linux-64\t1\tpython_abi 3.11.* *_cp311\tnumpy >=2.0,<3");
     }
 
     #[test]
-    fn the_dependencies_of_all_builds_are_read() {
-        // Shortened from release/conda-forge/sentence-transformers/2.2.2 on 2026-12-25; the second build is made up.
-        let release = serde_json::json!({"distributions": [
-            {"attrs": {"depends": ["pytorch >=1.6.0", "python >=3.6"]}},
-            {"attrs": {"depends": ["pytorch >=1.6.0", "nltk", "__glibc >=2.17"]}},
-        ]});
-        assert_eq!(conda_dependencies_in(&release).into_iter().collect::<Vec<_>>(), ["nltk", "python", "pytorch"]);
+    fn the_builds_of_a_release_are_read() {
+        // Shortened from the file of pyarrow-core and made up for the second build.
+        let shard: Shard = serde_json::from_value(serde_json::json!({
+            "packages": {"a-26.0.1-0.tar.bz2": {"version": "26.0.1", "build_number": 0, "depends": ["python >=3.10", "__glibc >=2.17"]}},
+            "packages.conda": {
+                "a-26.0.1-1.conda":
+                    {"version": "26.0.1", "build_number": 1, "depends": ["python_abi 3.11.* *_cp311"], "constrains": ["numpy >=2.0,<3"]},
+                "a-26.0.10-0.conda": {"version": "26.0.10", "build_number": 0, "depends": ["nltk"]},
+            },
+        }))
+        .unwrap();
+        let text = builds_in(&shard);
+        let builds: Vec<_> = text.lines().filter_map(|line| build_in(line, "linux-64", "26.0.1")).collect();
+        assert_eq!(builds.len(), 2);
+        assert_eq!((builds[1].0.number, builds[1].1.as_slice()), (1, &["numpy >=2.0,<3".to_string()][..]));
+        assert_eq!(dependencies_of(&builds).into_iter().collect::<Vec<_>>(), ["python", "python_abi"]);
     }
 
     #[test]

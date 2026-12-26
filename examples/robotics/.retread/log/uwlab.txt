@@ -14,27 +14,24 @@ CODE THAT WAS READ (4)
       179 Python files, which provide uwlab_tasks
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks
 
-LISTED IN pixi.retread.toml, always wins (6)
+LISTED IN pixi.retread.toml, always wins (5)
   isaaclab 2.3.2.post1
       PyPI, ==2.3.*
-      pixi.retread.toml:45
-  libstdcxx-ng
-      conda, >=13
       pixi.retread.toml:43
   python
       conda, 3.11.*
-      pixi.retread.toml:42
+      pixi.retread.toml:41
   torch 2.7.0+cu128
       PyPI, ==2.7.0
-      pixi.retread.toml:46
+      pixi.retread.toml:44
   uwlab-rl 0.1.3
       PyPI, any version
-      pixi.retread.toml:56
+      pixi.retread.toml:54
   uwlab-tasks 0.13.8
       PyPI, any version
-      pixi.retread.toml:55
+      pixi.retread.toml:53
 
-ADDED, because the code or a requirements file needs it (19)
+ADDED, because the code or a requirements file needs it (20)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
@@ -42,6 +39,8 @@ ADDED, because the code or a requirements file needs it (19)
   gymnasium 1.2.0
       imported as `gymnasium`
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/direct/cartpole/__init__.py:10
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   matplotlib 3.10.3
       imported as `matplotlib`
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/ui/widgets/image_plot.py:9

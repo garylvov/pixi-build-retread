@@ -14,28 +14,30 @@ CODE THAT WAS READ (3)
 LISTED IN pixi.retread.toml, always wins (6)
   holosoma 0.0.1
       PyPI, any version
-      pixi.retread.toml:77
+      pixi.retread.toml:73
   holosoma-inference 0.1.0
       PyPI, any version
-      pixi.retread.toml:78
+      pixi.retread.toml:74
   holosoma-retargeting 0.1.0
       PyPI, any version
-      pixi.retread.toml:79
+      pixi.retread.toml:75
   numpy 1.26.4
       PyPI, ==1.26.4
-      pixi.retread.toml:76
+      pixi.retread.toml:72
   python
       conda, 3.11.*
       pixi.retread.toml:38
   torch 2.10.0+cu128
       PyPI, ==2.10.0
-      pixi.retread.toml:75
+      pixi.retread.toml:71
 
-ADDED, because the code or a requirements file needs it (9)
+ADDED, because the code or a requirements file needs it (10)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
       security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   mujoco-warp 0.0.2
       imported as `mujoco_warp`
       https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/mujoco/backends/warp_backend.py:184
@@ -63,7 +65,7 @@ TAKEN FROM CONDA, because PyPI has only its source (1)
 LIMITS OF PACKAGES THAT WERE DROPPED, because they contradict something else (1)
   numpy
       holosoma-retargeting 0.1.0 asks for ==2.3.5, and 1.26.4 is used
-      pixi.retread.toml line 76: numpy ==1.26.4
+      pixi.retread.toml line 72: numpy ==1.26.4
 
 IMPORTED, but no package provides it: needs your decision (18)
   booster_robotics_sdk

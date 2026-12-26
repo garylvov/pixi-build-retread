@@ -49,30 +49,20 @@ extra-index-urls = ["https://pypi.nvidia.com"]
 [feature.python-3-11.dependencies]
 python = "3.11.*"
 
-# Isaac Sim needs a newer libstdc++ than some computers have.
 [feature.retread-unitree-rl-lab-isaaclab.dependencies]
 python = "3.11.*"
-libstdcxx-ng = ">=13"
 
-# Isaac Sim needs a newer libstdc++ than some computers have.
 [feature.retread-gr00t-isaaclab.dependencies]
 python = "3.11.*"
-libstdcxx-ng = ">=13"
 
-# Isaac Sim needs a newer libstdc++ than some computers have.
 [feature.retread-uwlab-isaaclab.dependencies]
 python = "3.11.*"
-libstdcxx-ng = ">=13"
 
-# Isaac Sim needs a newer libstdc++ than some computers have.
 [feature.retread-pace-isaaclab.dependencies]
 python = "3.11.*"
-libstdcxx-ng = ">=13"
 
-# Isaac Sim needs a newer libstdc++ than some computers have.
 [feature.retread-uwlab-and-pace-isaaclab.dependencies]
 python = "3.11.*"
-libstdcxx-ng = ">=13"
 [feature.retread-unitree-rl-lab-isaaclab.pypi-dependencies]
 isaaclab = { version = "==2.3.*", extras = ["isaacsim", "all"] }
 
@@ -83,6 +73,7 @@ channels = []
 antlr-python-runtime = "==4.9.3"
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 pyperclip = "==1.8.0"
 
 [feature.retread-unitree-rl-lab.pypi-dependencies]
@@ -287,7 +278,7 @@ tqdm = "==4.70.2"
 transformers = "==5.17.0"
 trimesh = "==4.5.1"
 triton = "==3.3.0"
-typer = "==0.30.0"
+typer = "==0.30.1"
 typing-extensions = "==4.12.2"
 typing-inspection = "==0.4.2"
 urllib3 = "==2.8.1"
@@ -315,6 +306,7 @@ channels = []
 antlr-python-runtime = "==4.9.3"
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 pyperclip = "==1.8.0"
 
 [feature.retread-gr00t.pypi-dependencies]
@@ -567,7 +559,7 @@ trimesh = "==4.5.1"
 triton = "==3.3.0"
 trl = "==0.17.0"
 typeguard = "==4.4.2"
-typer = "==0.30.0"
+typer = "==0.30.1"
 typing-extensions = "==4.12.2"
 typing-inspection = "==0.4.2"
 tyro = "==0.9.17"
@@ -605,6 +597,7 @@ channels = []
 antlr-python-runtime = "==4.9.3"
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 pyperclip = "==1.8.0"
 
 [feature.retread-uwlab.pypi-dependencies]
@@ -825,7 +818,7 @@ tqdm = "==4.70.2"
 transformers = "==5.17.0"
 trimesh = "==4.5.1"
 triton = "==3.3.0"
-typer = "==0.30.0"
+typer = "==0.30.1"
 typing-extensions = "==4.12.2"
 typing-inspection = "==0.4.2"
 urllib3 = "==2.8.1"
@@ -856,6 +849,7 @@ channels = []
 antlr-python-runtime = "==4.9.3"
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 pyperclip = "==1.8.0"
 
 [feature.retread-pace.pypi-dependencies]
@@ -1058,7 +1052,7 @@ tqdm = "==4.70.2"
 transformers = "==5.17.0"
 trimesh = "==4.5.1"
 triton = "==3.3.0"
-typer = "==0.30.0"
+typer = "==0.30.1"
 typing-extensions = "==4.12.2"
 typing-inspection = "==0.4.2"
 urllib3 = "==2.8.1"
@@ -1086,6 +1080,7 @@ channels = []
 antlr-python-runtime = "==4.9.3"
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 pyperclip = "==1.8.0"
 
 [feature.retread-uwlab-and-pace.pypi-dependencies]
@@ -1306,7 +1301,7 @@ tqdm = "==4.70.2"
 transformers = "==5.17.0"
 trimesh = "==4.5.1"
 triton = "==3.3.0"
-typer = "==0.30.0"
+typer = "==0.30.1"
 typing-extensions = "==4.12.2"
 typing-inspection = "==0.4.2"
 urllib3 = "==2.8.1"
@@ -1355,6 +1350,7 @@ channels = []
 antlr-python-runtime = "==4.9.3"
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 
 [feature.retread-hover.pypi-dependencies]
 aiohttp = "*"
@@ -1380,6 +1376,7 @@ scipy = "*"
 tensorboardx = "*"
 torch = { version = "==2.5.1", index = "https://download.pytorch.org/whl/cu124" }
 torchvision = { version = "==0.20.1", index = "https://download.pytorch.org/whl/cu124" }
+transformers = "<5.20"
 wandb = "*"
 
 [feature.retread-hover.pypi-constraints]
@@ -1568,7 +1565,7 @@ torch = "==2.5.1+cu124"
 torchvision = "==0.20.1+cu124"
 tqdm = "==4.70.2"
 traitlets = "==5.16.1"
-transformers = "==5.20.2"
+transformers = "==5.19.0"
 trimesh = "==5.2.6"
 triton = "==3.1.0"
 truststore = "==0.10.5"
@@ -1599,8 +1596,10 @@ channels = []
 antlr-python-runtime = "==4.9.3"
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 
 [feature.retread-flashsac.pypi-dependencies]
+pandas = "<3"
 pillow = "*"
 pip = ">=26.2.2"
 
@@ -1723,7 +1722,7 @@ pyopengl = "==4.0.0"
 pyparsing = "==3.0.9"
 python-dateutil = "==2.9.0.post0"
 python-dotenv = "==1.2.5"
-pytz = "==2024.1"
+pytz = "==2026.6"
 pyyaml = "==6.0.2"
 pyzmq = "==27.3.0"
 requests = "==2.32.3"
@@ -1769,8 +1768,6 @@ index-strategy = "unsafe-best-match"
 
 [feature.flashsac.pypi-dependencies]
 flashrl = { git = "https://github.com/Holiday-Robot/FlashSAC.git", rev = "87edc9061150ae9e962dd84e6544e27a1554b3ab" }
-# rliable needs arch 7, which does not load with pandas 3, without saying so.
-pandas = "<3"
 
 [feature.retread-holosoma-holosoma.pypi-dependencies]
 numpy = "==1.26.4"
@@ -1785,6 +1782,7 @@ channels = []
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
 evdev = "==2.0.0"
+libstdcxx = "*"
 
 [feature.retread-holosoma.pypi-dependencies]
 mujoco-warp = "*"
@@ -2080,6 +2078,7 @@ channels = []
 [feature.retread-newton.dependencies]
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 
 [feature.retread-newton.pypi-dependencies]
 ipython = "*"
@@ -2165,6 +2164,7 @@ channels = []
 [feature.retread-unitree-sdk.dependencies]
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 
 [feature.retread-unitree-sdk.pypi-dependencies]
 pip = ">=26.2.2"
@@ -2207,6 +2207,7 @@ channels = []
 [feature.retread-vision.dependencies]
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
+libstdcxx = "*"
 
 [feature.retread-vision.pypi-dependencies]
 pip = ">=26.2.2"
@@ -2339,7 +2340,7 @@ transformers = "==5.27.1"
 trimesh = "==5.2.6"
 triton = "==3.6.0"
 truststore = "==0.10.5"
-typer = "==0.30.0"
+typer = "==0.30.1"
 typing-extensions = "==4.16.0"
 typing-inspection = "==0.4.5"
 tzdata = "==2026.6"

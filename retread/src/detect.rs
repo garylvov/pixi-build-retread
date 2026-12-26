@@ -11,10 +11,10 @@ mod requirements;
 mod tree;
 
 use crate::{
-    resolve::{Given, conda_names},
+    resolve::{self, Given, conda_names},
     store::Store,
     tools::Tool,
-    types::{Additions, Code, Compiled, CondaRequirement, Decision, Environment, Location, PackageName, Problem, Requirement, Resolution, Result, Source, Workspace},
+    types::{Additions, Code, Compiled, CondaRequirement, Decision, Environment, Location, LockedPackage, PackageName, Problem, Requirement, Resolution, Result, Source, Workspace},
 };
 use imports::{Guard, join};
 use pep440_rs::{Version, VersionSpecifiers};
@@ -596,17 +596,19 @@ impl Detection<'_> {
             let folder = tree.folders.iter().filter(|_| !seed.conda);
             match tree.projects.iter().chain(folder).find(|p| p.dir == seed.dir) {
                 Some(project) => {
-                    if project.code_only {
+                    if project.code_only || project.elsewhere.is_some() {
                         let package = PackageName::new(&seed.name);
                         self.out.code_only.push(package.clone());
                         let mut reason = "it has no pyproject.toml, setup.cfg or setup.py".to_owned();
-                        if !tree.projects.is_empty() {
+                        if let Some(folder) = &project.elsewhere {
+                            reason = format!("its tool.uv.sources names a folder that is not here: {folder}");
+                        } else if !tree.projects.is_empty() {
                             let dirs: Vec<&str> = tree.projects.iter().map(|p| p.dir.as_str()).collect();
                             reason.push_str(&format!("; the projects in the same source are {}", dirs.join(", ")));
                         }
                         self.out.decisions.push(Decision::NotInstalled { package, reason, at: seed.at.clone() });
                     }
-                    if let (Place::Path(path), false, false) = (&source.place, seed.conda, project.states_build || project.code_only)
+                    if let (Place::Path(path), false, false) = (&source.place, seed.conda, project.states_build || project.code_only || project.elsewhere.is_some())
                         && let Some(reason) = (self.build)(&self.root.join(within(path, &project.dir)), &self.python.minor())?
                     {
                         let reason = format!("it states no build system and does not build: {reason}");
@@ -1111,6 +1113,14 @@ impl Detection<'_> {
     ) -> Result<()> {
         let from_conda = self.conda_entries(member, names)?;
         let file = &member.project.requirements;
+        for (name, version) in &file.offered {
+            // Conda has versions and names that PyPI's syntax does not know, such as `9e` and `_libgcc_mutex`. The first file wins.
+            let valid = pep508_rs::PackageName::from_str(name.as_str()).is_ok() && Version::from_str(version).is_ok();
+            if valid && !self.out.preferred.iter().any(|known| known.name == *name) {
+                let index = Some(resolve::PYPI.to_owned());
+                self.out.preferred.push(LockedPackage { name: name.clone(), version: version.clone(), index });
+            }
+        }
         let indexes: String = file.indexes.iter().map(|i| format!("; its index {} is added too", i.url)).collect();
         let mut added = false;
         for r in from_conda.iter().chain(&file.entries) {
@@ -1209,8 +1219,8 @@ impl Detection<'_> {
             let offered = &member.project.requirements.offered;
             let same_name = PackageName::new(module);
             let exported = match &provider {
-                Provider::Choice(list) => list.iter().map(|name| PackageName::new(name)).find(|name| offered.contains(name)),
-                Provider::Unknown if import.local.is_none() => Some(same_name).filter(|name| offered.contains(name)),
+                Provider::Choice(list) => list.iter().map(|name| PackageName::new(name)).find(|name| offered.contains_key(name)),
+                Provider::Unknown if import.local.is_none() => Some(same_name).filter(|name| offered.contains_key(name)),
                 _ => None,
             };
             if let Some(name) = exported {

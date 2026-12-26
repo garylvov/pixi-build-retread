@@ -1,0 +1,10 @@
+# Written by retread. Do not edit; commit this folder.
+[project]
+name = "pointnet2-ops"
+version = "0"
+dependencies = ["torch>=1.4"]
+
+[build-system]
+requires = []
+build-backend = "compile_project"
+backend-path = ["."]

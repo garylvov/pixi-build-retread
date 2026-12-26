@@ -22,6 +22,7 @@ use limits::Limits;
 use lock::{Active, Lock, Package};
 use messages::Failure;
 pub use limits::python_minor;
+pub use lock::PYPI;
 pub use outside::{conda_names, files_of_index};
 use outside::{CondaBuild, CondaRelease, Outside, RETRIES, World};
 use pep440_rs::{Operator, Version, VersionSpecifier, VersionSpecifiers};
@@ -101,6 +102,7 @@ pub struct CondaConstraints {
 }
 
 /// The limits of the PyPI entries of pixi.retread.toml on packages that conda brings along: pixi does not tell conda about these.
+/// Of the versions in `add.preferred`, those that conda-forge has are asked for too.
 pub fn conda_constraints(ws: &Workspace, env: &Environment, add: &Additions, given: &[Given], uv: &Tool, store: &Store) -> Result<CondaConstraints> {
     constraints_with(&ws.root, env, add, given, &World::new(uv, store))
 }
@@ -120,6 +122,25 @@ fn constraints_with(root: &Path, env: &Environment, add: &Additions, given: &[Gi
         let version = Version::from_str(conda.spec.trim_start_matches("=="));
         out.broken |= version.is_ok_and(|version| !Limits::from_specifiers(t.limits.iter().cloned().collect()).allow(&version));
         out.all.push(CondaRequirement { name: conda.name.clone(), spec: limits::to_conda(&t.limits), at: t.at.clone() });
+    }
+    for wanted in &add.preferred {
+        let Some((_, conda)) = given.iter().find(|(name, _)| *name == wanted.name) else { continue };
+        let Ok(version) = Version::from_str(&wanted.version) else { continue };
+        let limited = env.conda.iter().chain(&add.conda).chain(&out.all).any(|r| r.name == conda.name);
+        let refused = env.pypi.iter().chain(&add.pypi).filter(|r| r.name == wanted.name);
+        if limited || refused.into_iter().any(|r| VersionSpecifiers::from_str(&r.specifier).is_ok_and(|limits| !limits.contains(&version))) {
+            continue;
+        }
+        if Version::from_str(conda.spec.trim_start_matches("==")).is_ok_and(|selected| selected != version) {
+            let release = outside.conda_releases(&[&(wanted.name.clone(), wanted.version.clone())])?.pop().flatten();
+            let has = |target: &Target| release.as_ref().is_some_and(|r| r.same && r.builds.iter().any(|b| build_fits(b, target.subdir_name(), input.python)));
+            if !input.targets.iter().all(has) {
+                continue;
+            }
+            out.broken = true;
+        }
+        let at = Location { file: "an exported environment.yml".into(), line: None };
+        out.all.push(CondaRequirement { name: conda.name.clone(), spec: format!("=={}", wanted.version), at });
     }
     Ok(out)
 }

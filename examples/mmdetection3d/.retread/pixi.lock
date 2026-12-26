@@ -72,8 +72,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/setuptools-81.0.0-pyh332efcf_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sysroot_linux-64-2.34-h087de78_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - pypi: ./build/mmcv-951df73b
-      - pypi: ./build/mmdet3d-b01af732
+      - pypi: ./build/mmcv-c64e49a2
+      - pypi: ./build/mmdet3d-e126aadb
       - pypi: https://download-r2.pytorch.org/whl/cu124/torch-2.5.1%2Bcu124-cp311-cp311-linux_x86_64.whl
       - pypi: https://download-r2.pytorch.org/whl/cu124/torchvision-0.20.1%2Bcu124-cp311-cp311-linux_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/00/2f/804f58f0b856ab3bf21617cccf5b39206e6c4c94c2cd227bde125ea6105f/parameterized-0.9.0-py2.py3-none-any.whl
@@ -1082,9 +1082,9 @@ packages:
   run_exports: {}
   size: 119208
   timestamp: 1792758382821
-- pypi: ./build/mmcv-951df73b
+- pypi: ./build/mmcv-c64e49a2
   name: mmcv
-- pypi: ./build/mmdet3d-b01af732
+- pypi: ./build/mmdet3d-e126aadb
   name: mmdet3d
 - pypi: https://download-r2.pytorch.org/whl/cu124/torch-2.5.1%2Bcu124-cp311-cp311-linux_x86_64.whl
   name: torch

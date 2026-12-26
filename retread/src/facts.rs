@@ -15,7 +15,7 @@ use crate::types::{
 };
 
 /// Part of the input key of every lock. Raise it whenever `facts.toml` or the rules here change a result.
-pub const VERSION: &str = "9";
+pub const VERSION: &str = "12";
 /// Equal to `facts.toml`; a test checks it.
 pub const MINIMUM_PIXI: &str = "0.86.0";
 /// Equal to `facts.toml`; a test checks it.
@@ -29,9 +29,10 @@ static FACTS: LazyLock<Facts> = LazyLock::new(|| {
 #[serde(deny_unknown_fields)]
 struct Facts {
     minimum: Minimums,
+    cpp_library: CppLibrary,
     torch: Torch,
     torch_builds: TorchBuilds,
-    pairs_with_torch: Vec<PairsWithTorch>,
+    unstated: Vec<Unstated>,
     needs_conda: Vec<NeedsConda>,
     compiler: BTreeMap<String, Floor>,
     activation: Vec<Activation>,
@@ -66,6 +67,15 @@ struct PipFloor {
     #[serde(rename = "source")]
     _source: String,
     conda_needs_python: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CppLibrary {
+    conda: String,
+    reason: String,
+    #[serde(rename = "source")]
+    _source: String,
 }
 
 #[derive(Deserialize)]
@@ -108,8 +118,9 @@ struct FromSource {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct PairsWithTorch {
+struct Unstated {
     package: String,
+    with: String,
     reason: String,
     #[serde(rename = "source")]
     _source: String,
@@ -130,7 +141,7 @@ struct NeedsConda {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Fits {
-    torch: String,
+    is: String,
     versions: String,
 }
 
@@ -145,20 +156,20 @@ struct Activation {
     _source: String,
 }
 
-/// What has to change so that the selected packages fit the selected torch: a version that works with it, torchvision and torchaudio
-/// of the same release and from the same index, and the conda packages whose libraries a selected package loads. PyPI has
+/// What has to change so that the selected packages fit each other: the limits that no metadata states, torchvision and torchaudio
+/// of the release of torch and from the same index, and the conda packages whose libraries a selected package loads. PyPI has
 /// torchvision and torchaudio for one CUDA version only, and a package that asks for them can mean those of another torch.
 pub fn companions(env: &Environment, additions: &Additions, selected: &[LockedPackage]) -> Additions {
     let mut out = Additions::default();
-    for pair in &FACTS.pairs_with_torch {
+    for pair in &FACTS.unstated {
         let version = |name: &str| Version::from_str(&selected.iter().find(|p| p.name.as_str() == name)?.version).ok();
-        let (Some(torch), Some(ours)) = (version("torch"), version(&pair.package)) else { continue };
+        let (Some(other), Some(ours)) = (version(&pair.with), version(&pair.package)) else { continue };
         let allows = |limits: &str, version: &Version| VersionSpecifiers::from_str(limits).is_ok_and(|limits| limits.contains(version));
-        // A torch that the table does not know, such as an older one, proves nothing.
-        let Some(fits) = pair.fits.iter().find(|fits| allows(&fits.torch, &torch)) else { continue };
+        // A version that the table does not know, such as an older torch, proves nothing.
+        let Some(fits) = pair.fits.iter().find(|fits| allows(&fits.is, &other)) else { continue };
         let name = PackageName::new(&pair.package);
         // Once is enough: a limit of pixi.retread.toml can win against it.
-        if allows(&fits.versions, &ours) || additions.pypi.iter().any(|r| r.name == name && r.at == at()) {
+        if allows(&fits.versions, &ours) || additions.pypi.iter().chain(&out.pypi).any(|r| r.name == name && r.at == at()) {
             continue;
         }
         out.pypi.push(Requirement {
@@ -169,7 +180,7 @@ pub fn companions(env: &Environment, additions: &Additions, selected: &[LockedPa
             source: Source::Registry { index: None },
             at: at(),
         });
-        out.decisions.push(Decision::KnownFact { entry: format!("{} {}", pair.package, fits.versions), reason: format!("{}; this is for torch {torch}", pair.reason) });
+        out.decisions.push(Decision::KnownFact { entry: format!("{} {}", pair.package, fits.versions), reason: format!("{}; this is for {} {other}", pair.reason, pair.with) });
     }
     for need in &FACTS.needs_conda {
         let has_it = env.conda.iter().chain(&additions.conda).any(|c| c.name == need.conda);
@@ -404,6 +415,12 @@ impl<'a> Apply<'a> {
         }
         if self.pypi("sigstore").is_some() {
             self.pypi_floor("sigstore", &sigstore.version, &sigstore.reason)?;
+        }
+        let cpp = &facts.cpp_library;
+        let linux = self.env.platforms.iter().any(|p| p.subdir.starts_with("linux"));
+        if linux && self.top_conda(&cpp.conda).is_none() && !(self.env.pypi.is_empty() && self.found.pypi.is_empty()) {
+            self.push_conda(&cpp.conda, "*");
+            self.note(cpp.conda.clone(), &cpp.reason);
         }
         Ok(())
     }

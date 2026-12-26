@@ -5,24 +5,21 @@ CODE THAT WAS READ (1)
       88 Python files, which provide gr00t
       https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/
 
-LISTED IN pixi.retread.toml, always wins (5)
+LISTED IN pixi.retread.toml, always wins (4)
   gr00t 0.1.0
       PyPI, any version
-      pixi.retread.toml:52
+      pixi.retread.toml:50
   isaaclab 2.3.2.post1
       PyPI, ==2.3.*
-      pixi.retread.toml:45
-  libstdcxx-ng
-      conda, >=13
       pixi.retread.toml:43
   python
       conda, 3.11.*
-      pixi.retread.toml:42
+      pixi.retread.toml:41
   torch 2.7.0+cu128
       PyPI, ==2.7.0
-      pixi.retread.toml:46
+      pixi.retread.toml:44
 
-ADDED, because the code or a requirements file needs it (11)
+ADDED, because the code or a requirements file needs it (12)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
@@ -30,6 +27,8 @@ ADDED, because the code or a requirements file needs it (11)
   ipdb 0.13.13
       imported as `ipdb`, and listed in gr00t/rl/requirements.txt
       https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849736152b7769bd45c49c/gr00t/rl/requirements.txt:4
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   pip >=26.2.2
       security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
   pyarrow 26.0.0 needs numpy>=2.0,<3

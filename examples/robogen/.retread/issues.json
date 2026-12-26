@@ -1,0 +1,74 @@
+[
+  {
+    "code": "build-failed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "robogen",
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "pixi.retread.toml",
+      "line": 14
+    },
+    "message": "`robogen` is not installed, only its dependencies: it has no pyproject.toml, setup.cfg or setup.py",
+    "why": [],
+    "fix": "run its code from its own folder; to have `robogen` installed, its pyproject.toml needs a [build-system] and sources that work on this computer",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py",
+      "line": 8
+    },
+    "message": "`lavis`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/objaverse_utils/embed_all_annotations.py",
+      "line": 4
+    },
+    "message": "`pickle5`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/pybullet_ompl/pb_ompl.py",
+      "line": 9
+    },
+    "message": "`ompl`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  }
+]

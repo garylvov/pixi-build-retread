@@ -62,6 +62,7 @@ cuda-nvcc_linux-64 = "12.8.*"
 gcc = "=12.4"
 git = "*"
 gxx_linux-64 = "12.*"
+libstdcxx = "*"
 mkl = "*"
 setuptools = "<82"
 typing-extensions = "*"
@@ -78,7 +79,7 @@ jax = "*"
 ml-collections = "*"
 modelcif = "==0.7"
 numpy = "*"
-openfold = { path = "build/openfold-196f1ee8" }
+openfold = { path = "build/openfold-6ba811f9" }
 openmm = "*"
 pandas = "*"
 pdbfixer = "*"
@@ -199,7 +200,7 @@ no-build-isolation = ["openfold"]
 [feature.retread-default.pypi-options.dependency-overrides]
 dm-tree = "==0.1.10"
 setuptools = "==81.0.0"
-openfold = { path = "build/openfold-196f1ee8" }
+openfold = { path = "build/openfold-6ba811f9" }
 
 [feature.retread-default.activation.env]
 CUDA_HOME = "$CONDA_PREFIX"

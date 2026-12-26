@@ -34,6 +34,7 @@ ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
 evdev = "==2.0.0"
 ffmpeg = ">=4,<8"
+libstdcxx = "*"
 
 [feature.retread-default.pypi-dependencies]
 nvidia-ml-py = "*"

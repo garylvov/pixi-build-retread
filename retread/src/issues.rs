@@ -89,7 +89,7 @@ pub fn of_decision(decision: &Decision) -> Option<Issue> {
                 Severity::Warning,
                 Code::BuildFailed,
                 format!("`{package}` is not installed, only its dependencies: {reason}"),
-                format!("run its code from its own folder; to have `{package}` installed, give it a pyproject.toml with a [build-system] that builds it"),
+                format!("run its code from its own folder; to have `{package}` installed, its pyproject.toml needs a [build-system] and sources that work on this computer"),
             )
         },
         Decision::Dropped { package, reason, platforms, asked_by } => Issue {

@@ -30,6 +30,8 @@ pub struct Metadata {
     pub extras: BTreeMap<String, Vec<Requirement>>,
     /// Dependencies whose place the project itself states under `[tool.uv.sources]`.
     pub uv_sources: BTreeSet<PackageName>,
+    /// Those whose place is a folder at an absolute path that does not exist, with the path. uv refuses to read such a project.
+    pub elsewhere: BTreeMap<PackageName, String>,
     /// Folders that hold the top-level packages, relative to the source tree. Empty: not stated.
     pub roots: Vec<String>,
     /// Module names that a `package_dir` maps to a folder.
@@ -190,6 +192,13 @@ fn pyproject(files: &Files, dir: &str, file: &str, text: &str) -> Result<Option<
     }
     if let Some(sources) = get(&["tool", "uv", "sources"]).and_then(toml::Value::as_table) {
         out.uv_sources = sources.keys().map(|name| PackageName::new(name)).collect();
+        for (name, source) in sources {
+            let entries = source.as_array().map_or(std::slice::from_ref(source), Vec::as_slice);
+            let mut paths = entries.iter().filter_map(|entry| entry.get("path")?.as_str());
+            if let Some(path) = paths.find(|path| path.starts_with('/') && !std::path::Path::new(path).exists()) {
+                out.elsewhere.insert(PackageName::new(name), path.to_owned());
+            }
+        }
     }
 
     let mut roots: Vec<&str> = strings(get(&["tool", "setuptools", "packages", "find", "where"]));

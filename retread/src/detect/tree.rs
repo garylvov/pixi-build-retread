@@ -18,7 +18,7 @@ use std::{
 };
 
 /// Raise it when the scan of unchanged files gives a different result.
-const SCAN_VERSION: &str = "15";
+const SCAN_VERSION: &str = "16";
 /// Folders whose imports are reported and not added.
 const SIDE_FOLDERS: [&str; 9] =
     ["test", "tests", "doc", "docs", "example", "examples", "benchmark", "benchmarks", "scratch"];
@@ -104,6 +104,9 @@ pub struct Project {
     pub old_standard: Option<String>,
     /// It has no project files, so only its dependencies can be installed.
     pub code_only: bool,
+    /// A folder in its `tool.uv.sources` that does not exist. Nothing can install such a project, so its dependencies are in
+    /// `requirements`, where a project of the same repository can take the place of the folder.
+    pub elsewhere: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -736,7 +739,7 @@ impl<'a> Scan<'a> {
                 });
             }
         }
-        let requirements = requirements::read_all(files, &stated, dir, &self.dirs)?;
+        let mut requirements = requirements::read_all(files, &stated, dir, &self.dirs)?;
         let unread: Vec<&str> = files
             .texts
             .keys()
@@ -756,16 +759,24 @@ impl<'a> Scan<'a> {
         let read = |file: &&str| requirements::read(files, file, dir, &self.dirs).map(|read| read.entries).unwrap_or_default();
         let unread = unread.iter().flat_map(read).collect();
 
+        let mut dependencies = metadata.dependencies.unwrap_or_default();
+        let mut uv_sources = metadata.uv_sources;
+        let elsewhere = dependencies.iter().find_map(|r| metadata.elsewhere.get(&r.name)).cloned();
+        if elsewhere.is_some() {
+            uv_sources.retain(|name| !metadata.elsewhere.contains_key(name));
+            requirements.entries.append(&mut dependencies);
+        }
+        let installable = !code_only && elsewhere.is_none();
         Ok(Project {
             dir: dir.to_owned(),
-            name: metadata.name,
+            name: metadata.name.filter(|_| installable),
             requires_python: metadata.requires_python,
-            dependencies: metadata.dependencies.unwrap_or_default(),
+            dependencies,
             extras: metadata.extras,
-            uv_sources: metadata.uv_sources,
+            uv_sources,
             loads: exported.iter().map(|name| (name.clone(), self.loads(&roots, name))).collect(),
             // Python finds the modules of a folder only from the folder itself.
-            exported: if code_only { BTreeSet::new() } else { exported },
+            exported: if installable { exported } else { BTreeSet::new() },
             files: count,
             reached: found.reached,
             imports: found.imports,
@@ -781,6 +792,7 @@ impl<'a> Scan<'a> {
             system_headers,
             old_standard,
             code_only,
+            elsewhere,
         })
     }
 

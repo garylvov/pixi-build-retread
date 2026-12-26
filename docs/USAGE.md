@@ -141,7 +141,7 @@ and what it imports is added.
 Used when the project does not state its dependencies itself. A conda entry that is a Python package is taken from PyPI, the others come
 from conda. `python`, `pip` and conda's CUDA packages are skipped, because PyPI's torch brings CUDA. An entry that conda-forge lacks is
 the warning `package-unavailable`. A file made by `conda env export` lists everything that was once installed, so only the packages
-that the code imports are added from it, without their versions.
+that the code imports are added from it. Its versions are used wherever they fit, because the code once worked with them. They are no limits.
 
 ### Other requirements files
 
@@ -156,6 +156,11 @@ They are read like those in `pixi.retread.toml`: their imports and requirements 
 
 Name one like any other dependency. It cannot be installed, but everything it needs is, and a warning says so. Run its code
 from its own folder.
+
+### Projects that name folders on another computer
+
+uv refuses a project whose `tool.uv.sources` names a folder that does not exist, such as `/home/somebody/code/lib`. retread then installs what the
+project needs, but not the project itself, and a warning says so. A project of that name in the same repository takes the place of the folder.
 
 ### Packages that compile against torch
 
@@ -173,6 +178,9 @@ https://miropsota.github.io/torch_packages_builder, which is not made by the aut
 none, the error lists the versions that have one. An entry with your own source is left as it is.
 
 retread also chooses torchvision, torchaudio and torchcodec that fit your torch, and adds FFmpeg from conda for torchcodec.
+
+Some packages break with a version of another one and do not say so, such as transformers with an old torch. The known cases are the `[[unstated]]`
+table in [facts.toml](../retread/src/facts.toml); the log names each one that was applied.
 
 flash-attn and mmcv can also be compiled. When a repository asks for them and no build fits, retread compiles the newest release that its
 limits allow, with your torch and CUDA. If you name them yourself, the error has the line to write.

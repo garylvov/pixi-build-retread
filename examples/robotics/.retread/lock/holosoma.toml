@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
 schema = 14
 environment = "holosoma"
-input_key = "79321980bde57ab2d828ac6db41688d761a8356272fff17afb72a1a1defe3aa8"
+input_key = "d7ce034d9db504ff7b84a6487ef780b74ec91510c4cbdfc3801b70fed3dd1b3f"
 uv_version = "0.14.0"
 
 [additions]
@@ -20,6 +20,13 @@ file = "facts.toml"
 [[additions.conda]]
 name = "ca-certificates"
 spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
 
 [additions.conda.at]
 file = "facts.toml"
@@ -446,6 +453,11 @@ reason = "security floor"
 kind = "known-fact"
 entry = "ca-certificates >=2026.10.19"
 reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
 
 [[additions.decisions]]
 kind = "known-fact"
@@ -1798,7 +1810,7 @@ specifier = "==1.26.4"
 
 [resolution.overrides.at]
 file = "pixi.retread.toml"
-line = 76
+line = 72
 
 [[resolution.conda]]
 name = "evdev"
@@ -1821,7 +1833,7 @@ package = "numpy"
 asked_by = "holosoma-retargeting 0.1.0"
 asked = "==2.3.5"
 using = "1.26.4"
-because = ["pixi.retread.toml line 76: numpy ==1.26.4"]
+because = ["pixi.retread.toml line 72: numpy ==1.26.4"]
 
 [[resolution.decisions]]
 kind = "taken-from-conda"

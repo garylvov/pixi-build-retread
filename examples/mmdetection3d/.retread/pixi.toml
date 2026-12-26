@@ -46,6 +46,7 @@ ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
 cuda-nvcc_linux-64 = "12.4.*"
 gxx_linux-64 = "12.*"
+libstdcxx = "*"
 setuptools = "<82"
 
 [feature.retread-default.pypi-dependencies]
@@ -62,9 +63,9 @@ kwarray = "*"
 lmdb = "*"
 lyft-dataset-sdk = "*"
 matplotlib = "*"
-mmcv = { path = "build/mmcv-951df73b" }
+mmcv = { path = "build/mmcv-c64e49a2" }
 mmdet = ">=3.0.0, <3.3.0"
-mmdet3d = { path = "build/mmdet3d-b01af732" }
+mmdet3d = { path = "build/mmdet3d-e126aadb" }
 mmengine = ">=0.3.0"
 networkx = ">=2.5"
 ninja = "*"
@@ -347,8 +348,8 @@ no-build-isolation = ["mmcv", "mmdet3d"]
 
 [feature.retread-default.pypi-options.dependency-overrides]
 waymo-open-dataset-tf-2-6-0 = { version = "*", env-markers = "python_version < '0'" }
-mmdet3d = { path = "build/mmdet3d-b01af732" }
-mmcv = { path = "build/mmcv-951df73b" }
+mmdet3d = { path = "build/mmdet3d-e126aadb" }
+mmcv = { path = "build/mmcv-c64e49a2" }
 
 [feature.retread-default.activation.env]
 CUDA_HOME = "$CONDA_PREFIX"

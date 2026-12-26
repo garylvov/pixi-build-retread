@@ -1,0 +1,502 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+CODE THAT WAS READ (9)
+  project m2t2
+      20 Python files, which provide m2t2; M2T2/requirements.txt
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2
+  project nvdiffrast
+      9 Python files, which provide _nvdiffrast_c, nvdiffrast
+      https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/
+  project nvidia-curobo
+      194 Python files, which provide curobo
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/
+  project omni-isaac-lab
+      316 Python files
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab
+  project omni-isaac-lab-assets
+      20 Python files
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_assets
+  project omni-isaac-lab-tasks
+      270 Python files
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks
+  project pointnet2-ops
+      4 Python files, which provide pointnet2_ops
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/pointnet2_ops
+  project pytorch3d
+      422 Python files, which provide projects, pytorch3d
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/
+  project server
+      94 Python files; also the files its code reaches through sys.path or beside its own: sage_llm/__init__.py, sage_llm/cli.py, sage_llm/config.py
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server
+
+LISTED IN pixi.retread.toml, always wins (4)
+  nvidia-curobo 0
+      PyPI, any version
+      pixi.retread.toml:18
+  python
+      conda, 3.10.*
+      pixi.retread.toml:10
+  server
+      PyPI, any version
+      pixi.retread.toml:16
+  torch 2.5.1+cu124
+      PyPI, ==2.5.1
+      pixi.retread.toml:19
+
+ADDED, because the code or a requirements file needs it (74)
+  accelerate 0.23.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:48
+  activation CUDA_HOME=$CONDA_PREFIX
+      the build of torch extensions looks for nvcc there
+  anthropic 2.25.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:12
+  beautifulsoup4 4.15.0
+      imported as `bs4`
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/scripts/parse_tutorials.py:13
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  coacd 1.0.14
+      imported as `coacd`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/physics_critics/mujoco_critic.py:88
+  compress-json 1.1.3
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:22
+  compress-pickle 2.1.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:21
+  cuda-nvcc_linux-64 12.4.*
+      the CUDA version of the chosen torch, for the projects that are compiled against it
+  diffusers 0.35.1
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:52
+  editdistance 0.8.1
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:30
+  embreex 4.4.0.post1
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:41
+  gxx_linux-64 12.*
+      GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both
+  httpx 0.29.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:8
+  imageio 2.38.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:39
+  isaacsim 4.2.0.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:17
+  isaacsim-extscache-kit 4.2.0.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:19
+  isaacsim-extscache-kit-sdk 4.2.0.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:20
+  isaacsim-extscache-physics 4.2.0.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:18
+  libigl 2.6.3
+      imported as `igl`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py:55
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  loguru 0.8.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:53
+  lxml 6.2.1
+      imported as `lxml`
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/cuda_robot_model/urdf_kinematics_parser.py:22
+  m2t2 1.0.0
+      required by server and part of the same source
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:60
+  manifold3d 4.0.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:34
+  matplotlib 3.10.9
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:10
+  mcp 1.30.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:9
+  meshcat 0.3.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:46
+  mujoco 3.3.4
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:43
+  ninja 1.13.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:37
+  nvdiffrast 0.4.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:36
+  omegaconf 2.3.1
+      imported as `omegaconf`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/m2t2_utils/infer.py:37
+  omni-isaac-lab 0.30.7
+      required by server and part of the same source
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:61
+  omni-isaac-lab-assets 0.1.4
+      required by server and part of the same source
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:62
+  omni-isaac-lab-tasks 0.10.18
+      required by server and part of the same source
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:63
+  open-clip-torch 2.32.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:24
+  open3d 0.19.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:26
+  openai 3.76.1
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:42
+  opencv-python 4.11.0.86
+      imported as `cv2`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/window_material.py:19
+  packaging 26.4
+      imported as `packaging`
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/rollout/dynamics_model/integration_utils.py:16
+  pandas 2.3.3
+      imported as `pandas`
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/dataset/sql_dataset.py:27
+  pillow 9.3.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:33
+  pip 26.3.1
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:32
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  plotly 7.3.0
+      imported as `plotly`
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/vis/plotly_vis.py:12
+  plyfile 1.1.3
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:31
+  pointnet2-ops 0
+      required by server and part of the same source
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:59
+  pygltflib 1.16.5
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:40
+  pyopengl 4.0.0
+      imported as `OpenGL`
+      https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/util.py:69
+  python-dotenv 1.2.5
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:13
+  pytorch3d 0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:38
+  requests 2.34.2
+      imported as `requests`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/flux_generator.py:20
+  robosuite 1.5.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:50
+  rsl-rl-lib 2.3.3
+      imported as `rsl_rl`. This source has IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/__init__.py too, so it can also be that one
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/vecenv_wrapper.py:22
+  rtree 1.4.1
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:28
+  s3fs 0.4.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:65
+  sapien 3.0.3
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:55
+  scikit-learn 1.7.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:58
+  seaborn 0.13.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:57
+  sentence-transformers 4.1.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:25
+  setuptools <82
+      setuptools 82 removed pkg_resources, which build scripts import
+  setuptools-scm 10.3.4
+      the build of nvidia-curobo needs it
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py
+  shapely 2.1.2
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:29
+  sympy 1.13.1
+      imported as `sympy`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/curobo_arm/curobo_ik_planner.py:15
+  tabulate 0.10.0
+      imported as `tabulate`
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/datasets/r2n2/r2n2.py:21
+  torch from https://download.pytorch.org/whl/cu124 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchaudio 2.5.1+cu124
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:16
+  torchaudio from https://download.pytorch.org/whl/cu124 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchmetrics 0.6.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:47
+  torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
+  umap-learn 0.5.12
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:56
+  wheel 0.48.0
+      the build of nvidia-curobo needs it
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py
+  xatlas 0.0.11
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:35
+
+COMPILED when it is installed, because its build imports packages of the environment (4)
+  nvdiffrast
+      its build imports torch
+      https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py
+  nvidia-curobo
+      its build imports torch
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py
+  pointnet2-ops
+      its build imports torch
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/pointnet2_ops/setup.py
+  pytorch3d
+      its build imports torch
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/setup.py
+
+TAKEN FROM CONDA, because PyPI has only its source (3)
+  antlr4-python3-runtime 4.9.3
+      as the conda package antlr-python-runtime
+  evdev 1.9.3
+      as the conda package evdev
+  pathtools 0.1.2
+      as the conda package pathtools
+
+LEFT OUT, because it cannot be installed (1)
+  server
+      it is not installed, only its dependencies
+      its tool.uv.sources names a folder that is not here: /home/hongchix/codes/M2T2/pointnet2_ops
+      pixi.retread.toml:16
+
+IMPORTED, but no package provides it: needs your decision (5)
+  bpy
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_level_type_aug_render.py:24
+  mathutils
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_level_type_aug_render.py:25
+  nbconvert
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/scripts/parse_tutorials.py:14
+  pycuda
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/renderer/opengl/opengl_utils.py:28
+  yarr
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/m2t2/m2t2_agent.py:19
+
+IMPORTED, and a file of the same source: nothing to install (10)
+  common_testing
+      it is tests/common_testing.py
+      imported at https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/tests/benchmarks/bm_symeig3x3.py:12
+  isaac_sim_mcp_extension
+      it is server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/__init__.py
+      imported at https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/physics/eval_stability.py:42
+  nerf
+      it is projects/nerf/nerf/__init__.py
+      imported at https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/projects/nerf/test_nerf.py:14
+  physics_profiles
+      it is server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/physics_profiles.py
+      imported at https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/physics/sanity_checks.py:54
+  physics_profiles
+      it is server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/physics_profiles.py
+      imported at https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/physics_sim.py:23
+  physics_sim
+      it is server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/physics_sim.py
+      imported at https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/physics/sanity_checks.py:55
+  render_room_video
+      it is server/eval/render_room_video.py
+      imported at https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_level_pose_aug_compose.py:48
+  render_stability
+      it is server/eval/physics/render_stability.py
+      imported at https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/physics/eval_stability.py:190
+  sage_llm
+      it is sage_llm/__init__.py
+      imported at https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/eval_appearance.py:82
+  util
+      it is samples/torch/util.py
+      imported at https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/cube.py:16
+
+SEEN AND NOT ADDED (53)
+  Semantics
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab/omni/isaac/lab/sim/utils.py:24
+  Semantics
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/direct/shadow_hand/shadow_hand_vision_env.py:15
+  docs/tutorials/bundle_adjustment.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/bundle_adjustment.ipynb
+  docs/tutorials/camera_position_optimization_with_differentiable_rendering.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/camera_position_optimization_with_differentiable_rendering.ipynb
+  docs/tutorials/dataloaders_ShapeNetCore_R2N2.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/dataloaders_ShapeNetCore_R2N2.ipynb
+  docs/tutorials/deform_source_mesh_to_target_mesh.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/deform_source_mesh_to_target_mesh.ipynb
+  docs/tutorials/fit_simple_neural_radiance_field.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/fit_simple_neural_radiance_field.ipynb
+  docs/tutorials/fit_textured_mesh.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/fit_textured_mesh.ipynb
+  docs/tutorials/fit_textured_volume.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/fit_textured_volume.ipynb
+  docs/tutorials/implicitron_config_system.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/implicitron_config_system.ipynb
+  docs/tutorials/implicitron_volumes.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/implicitron_volumes.ipynb
+  docs/tutorials/render_colored_points.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/render_colored_points.ipynb
+  docs/tutorials/render_densepose.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/render_densepose.ipynb
+  docs/tutorials/render_textured_meshes.ipynb
+      the file cannot be parsed, so its imports are not known: Expected an expression
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/render_textured_meshes.ipynb
+  extra `all`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py:64
+  extra `rl_games`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py:64
+  extra `rsl_rl`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py:64
+  gym
+      it belongs to the extra `rl-games`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rl_games.py:37
+  imports in benchmark
+      this is not part of the installed project; add to pixi.retread.toml what you need of geometrout, metrics, nvblox_torch, pandas, robometrics, tabulate
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/benchmark
+  imports in docs
+      this is not part of the installed project; add to pixi.retread.toml what you need of recommonmark, sphinx
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs
+  imports in examples
+      this is not part of the installed project; add to pixi.retread.toml what you need of helper, mesh_dataset, nvblox_torch, pyrender, transforms3d
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/examples
+  imports in projects/nerf/tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of nerf
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/projects/nerf/tests
+  imports in tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of fvcore, libfb, lpips, pandas, pkg_resources, pycuda, sqlalchemy, visdom
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/tests
+  imports in tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of nvblox_torch, pytest
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/tests
+  install_requires
+      it is not a literal list, so only the build knows all of it; an import it covers can be added again
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/setup.py:3
+  lpips
+      it belongs to the extra `implicitron`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/eval_demo.py:15
+  numpy>=1.24.0
+      the project metadata in https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.cfg declares `numpy`, which is used
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:11
+  nvblox_torch
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/geom/sdf/world_blox.py:29
+  other projects in the same source
+      nothing that is installed needs them; add to pixi.retread.toml what you want of client, robomimic
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/
+  projects inside this one
+      they have project files of their own, so they count only where something needs them: M2T2/pointnet2_ops
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/pointnet2_ops
+  requirements of open3d 0.19.0 for other platforms
+      its files differ in what they ask for; those of the file that is installed here are used
+      https://pypi.org/project/open3d/0.19.0/
+  rl_games
+      it belongs to the extra `rl-games`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rl_games.py:41
+  robometrics
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/util/metrics.py:21
+  skrl
+      it belongs to the extra `skrl`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/skrl.py:77
+  sqlalchemy
+      it belongs to the extra `implicitron`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/dataset/orm_types.py:24
+  stable_baselines3
+      it belongs to the extra `sb3`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/sb3.py:27
+  submitit
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/projects/implicitron_trainer/experiment.py:242
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_aug_mapping_task.py:23
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_franka_pick_place.py:54
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_franka_pick_place.py:55
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py:65
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py:66
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/extension.py:138
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/scene/utils.py:31
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/objects/object_generation.py:40
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/objects/object_mobile_manipulation_utils.py:40
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/objects/object_mobile_manipulation_utils.py:41
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/conf.py:54
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/conf.py:55
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/conf.py:56
+  torchvision==0.20.1
+      the project metadata in https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py declares `torchvision>=0.14.1`, which is used
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:15
+  trajectory_smoothing
+      it belongs to the extra `smooth`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/util/trajectory.py:266
+  visdom
+      it belongs to the extra `implicitron`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/projects/nerf/nerf/nerf_renderer.py:14
+
+298 packages in total, all in ../lock/default.toml.

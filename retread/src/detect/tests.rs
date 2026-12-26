@@ -150,6 +150,8 @@ fn a_folder_without_a_project_gets_what_its_environment_file_and_its_code_need()
     let found = run_in(dir.path().into(), vec![path("export", "export")], &[PYTHON]).unwrap();
     assert_eq!(added(&found), [("plyfile", "")]);
     assert!(found.conda.is_empty());
+    let preferred: Vec<(&str, &str)> = found.preferred.iter().map(|p| (p.name.as_str(), p.version.as_str())).collect();
+    assert_eq!(preferred, [("plyfile", "1.0"), ("zlib", "1.2.13")]);
 }
 
 /// Seen with the submodules of gaussian-splatting, and with nvdiffrast, which guards the import.

@@ -1,0 +1,1394 @@
+# Written by retread. Do not edit; commit this file.
+schema = 14
+environment = "default"
+input_key = "49bbbc2b35c1660e619a03dcb050d59c4f3aef4c747e9f370cede10d95f6fba5"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = ["robogen"]
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "bardapi"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/dsdanielpark/Bard-API.git"
+rev = "d5398b93027c11cb7eb6a4ec2c51db15ba800afd"
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/environment.yaml"
+line = 442
+
+[[additions.pypi]]
+name = "langdetect"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 5
+
+[[additions.pypi]]
+name = "deep-translator"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 6
+
+[[additions.pypi]]
+name = "google-cloud-translate"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 7
+
+[[additions.pypi]]
+name = "browser-cookie3"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 8
+
+[[additions.pypi]]
+name = "pillow"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py"
+line = 4
+
+[[additions.pypi]]
+name = "gym"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/example_tasks/Adjust_Chair_Position/task_Adjust_Chair_Position/grasp_the_chair.py"
+line = 6
+
+[[additions.pypi]]
+name = "moviepy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/cem_policy/utils.py"
+line = 2
+
+[[additions.pypi]]
+name = "numpy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py"
+line = 2
+
+[[additions.pypi]]
+name = "objaverse"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py"
+line = 3
+
+[[additions.pypi]]
+name = "open3d"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/manipulation/gpt_primitive_api.py"
+line = 4
+
+[[additions.pypi]]
+name = "openai"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/query.py"
+line = 1
+
+[[additions.pypi]]
+name = "pandas"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/objaverse_utils/embed_all_annotations.py"
+line = 5
+
+[[additions.pypi]]
+name = "pybullet"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/cem_policy/parallel_worker.py"
+line = 4
+
+[[additions.pypi]]
+name = "ray"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py"
+line = 1
+
+[[additions.pypi]]
+name = "scipy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/execute_locomotion.py"
+line = 8
+
+[[additions.pypi]]
+name = "sentence-transformers"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/verification.py"
+line = 2
+
+[[additions.pypi]]
+name = "tqdm"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/execute_locomotion.py"
+line = 9
+
+[[additions.pypi]]
+name = "trimesh"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/manipulation/utils.py"
+line = 19
+
+[[additions.pypi]]
+name = "pyyaml"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py"
+line = 173
+
+[[additions.pypi]]
+name = "aiohttp"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/translate_to_other_programming_language/asyncio_core.py"
+line = 6
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu118"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "transformers"
+extras = []
+specifier = "<4.52"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "huggingface-hub"
+extras = []
+specifier = "<0.26"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchvision"
+extras = []
+specifier = "==0.15.1"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu118"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "not-installed"
+package = "robogen"
+reason = "it has no pyproject.toml, setup.cfg or setup.py"
+
+[additions.decisions.at]
+file = "pixi.retread.toml"
+line = 14
+
+[[additions.decisions]]
+kind = "detected"
+package = "bardapi"
+reason = "listed in environment.yaml"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/environment.yaml"
+line = 442
+
+[[additions.decisions]]
+kind = "read"
+subject = "project the code of the repository"
+what = "192 Python files; environment.yaml"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project bardapi"
+what = "37 Python files, which provide bardapi; requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "environment.yaml"
+reason = "it is an export of 433 installed packages, so the ones that the code imports are added, and the exported versions are used where they fit"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/environment.yaml"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/docs/conf.py"
+line = 30
+
+[[additions.decisions]]
+kind = "detected"
+package = "langdetect"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 5
+
+[[additions.decisions]]
+kind = "detected"
+package = "deep-translator"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 6
+
+[[additions.decisions]]
+kind = "detected"
+package = "google-cloud-translate"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 7
+
+[[additions.decisions]]
+kind = "detected"
+package = "browser-cookie3"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 8
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "python-gemini-api>2.3.0"
+reason = "the project metadata in https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/setup.py declares `python-gemini-api`, which is used"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt"
+line = 9
+
+[[additions.decisions]]
+kind = "local"
+module = "pb_ompl"
+file = "pybullet_ompl/pb_ompl.py"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/pybullet_ompl/examples/demo_franka.py"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "pillow"
+reason = "imported as `PIL`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "gym"
+reason = "imported as `gym`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/example_tasks/Adjust_Chair_Position/task_Adjust_Chair_Position/grasp_the_chair.py"
+line = 6
+
+[[additions.decisions]]
+kind = "missing"
+module = "lavis"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "moviepy"
+reason = "imported as `moviepy`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/cem_policy/utils.py"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "numpy"
+reason = "imported as `numpy`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "objaverse"
+reason = "imported as `objaverse`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py"
+line = 3
+
+[[additions.decisions]]
+kind = "missing"
+module = "ompl"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/pybullet_ompl/pb_ompl.py"
+line = 9
+
+[[additions.decisions]]
+kind = "detected"
+package = "open3d"
+reason = "imported as `open3d`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/manipulation/gpt_primitive_api.py"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "openai"
+reason = "imported as `openai`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/query.py"
+line = 1
+
+[[additions.decisions]]
+kind = "detected"
+package = "pandas"
+reason = "imported as `pandas`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/objaverse_utils/embed_all_annotations.py"
+line = 5
+
+[[additions.decisions]]
+kind = "missing"
+module = "pickle5"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/objaverse_utils/embed_all_annotations.py"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "pybullet"
+reason = "imported as `pybullet`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/cem_policy/parallel_worker.py"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "ray"
+reason = "imported as `ray`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py"
+line = 1
+
+[[additions.decisions]]
+kind = "detected"
+package = "scipy"
+reason = "imported as `scipy`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/execute_locomotion.py"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "sentence-transformers"
+reason = "imported as `sentence_transformers`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/verification.py"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "tqdm"
+reason = "imported as `tqdm`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/execute_locomotion.py"
+line = 9
+
+[[additions.decisions]]
+kind = "detected"
+package = "trimesh"
+reason = "imported as `trimesh`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/manipulation/utils.py"
+line = 19
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyyaml"
+reason = "imported as `yaml`"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py"
+line = 173
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in pybullet_ompl/examples"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of my_planar_robot, pybullet, pybullet_data, scipy"
+
+[additions.decisions.at]
+file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/pybullet_ompl/examples"
+
+[[additions.decisions]]
+kind = "detected"
+package = "aiohttp"
+reason = "imported as `aiohttp`"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/translate_to_other_programming_language/asyncio_core.py"
+line = 6
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "google"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/bardapi/core.py"
+line = 19
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in scripts/google_official_api.ipynb"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of google"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/scripts/google_official_api.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of data"
+
+[additions.decisions.at]
+file = "https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/tests"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu118 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "transformers <4.52"
+reason = "transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.0.0+cu118"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "huggingface-hub <0.26"
+reason = "sentence-transformers before 2.3 imports cached_download, which huggingface_hub 0.26 removed; this is for sentence-transformers 2.2.2"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchvision from https://download.pytorch.org/whl/cu118 ==0.15.1"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there"
+
+[resolution]
+stand_in = []
+overrides = []
+solves = 2
+
+[[resolution.packages]]
+name = "aiohttp"
+version = "3.8.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiosignal"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "anyio"
+version = "3.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "2.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "async-timeout"
+version = "4.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "23.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "backcall"
+version = "0.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "bardapi"
+version = "1.0.0"
+
+[[resolution.packages]]
+name = "beautifulsoup4"
+version = "4.12.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "blinker"
+version = "1.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "browser-cookie3"
+version = "0.19.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cffi"
+version = "1.14.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "2.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cmake"
+version = "4.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "colorama"
+version = "0.4.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "comm"
+version = "0.1.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "configargparse"
+version = "1.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cryptography"
+version = "39.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dash"
+version = "4.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "decorator"
+version = "4.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "deep-translator"
+version = "1.11.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "exceptiongroup"
+version = "1.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fastjsonschema"
+version = "2.18.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "3.12.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flask"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "frozenlist"
+version = "1.3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2023.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "google-api-core"
+version = "2.30.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "google-auth"
+version = "2.63.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "google-cloud-core"
+version = "2.9.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "google-cloud-translate"
+version = "3.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "googleapis-common-protos"
+version = "1.76.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "grpc-google-iam-v1"
+version = "0.14.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "grpcio"
+version = "1.74.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "grpcio-status"
+version = "1.74.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h11"
+version = "0.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h2"
+version = "4.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hpack"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore"
+version = "0.17.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx"
+version = "0.24.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "huggingface-hub"
+version = "0.25.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hyperframe"
+version = "6.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio-ffmpeg"
+version = "0.4.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-metadata"
+version = "6.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "8.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipywidgets"
+version = "8.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "itsdangerous"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "janus"
+version = "2.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.18.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jeepney"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "joblib"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema"
+version = "4.18.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema-specifications"
+version = "2023.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-core"
+version = "5.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab-widgets"
+version = "3.0.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "langdetect"
+version = "1.0.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lit"
+version = "23.1.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "loguru"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lz4"
+version = "4.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "2.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "moviepy"
+version = "1.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "msgpack"
+version = "1.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "multidict"
+version = "6.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nbformat"
+version = "5.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.5.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "2.8.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nltk"
+version = "3.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "objaverse"
+version = "0.0.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "open3d"
+version = "0.20.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "openai"
+version = "0.27.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandas"
+version = "1.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pickleshare"
+version = "0.7.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "9.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "3.10.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plotly"
+version = "5.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "proglog"
+version = "0.1.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.38"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "proto-plus"
+version = "1.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "protobuf"
+version = "6.33.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyasn1"
+version = "0.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyasn1-modules"
+version = "0.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pybullet"
+version = "3.2.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycparser"
+version = "2.21"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycryptodomex"
+version = "3.18.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "1.10.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "2.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-gemini-api"
+version = "2.4.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytz"
+version = "2022.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ray"
+version = "2.60.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "referencing"
+version = "0.30.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "regex"
+version = "2023.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.28.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "retrying"
+version = "1.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rpds-py"
+version = "0.9.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "safetensors"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-learn"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sentence-transformers"
+version = "2.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sentencepiece"
+version = "0.1.99"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools"
+version = "65.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sniffio"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "soupsieve"
+version = "2.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tenacity"
+version = "8.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "threadpoolctl"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tokenizers"
+version = "0.21.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.0.0+cu118"
+index = "https://download.pytorch.org/whl/cu118"
+
+[[resolution.packages]]
+name = "torchvision"
+version = "0.15.1+cu118"
+index = "https://download.pytorch.org/whl/cu118"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.65.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "transformers"
+version = "4.48.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "3.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "2.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "1.26.14"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.2.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "widgetsnbextension"
+version = "4.0.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "yarl"
+version = "1.9.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "3.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.conda_constraints]]
+name = "cloudpickle"
+spec = "==2.2.1"
+
+[resolution.conda_constraints.at]
+file = "an exported environment.yml"
+
+[[resolution.conda_constraints]]
+name = "gym"
+spec = "==0.21.0"
+
+[resolution.conda_constraints.at]
+file = "an exported environment.yml"
+
+[[resolution.conda_constraints]]
+name = "numpy"
+spec = "==1.23"
+
+[resolution.conda_constraints.at]
+file = "an exported environment.yml"
+
+[[resolution.conda]]
+name = "gym"
+spec = "==0.21.0"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/gym/0.21.0/"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "gym"
+version = "0.21.0"
+conda_name = "gym"

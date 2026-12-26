@@ -34,7 +34,7 @@ LISTED IN pixi.retread.toml, always wins (7)
       PyPI, any version
       pixi.retread.toml:16
 
-ADDED, because the code or a requirements file needs it (46)
+ADDED, because the code or a requirements file needs it (47)
   activation CUDA_HOME=$CONDA_PREFIX
       the build of torch extensions looks for nvcc there
   boost-cpp
@@ -72,6 +72,8 @@ ADDED, because the code or a requirements file needs it (46)
   kornia 0.9.2
       listed in requirements.txt
       https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt:36
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   matplotlib 3.11.2
       listed in requirements.txt
       https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt:28

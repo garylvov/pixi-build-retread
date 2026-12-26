@@ -13,11 +13,13 @@ LISTED IN pixi.retread.toml, always wins (2)
       conda, 3.11.*
       pixi.retread.toml:9
 
-ADDED, because the code or a requirements file needs it (5)
+ADDED, because the code or a requirements file needs it (6)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
       security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   lxml 6.2.1
       imported as `lxml`
       https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/robot/parser/parser_urdf.py:14

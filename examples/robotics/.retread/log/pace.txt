@@ -5,24 +5,21 @@ CODE THAT WAS READ (1)
       17 Python files, which provide pace_sim2real
       https://github.com/leggedrobotics/pace-sim2real.git@9de8094bf50942516c89b66f48555058a7d3b632/source/pace_sim2real
 
-LISTED IN pixi.retread.toml, always wins (5)
+LISTED IN pixi.retread.toml, always wins (4)
   isaaclab 2.3.2.post1
       PyPI, ==2.3.*
-      pixi.retread.toml:45
-  libstdcxx-ng
-      conda, >=13
       pixi.retread.toml:43
   pace-sim2real 0.1.2
       PyPI, any version
-      pixi.retread.toml:59
+      pixi.retread.toml:57
   python
       conda, 3.11.*
-      pixi.retread.toml:42
+      pixi.retread.toml:41
   torch 2.7.0+cu128
       PyPI, ==2.7.0
-      pixi.retread.toml:46
+      pixi.retread.toml:44
 
-ADDED, because the code or a requirements file needs it (7)
+ADDED, because the code or a requirements file needs it (8)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
@@ -30,6 +27,8 @@ ADDED, because the code or a requirements file needs it (7)
   gymnasium 1.2.0
       imported as `gymnasium`
       https://github.com/leggedrobotics/pace-sim2real.git@9de8094bf50942516c89b66f48555058a7d3b632/source/pace_sim2real/pace_sim2real/tasks/manager_based/__init__.py:5
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   pip >=26.2.2
       security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
   torch from https://download.pytorch.org/whl/cu128 

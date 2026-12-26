@@ -19,7 +19,7 @@ LISTED IN pixi.retread.toml, always wins (3)
       PyPI, ==2.5.1
       pixi.retread.toml:14
 
-ADDED, because the code or a requirements file needs it (63)
+ADDED, because the code or a requirements file needs it (64)
   activation CUDA_HOME=$CONDA_PREFIX
       the build of torch extensions looks for nvcc there
   addict 2.4.0
@@ -60,6 +60,8 @@ ADDED, because the code or a requirements file needs it (63)
   kwarray 0.7.2
       listed in tests.txt
       https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:6
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   lmdb 3.0.0
       listed in test.txt
       https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:2

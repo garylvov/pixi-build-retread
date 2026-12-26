@@ -404,7 +404,14 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
             let one = &open[&index];
             let before = &one.lock.resolution;
             // A second solve starts from the first one.
-            let from = if rounds == 1 { start(index) } else { before.packages.clone() };
+            let mut from = if rounds == 1 { start(index) } else { before.packages.clone() };
+            // The versions of an exported environment.yml come after those of its own lock, and before those of another environment.
+            let preferred = &one.lock.additions.preferred;
+            if rounds == 1 && held[index].is_none() {
+                from.retain(|package| !preferred.iter().any(|p| p.name == package.name));
+            }
+            let missing: Vec<LockedPackage> = preferred.iter().filter(|p| !from.iter().any(|package| package.name == p.name)).cloned().collect();
+            from.extend(missing);
             let resolution = uv
                 .get_or_init(tools::uv)
                 .clone()
@@ -679,15 +686,29 @@ fn take_from_conda(
     command: &[String],
 ) -> Result<()> {
     let uv = uv.get_or_init(tools::uv).clone()?;
-    for _ in 0..MAX_CONDA_ROUNDS {
-        let by_conda = ask_conda(workspace, store, &open.values().map(|one| &one.lock).collect::<Vec<_>>(), command)?;
+    let mut prefer = true;
+    for _ in 0..=MAX_CONDA_ROUNDS {
+        let asked = ask_conda(workspace, store, &open.values().map(|one| &one.lock).collect::<Vec<_>>(), command);
+        let wished = prefer && open.values().any(|one| !one.lock.additions.preferred.is_empty() && !one.lock.resolution.conda_constraints.is_empty());
+        let by_conda = match asked {
+            Err(_) if wished => {
+                eprintln!("conda cannot bring all versions of the exported environment.yml, so it chooses itself");
+                prefer = false;
+                open.values_mut().for_each(|one| one.lock.resolution.conda_constraints.clear());
+                continue;
+            }
+            asked => asked?,
+        };
         let indexes: Vec<usize> = open.keys().copied().collect();
         let answers = alone(&indexes, store.workers(), |index| -> Result<(Vec<Given>, resolve::CondaConstraints)> {
             let environment = selected[index];
             let packages = by_conda.get(&environment.name).map_or(&[] as &[conda::Package], Vec::as_slice);
             let given = resolve::given_by_conda(environment, packages, &uv, store)?;
-            let additions = &open[&index].lock.additions;
-            let constraints = resolve::conda_constraints(workspace, environment, additions, &given, &uv, store)?;
+            let mut additions = open[&index].lock.additions.clone();
+            if !prefer {
+                additions.preferred.clear();
+            }
+            let constraints = resolve::conda_constraints(workspace, environment, &additions, &given, &uv, store)?;
             Ok((given, constraints))
         });
         let mut broken = false;

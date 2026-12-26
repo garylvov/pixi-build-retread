@@ -8,21 +8,23 @@ CODE THAT WAS READ (1)
 LISTED IN pixi.retread.toml, always wins (3)
   cyclonedds
       conda, ==0.10.5
-      pixi.retread.toml:103
+      pixi.retread.toml:99
   python
       conda, 3.11.*
       pixi.retread.toml:38
   unitree-sdk2py 1.0.1
       PyPI, any version
-      pixi.retread.toml:105
+      pixi.retread.toml:101
 
-ADDED, because the code or a requirements file needs it (5)
+ADDED, because the code or a requirements file needs it (6)
   activation CYCLONEDDS_HOME=$CONDA_PREFIX
       the Python binding finds the CycloneDDS C library through it
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
       security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   pip >=26.2.2
       security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
   pygame 2.6.1
