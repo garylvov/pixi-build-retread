@@ -1,0 +1,6 @@
+Downloading cpython-3.12.16-linux-x86_64-gnu (download) (29.6MiB)
+ Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+Using CPython 3.12.16
+error: No solution found when resolving dependencies for split (markers: platform_machine == 'x86_64' and sys_platform == 'linux')
+  cause: Because scipy==1.11.4 depends on numpy>=1.21.6,<1.28.0 and opencv-python==4.12.0.88 depends on numpy>=2,<2.3.0, we can conclude that opencv-python==4.12.0.88 and scipy==1.11.4 are incompatible.
+         And because your project depends on opencv-python==4.12.0.88 and scipy==1.11.4, we can conclude that your project's requirements are unsatisfiable.

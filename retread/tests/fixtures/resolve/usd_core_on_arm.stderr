@@ -1,0 +1,15 @@
+error: No solution found when resolving dependencies for split (markers: platform_machine == 'aarch64' and sys_platform == 'linux')
+  cause: Because all of:
+             usd-core<=22.11
+             usd-core>=26.11
+          have no wheels with a matching Python version tag (e.g., `cp310`) and only the following versions of usd-core are available:
+             usd-core<=22.11
+             usd-core>=23.2,<=26.8
+             usd-core>=26.11
+         we can conclude that all of:
+             usd-core<23.2
+             usd-core>26.8
+          cannot be used.
+         And because usd-core>=23.2,<=26.8 has no `platform_machine == 'aarch64' and sys_platform == 'linux'`-compatible wheels and uwlab-assets==0.5.2 depends on usd-core, we can conclude that uwlab-assets==0.5.2 cannot be used.
+         And because only uwlab-assets==0.5.2 is available and your project depends on uwlab-assets, we can conclude that your project's requirements are unsatisfiable.
+hint: The resolution failed for an environment that is not the current one, consider limiting the environments with `tool.uv.environments`.

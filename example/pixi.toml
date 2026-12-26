@@ -1,0 +1,32 @@
+# Only what a person decides. numpy and tqdm are not listed: retread finds them in the code.
+[workspace]
+name = "my-project"
+channels = ["conda-forge"]
+platforms = [
+  { name = "cpu", subdir = "linux-64", glibc = "2.28" },
+  { name = "cuda", subdir = "linux-64", glibc = "2.28", cuda = "12" },
+]
+
+[environments]
+default = { features = ["cpu"] }
+gpu = { features = ["cuda"] }
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+my-project = { path = ".", editable = true }
+torch = "==2.10.0"
+
+[feature.cpu]
+platforms = ["cpu"]
+
+[feature.cuda]
+platforms = ["cuda"]
+
+# What `retread test` runs: smoke everywhere, smoke-gpu only where a GPU is.
+[tasks]
+smoke = "python -m my_project cpu"
+
+[feature.cuda.tasks]
+smoke-gpu = "python -m my_project cuda"

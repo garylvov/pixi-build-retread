@@ -1,0 +1,415 @@
+//! Everything the resolver asks the world: uv, package metadata, and the PyPI and conda names of a package.
+use super::{files, lock::Wheel};
+use crate::{
+    store::Store,
+    tools::{self, Tool},
+    types::{Code, PackageName, Problem, Result},
+};
+use pep440_rs::Version;
+use serde_json::Value;
+use std::{
+    collections::BTreeSet,
+    fs,
+    path::{Path, PathBuf},
+    process::{Command, Stdio},
+    str::FromStr,
+    sync::OnceLock,
+    time::Duration,
+};
+
+/// Published by prefix.dev from conda-forge's packages; endpoints documented at https://github.com/prefix-dev/parselmouth.
+const MAPPING: &str = "https://conda-mapping.prefix.dev";
+const CONDA_FORGE_RELEASES: &str = "https://api.anaconda.org/release/conda-forge";
+/// Tries after the first one, for uv and for downloads alike.
+pub(super) const RETRIES: u32 = 2;
+const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(60);
+const DOWNLOAD_LIMIT: u64 = 64 << 20;
+/// Small files downloaded at the same time, per environment.
+const DOWNLOADS: usize = 8;
+
+/// One finished `uv lock`. `lock` is the text of uv.lock, None when uv failed.
+pub(super) struct Run {
+    pub(super) lock: Option<String>,
+    pub(super) stderr: String,
+}
+
+pub(super) trait Outside {
+    /// `held` is a uv.lock to start from: uv keeps its versions where the project allows them.
+    fn lock(&self, pyproject: &str, held: Option<&str>, python: (u64, u64)) -> Result<Run>;
+    /// The files of a repository at a revision, and `<url>@<commit>`.
+    fn checkout(&self, url: &str, rev: Option<&str>) -> Result<(PathBuf, String)>;
+    /// The METADATA text of each wheel. None when its index does not publish it separately.
+    fn wheel_metadata(&self, wheels: &[&Wheel]) -> Result<Vec<Option<String>>>;
+    /// The files with code in each wheel, with their checksums. None when its index does not serve parts of files.
+    fn wheel_files(&self, wheels: &[&Wheel]) -> Result<Vec<Option<files::Files>>>;
+    /// The conda-forge package that contains exactly this PyPI release.
+    fn conda_name(&self, name: &PackageName, version: &str) -> Result<Option<String>>;
+    /// The names of the packages that a conda-forge release depends on. None when conda-forge does not list the release.
+    fn conda_dependencies(&self, conda_name: &str, version: &str) -> Result<Option<Vec<String>>>;
+    /// The PyPI names a conda-forge package contains. Empty when it contains none.
+    fn pypi_names(&self, conda_name: &str) -> Result<Vec<PackageName>>;
+    /// The PyPI names in each conda file. None for a file that the mapping does not know.
+    fn pypi_names_of_files(&self, sha256: &[&str]) -> Result<Vec<Option<Vec<PackageName>>>>;
+    /// For each release: the error when it does not build from source on this machine.
+    fn build_errors(&self, releases: &[&(PackageName, String)], python: (u64, u64)) -> Result<Vec<Option<String>>>;
+    fn wait(&self, attempt: u32);
+}
+
+pub(super) struct World<'a> {
+    uv: &'a Tool,
+    store: &'a Store,
+    agent: ureq::Agent,
+    names: OnceLock<Value>,
+}
+
+fn problem(code: Code, what: String, why: String, fix: &str) -> Box<Problem> {
+    Problem::new(code, what, vec![why], None, fix.to_string())
+}
+
+fn write(path: &Path, text: &str) -> Result<()> {
+    fs::write(path, text)
+        .map_err(|e| problem(Code::FileAccess, format!("cannot write {}", path.display()), e.to_string(), "check free space and permissions"))
+}
+
+fn read(path: &Path) -> Result<String> {
+    fs::read_to_string(path)
+        .map_err(|e| problem(Code::FileAccess, format!("cannot read {}", path.display()), e.to_string(), "delete that file and run again"))
+}
+
+impl<'a> World<'a> {
+    pub(super) fn new(uv: &'a Tool, store: &'a Store) -> Self {
+        let config = ureq::Agent::config_builder().timeout_global(Some(DOWNLOAD_TIMEOUT)).build();
+        Self { uv, store, agent: config.into(), names: OnceLock::new() }
+    }
+
+    fn get_once(&self, url: &str) -> std::result::Result<String, ureq::Error> {
+        self.agent.get(url).call()?.body_mut().with_config().limit(DOWNLOAD_LIMIT).read_to_string()
+    }
+
+    /// None when the server says there is no such file. S3 indexes answer 403 for that.
+    fn get(&self, url: &str) -> Result<Option<String>> {
+        let mut attempt = 0;
+        loop {
+            match self.get_once(url) {
+                Ok(text) => return Ok(Some(text)),
+                Err(ureq::Error::StatusCode(403 | 404)) => return Ok(None),
+                Err(_) if attempt < RETRIES => {
+                    attempt += 1;
+                    self.wait(attempt);
+                }
+                Err(e) => {
+                    return Err(problem(Code::IndexUnreachable, format!("cannot download {url}"), e.to_string(), "check the network and run again"));
+                }
+            }
+        }
+    }
+
+    /// The last `length` bytes of a file. The storage behind GitHub does not know ranges from the end, so the size comes first.
+    fn tail(&self, url: &str, length: u64) -> Result<Option<Vec<u8>>> {
+        let mut answer = self.agent.get(url).header("Range", "bytes=0-0").call();
+        for attempt in 1..=RETRIES {
+            if answer.is_ok() {
+                break;
+            }
+            self.wait(attempt);
+            answer = self.agent.get(url).header("Range", "bytes=0-0").call();
+        }
+        let size = answer.ok().filter(|answer| answer.status() == 206).and_then(|answer| {
+            let range = answer.headers().get("content-range")?.to_str().ok()?;
+            range.rsplit('/').next()?.parse::<u64>().ok()
+        });
+        match size {
+            Some(size) => self.part(url, &format!("{}-{}", size.saturating_sub(length), size.saturating_sub(1))),
+            None => Ok(None),
+        }
+    }
+
+    /// Part of a file: `range` as in HTTP. None when the server sends something else.
+    fn part(&self, url: &str, range: &str) -> Result<Option<Vec<u8>>> {
+        let mut attempt = 0;
+        loop {
+            let answer = self.agent.get(url).header("Range", format!("bytes={range}")).call().and_then(|mut answer| {
+                let whole = answer.status() != 206;
+                if whole { Ok(None) } else { answer.body_mut().with_config().limit(DOWNLOAD_LIMIT).read_to_vec().map(Some) }
+            });
+            match answer {
+                Ok(bytes) => return Ok(bytes),
+                Err(ureq::Error::StatusCode(_)) if attempt == RETRIES => return Ok(None),
+                Err(_) if attempt < RETRIES => {
+                    attempt += 1;
+                    self.wait(attempt);
+                }
+                Err(e) => {
+                    return Err(problem(Code::IndexUnreachable, format!("cannot download {url}"), e.to_string(), "check the network and run again"));
+                }
+            }
+        }
+    }
+
+    fn files_of(&self, wheel: &Wheel) -> Result<Option<files::Files>> {
+        let url = wheel.url().filter(|url| url.starts_with("http")).map(|url| url.split('#').next().unwrap_or(url));
+        let (Some(url), Some(hash)) = (url, wheel.hash.as_deref().and_then(|hash| hash.strip_prefix("sha256:"))) else {
+            return Ok(None);
+        };
+        let answer = self.cached("wheel-files", hash, || {
+            let Some(tail) = self.tail(url, files::TAIL)? else { return Ok(None) };
+            let Some((start, size)) = files::place(&tail) else { return Ok(None) };
+            // The end record is 22 bytes long and has no comment in a wheel, so this is where the list starts if it is here.
+            let here = usize::try_from(size + 22).ok().and_then(|length| tail.len().checked_sub(length));
+            let list = match here.and_then(|start| tail.get(start..)).filter(|list| size == 0 || list.starts_with(b"PK")) {
+                Some(list) => list.to_vec(),
+                None => match self.part(url, &format!("{start}-{}", (start + size).saturating_sub(1)))? {
+                    Some(list) => list,
+                    None => return Ok(None),
+                },
+            };
+            Ok(files::code(&list).map(|files| files.iter().map(|(path, sum)| format!("{sum} {path}\n")).collect()))
+        })?;
+        Ok(answer.map(|text| {
+            text.lines().filter_map(|line| line.split_once(' ')).filter_map(|(sum, path)| Some((path.to_owned(), sum.parse().ok()?))).collect()
+        }))
+    }
+
+    fn json(&self, url: &str) -> Result<Option<Value>> {
+        let Some(text) = self.get(url)? else {
+            return Ok(None);
+        };
+        serde_json::from_str(&text)
+            .map(Some)
+            .map_err(|e| problem(Code::IndexUnreachable, format!("{url} is not JSON"), e.to_string(), "run again later"))
+    }
+
+    /// Caches an answer, but not the absence of one: a package can be published tomorrow.
+    fn cached(&self, kind: &str, key: &str, ask: impl FnOnce() -> Result<Option<String>>) -> Result<Option<String>> {
+        // The store repeats a failed build's error to every environment that asks, so the error itself has to say it.
+        let answer = self.store.cached(kind, key, |dir| match ask()? {
+            Some(text) => write(&dir.join("answer"), &text),
+            None => Err(problem(Code::NothingPublished, format!("no answer for {kind} {key}"), String::new(), "none")),
+        });
+        match answer {
+            Ok(dir) => read(&dir.join("answer")).map(Some),
+            Err(e) if e.code == Code::NothingPublished => Ok(None),
+            Err(e) => Err(e),
+        }
+    }
+
+    fn names_of_file(&self, sha256: &str) -> Result<Option<Vec<PackageName>>> {
+        let answer = self.cached("pypi-names-of-file", sha256, || {
+            let entry = self.json(&format!("{MAPPING}/hash-v0/{sha256}"))?;
+            Ok(entry.map(|entry| pypi_names_in(&entry["pypi_normalized_names"]).join("\n")))
+        })?;
+        Ok(answer.map(|text| text.lines().map(PackageName::new).collect()))
+    }
+
+    fn build_error(&self, (name, version): &(PackageName, String), (major, minor): (u64, u64)) -> Result<Option<String>> {
+        let built = self.store.cached("source-builds", &format!("{name}-{version}-{major}.{minor}"), |dir| {
+            let scratch = self.store.scratch()?;
+            let mut command = Command::new(&self.uv.path);
+            command
+                .args(["pip", "install", "--no-deps", "--no-progress", "--color", "never", "--index-url", "https://pypi.org/simple"])
+                .args(["--no-binary", name.as_str(), "--python", &format!("{major}.{minor}"), "--target"])
+                .arg(scratch.path().join("target"))
+                .arg(format!("{name}=={version}"))
+                .current_dir(scratch.path());
+            let output = self
+                .store
+                .run_build(&format!("{name} {version}"), &mut command)
+                .map_err(|e| problem(Code::ToolMissing, format!("cannot run {}", self.uv.path.display()), e.to_string(), "reinstall uv"))?;
+            if output.status.success() {
+                return write(&dir.join("built"), "");
+            }
+            let why = tools::first_error(&String::from_utf8_lossy(&output.stderr));
+            Err(problem(Code::BuildFailed, format!("cannot build {name} {version}"), why, "none"))
+        });
+        match built {
+            Ok(_) => Ok(None),
+            Err(problem) if problem.code == Code::BuildFailed => Ok(Some(problem.why.join("\n"))),
+            Err(problem) => Err(problem),
+        }
+    }
+
+    fn one_metadata(&self, wheel: &Wheel) -> Result<Option<String>> {
+        let Some(url) = wheel.url().filter(|url| url.starts_with("http")) else {
+            return Ok(None);
+        };
+        // PEP 658: beside the wheel, under its name plus `.metadata`.
+        let url = format!("{}.metadata", url.split('#').next().unwrap_or(url));
+        match wheel.hash.as_deref().and_then(|hash| hash.strip_prefix("sha256:")) {
+            Some(hash) => self.cached("wheel-metadata", hash, || self.get(&url)),
+            None => self.get(&url),
+        }
+    }
+}
+
+/// The answers for all of `items`, in their order, `DOWNLOADS` at a time.
+fn each<I: Copy + Sync, T: Send>(items: &[I], ask: impl Fn(I) -> Result<T> + Sync) -> Result<Vec<T>> {
+    let ask = &ask;
+    std::thread::scope(|scope| {
+        let parts = items.chunks(items.len().div_ceil(DOWNLOADS).max(1));
+        let running: Vec<_> = parts.map(|part| scope.spawn(move || part.iter().map(|item| ask(*item)).collect::<Result<Vec<T>>>())).collect();
+        let mut all = Vec::with_capacity(items.len());
+        for thread in running {
+            all.extend(thread.join().unwrap_or_else(|panic| std::panic::resume_unwind(panic))?);
+        }
+        Ok(all)
+    })
+}
+
+impl Outside for World<'_> {
+    fn lock(&self, pyproject: &str, held: Option<&str>, python: (u64, u64)) -> Result<Run> {
+        let dir = self.store.scratch()?;
+        write(&dir.path().join("pyproject.toml"), pyproject)?;
+        if let Some(held) = held {
+            write(&dir.path().join("uv.lock"), held)?;
+        }
+        let temporary = dir.path().join("tmp");
+        fs::create_dir(&temporary).map_err(|e| {
+            problem(Code::FileAccess, format!("cannot create {}", temporary.display()), e.to_string(), "check free space and permissions")
+        })?;
+        let output = Command::new(&self.uv.path)
+            .args(["lock", "--verbose", "--no-progress", "--color", "never", "--python"])
+            .arg(format!("{}.{}", python.0, python.1))
+            .arg("--project")
+            .arg(dir.path())
+            .current_dir(dir.path())
+            .env_clear()
+            .envs(self.store.child_environment())
+            .env("UV_CACHE_DIR", self.store.uv_cache())
+            .env("TMPDIR", &temporary)
+            // Never ask for a password: nobody would see the question.
+            .env("GIT_TERMINAL_PROMPT", "0")
+            .env("GIT_SSH_COMMAND", "ssh -o BatchMode=yes")
+            .stdin(Stdio::null())
+            .output()
+            .map_err(|e| problem(Code::ToolMissing, format!("cannot run {}", self.uv.path.display()), e.to_string(), "reinstall uv"))?;
+        let lock = match output.status.success() {
+            true => Some(read(&dir.path().join("uv.lock"))?),
+            false => None,
+        };
+        // The name of the scratch directory is new in every run, and this text gets into issues.json.
+        let stderr = String::from_utf8_lossy(&output.stderr).replace(&dir.path().display().to_string(), "<scratch>");
+        Ok(Run { lock, stderr })
+    }
+
+    fn checkout(&self, url: &str, rev: Option<&str>) -> Result<(PathBuf, String)> {
+        let checkout = self.store.checkout(url, rev)?;
+        Ok((checkout.path, format!("{url}@{}", checkout.commit)))
+    }
+
+    fn wheel_metadata(&self, wheels: &[&Wheel]) -> Result<Vec<Option<String>>> {
+        each(wheels, |wheel| self.one_metadata(wheel))
+    }
+
+    fn pypi_names_of_files(&self, sha256: &[&str]) -> Result<Vec<Option<Vec<PackageName>>>> {
+        each(sha256, |hash| self.names_of_file(hash))
+    }
+
+    fn conda_name(&self, name: &PackageName, version: &str) -> Result<Option<String>> {
+        self.cached("conda-name", &format!("{name}-{version}"), || {
+            let url = format!("{MAPPING}/pypi-to-conda-v1/conda-forge/{name}.json");
+            Ok(self.json(&url)?.and_then(|answer| conda_name_in(&answer, version)))
+        })
+    }
+
+    fn conda_dependencies(&self, conda_name: &str, version: &str) -> Result<Option<Vec<String>>> {
+        let answer = self.cached("conda-dependencies", &format!("{conda_name}-{version}"), || {
+            let release = self.json(&format!("{CONDA_FORGE_RELEASES}/{conda_name}/{version}"))?;
+            Ok(release.map(|release| conda_dependencies_in(&release).into_iter().collect::<Vec<_>>().join("\n")))
+        })?;
+        Ok(answer.map(|text| text.lines().map(str::to_string).collect()))
+    }
+
+    fn pypi_names(&self, conda_name: &str) -> Result<Vec<PackageName>> {
+        let answer = self.cached("pypi-names", conda_name, || {
+            let all = match self.names.get() {
+                Some(all) => all,
+                None => {
+                    let url = format!("{MAPPING}/compressed-v0/conda-forge/compressed_mapping.json");
+                    let all = self.json(&url)?.ok_or_else(|| {
+                        problem(Code::IndexUnreachable, format!("{url} does not exist"), "the conda to PyPI name mapping moved".into(), "report it to retread")
+                    })?;
+                    self.names.get_or_init(|| all)
+                }
+            };
+            Ok(all.get(conda_name).map(pypi_names_in).map(|names| names.join("\n")))
+        })?;
+        Ok(answer.iter().flat_map(|text| text.lines()).map(PackageName::new).collect())
+    }
+
+    fn wheel_files(&self, wheels: &[&Wheel]) -> Result<Vec<Option<files::Files>>> {
+        each(wheels, |wheel| self.files_of(wheel))
+    }
+
+    fn build_errors(&self, releases: &[&(PackageName, String)], python: (u64, u64)) -> Result<Vec<Option<String>>> {
+        each(releases, |release| self.build_error(release, python))
+    }
+
+    fn wait(&self, attempt: u32) {
+        std::thread::sleep(Duration::from_secs(2 << attempt));
+    }
+}
+
+/// `{"conda_versions": {"4.0.1": "flatdict"}}`. A list is accepted when it leaves no choice.
+fn conda_name_in(answer: &Value, version: &str) -> Option<String> {
+    let wanted = Version::from_str(version).ok()?;
+    let (_, name) = answer
+        .get("conda_versions")?
+        .as_object()?
+        .iter()
+        .find(|(version, _)| Version::from_str(version).is_ok_and(|v| v == wanted))?;
+    match name {
+        Value::String(name) => Some(name.clone()),
+        Value::Array(names) => match names.as_slice() {
+            [only] => only.as_str().map(str::to_string),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// `{"distributions": [{"attrs": {"depends": ["pytorch >=1.6.0"]}}]}`: the names in all builds of a release, without
+/// virtual packages such as `__glibc`.
+fn conda_dependencies_in(release: &Value) -> BTreeSet<String> {
+    let builds = release.get("distributions").and_then(Value::as_array).into_iter().flatten();
+    let depends = builds.filter_map(|build| build.get("attrs")?.get("depends")?.as_array()).flatten();
+    let names = depends.filter_map(|spec| spec.as_str()?.split_whitespace().next());
+    names.filter(|name| !name.starts_with("__")).map(str::to_string).collect()
+}
+
+/// `["torch"]`, or null for a package without Python distributions.
+fn pypi_names_in(entry: &Value) -> Vec<String> {
+    entry.as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_string).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_mapping_is_read_by_version() {
+        // Answer of pypi-to-conda-v1/conda-forge/flatdict.json on 2026-12-25.
+        let answer: Value = serde_json::from_str(
+            r#"{"format_version":"1.0","channel":"conda-forge","pypi_name":"flatdict","conda_versions":{"4.0.1":"flatdict","4.1.0":"flatdict"}}"#,
+        )
+        .unwrap();
+        assert_eq!(conda_name_in(&answer, "4.0.1").as_deref(), Some("flatdict"));
+        assert_eq!(conda_name_in(&answer, "4.0.2"), None);
+    }
+
+    #[test]
+    fn the_dependencies_of_all_builds_are_read() {
+        // Shortened from release/conda-forge/sentence-transformers/2.2.2 on 2026-12-25; the second build is made up.
+        let release = serde_json::json!({"distributions": [
+            {"attrs": {"depends": ["pytorch >=1.6.0", "python >=3.6"]}},
+            {"attrs": {"depends": ["pytorch >=1.6.0", "nltk", "__glibc >=2.17"]}},
+        ]});
+        assert_eq!(conda_dependencies_in(&release).into_iter().collect::<Vec<_>>(), ["nltk", "python", "pytorch"]);
+    }
+
+    #[test]
+    fn a_conda_package_can_have_no_or_several_pypi_names() {
+        assert!(pypi_names_in(&Value::Null).is_empty());
+        let entry = serde_json::json!(["opencv-python", "opencv-python-headless"]);
+        assert_eq!(pypi_names_in(&entry).len(), 2);
+    }
+}

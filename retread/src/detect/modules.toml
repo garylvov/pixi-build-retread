@@ -1,0 +1,154 @@
+# Which distribution provides a Python module. A module that is not here is reported, never guessed.
+# Key: the module, dotted where a namespace has several providers. The longest match wins.
+# distributions: PyPI names that provide it. conda: conda names that provide it and differ from the PyPI names.
+# add: true adds the first distribution when none of them is declared. false only reports, because the user has to choose.
+
+IPython = { distributions = ["ipython"], conda = [], add = true }
+OpenGL = { distributions = ["pyopengl"], conda = [], add = true }
+OpenSSL = { distributions = ["pyopenssl"], conda = [], add = true }
+PIL = { distributions = ["pillow", "pillow-simd"], conda = [], add = true }
+absl = { distributions = ["absl-py"], conda = [], add = true }
+aiohttp = { distributions = ["aiohttp"], conda = [], add = true }
+attr = { distributions = ["attrs"], conda = [], add = true }
+attrs = { distributions = ["attrs"], conda = [], add = true }
+av = { distributions = ["av"], conda = [], add = true }
+brax = { distributions = ["brax"], conda = [], add = false }
+bs4 = { distributions = ["beautifulsoup4"], conda = [], add = true }
+carb = { distributions = ["isaacsim", "isaacsim-kernel"], conda = [], add = false }
+click = { distributions = ["click"], conda = [], add = true }
+cloudpickle = { distributions = ["cloudpickle"], conda = [], add = true }
+cma = { distributions = ["cma"], conda = [], add = true }
+coacd = { distributions = ["coacd"], conda = [], add = true }
+cv2 = { distributions = ["opencv-python", "opencv-python-headless", "opencv-contrib-python", "opencv-contrib-python-headless"], conda = ["opencv", "py-opencv"], add = true }
+datasets = { distributions = ["datasets"], conda = [], add = true }
+dateutil = { distributions = ["python-dateutil"], conda = [], add = true }
+diffusers = { distributions = ["diffusers"], conda = [], add = true }
+distutils = { distributions = ["setuptools"], conda = [], add = true }
+dm_control = { distributions = ["dm-control"], conda = [], add = true }
+dotenv = { distributions = ["python-dotenv"], conda = [], add = true }
+einops = { distributions = ["einops"], conda = [], add = true }
+faiss = { distributions = ["faiss-cpu", "faiss-gpu"], conda = ["faiss"], add = false }
+fastapi = { distributions = ["fastapi"], conda = [], add = true }
+filelock = { distributions = ["filelock"], conda = [], add = true }
+flask = { distributions = ["flask"], conda = [], add = true }
+flatdict = { distributions = ["flatdict"], conda = [], add = true }
+flax = { distributions = ["flax"], conda = [], add = true }
+fsspec = { distributions = ["fsspec"], conda = [], add = true }
+genesis = { distributions = ["genesis-world"], conda = [], add = false }
+git = { distributions = ["gitpython"], conda = [], add = true }
+google = { distributions = ["protobuf"], conda = [], add = false }
+"google.protobuf" = { distributions = ["protobuf"], conda = [], add = true }
+grpc = { distributions = ["grpcio"], conda = [], add = true }
+gym = { distributions = ["gym"], conda = [], add = true }
+gymnasium = { distributions = ["gymnasium"], conda = [], add = true }
+h5py = { distributions = ["h5py"], conda = [], add = true }
+httpx = { distributions = ["httpx"], conda = [], add = true }
+huggingface_hub = { distributions = ["huggingface-hub"], conda = [], add = true }
+hydra = { distributions = ["hydra-core"], conda = [], add = true }
+igraph = { distributions = ["igraph"], conda = ["python-igraph"], add = true }
+imageio = { distributions = ["imageio"], conda = [], add = true }
+isaaclab_assets = { distributions = ["isaaclab", "isaaclab-assets"], conda = [], add = false }
+isaaclab_contrib = { distributions = ["isaaclab", "isaaclab-contrib"], conda = [], add = false }
+isaaclab_mimic = { distributions = ["isaaclab", "isaaclab-mimic"], conda = [], add = false }
+isaaclab_rl = { distributions = ["isaaclab", "isaaclab-rl"], conda = [], add = false }
+isaaclab_tasks = { distributions = ["isaaclab", "isaaclab-tasks"], conda = [], add = false }
+isaacsim = { distributions = ["isaacsim", "isaacsim-kernel"], conda = [], add = false }
+jax = { distributions = ["jax"], conda = [], add = true }
+jaxlib = { distributions = ["jaxlib"], conda = [], add = true }
+joblib = { distributions = ["joblib"], conda = [], add = true }
+jsonschema = { distributions = ["jsonschema"], conda = [], add = true }
+jwt = { distributions = ["pyjwt"], conda = [], add = true }
+kornia = { distributions = ["kornia"], conda = [], add = true }
+lightning = { distributions = ["lightning"], conda = [], add = true }
+loguru = { distributions = ["loguru"], conda = [], add = true }
+lxml = { distributions = ["lxml"], conda = [], add = true }
+magic = { distributions = ["python-magic", "file-magic"], conda = [], add = false }
+mani_skill = { distributions = ["mani-skill"], conda = [], add = false }
+matplotlib = { distributions = ["matplotlib"], conda = ["matplotlib-base"], add = true }
+moviepy = { distributions = ["moviepy"], conda = [], add = true }
+mpl_toolkits = { distributions = ["matplotlib"], conda = ["matplotlib-base"], add = true }
+msgpack = { distributions = ["msgpack"], conda = ["msgpack-python"], add = true }
+mujoco = { distributions = ["mujoco"], conda = ["mujoco-python"], add = true }
+mujoco_playground = { distributions = ["playground"], conda = [], add = false }
+mujoco_warp = { distributions = ["mujoco-warp"], conda = [], add = true }
+networkx = { distributions = ["networkx"], conda = [], add = true }
+nlopt = { distributions = ["nlopt"], conda = [], add = true }
+numba = { distributions = ["numba"], conda = [], add = true }
+numpy = { distributions = ["numpy"], conda = [], add = true }
+omegaconf = { distributions = ["omegaconf"], conda = [], add = true }
+omni = { distributions = ["isaacsim", "isaacsim-kernel"], conda = [], add = false }
+onnx = { distributions = ["onnx"], conda = [], add = true }
+onnxruntime = { distributions = ["onnxruntime", "onnxruntime-gpu"], conda = [], add = false }
+open3d = { distributions = ["open3d", "open3d-cpu"], conda = [], add = true }
+optax = { distributions = ["optax"], conda = [], add = true }
+optuna = { distributions = ["optuna"], conda = [], add = true }
+orjson = { distributions = ["orjson"], conda = [], add = true }
+packaging = { distributions = ["packaging"], conda = [], add = true }
+pandas = { distributions = ["pandas"], conda = [], add = true }
+pink = { distributions = ["pin-pink"], conda = ["pink"], add = true }
+pinocchio = { distributions = ["pin"], conda = ["pinocchio"], add = true }
+# setuptools 82 removed the module, so an unlimited setuptools would not help.
+pkg_resources = { distributions = ["setuptools"], conda = [], add = false }
+platformdirs = { distributions = ["platformdirs"], conda = [], add = true }
+plotly = { distributions = ["plotly"], conda = [], add = true }
+prettytable = { distributions = ["prettytable"], conda = [], add = true }
+psutil = { distributions = ["psutil"], conda = [], add = true }
+pxr = { distributions = ["usd-core", "isaacsim", "isaacsim-kernel"], conda = ["openusd"], add = false }
+pyarrow = { distributions = ["pyarrow"], conda = [], add = true }
+pybullet = { distributions = ["pybullet"], conda = [], add = true }
+pydantic = { distributions = ["pydantic"], conda = [], add = true }
+pygame = { distributions = ["pygame", "pygame-ce"], conda = [], add = true }
+pyglet = { distributions = ["pyglet"], conda = [], add = true }
+pynput = { distributions = ["pynput"], conda = [], add = true }
+pynvml = { distributions = ["nvidia-ml-py", "pynvml"], conda = [], add = true }
+pytest = { distributions = ["pytest"], conda = [], add = true }
+pytorch3d = { distributions = ["pytorch3d"], conda = [], add = false }
+pytorch_lightning = { distributions = ["pytorch-lightning"], conda = [], add = true }
+ray = { distributions = ["ray"], conda = ["ray-core", "ray-default"], add = true }
+regex = { distributions = ["regex"], conda = [], add = true }
+requests = { distributions = ["requests"], conda = [], add = true }
+rerun = { distributions = ["rerun-sdk"], conda = [], add = true }
+rich = { distributions = ["rich"], conda = [], add = true }
+rl_games = { distributions = ["rl-games"], conda = [], add = true }
+rsl_rl = { distributions = ["rsl-rl-lib"], conda = [], add = true }
+"ruamel.yaml" = { distributions = ["ruamel-yaml"], conda = [], add = true }
+safetensors = { distributions = ["safetensors"], conda = [], add = true }
+scipy = { distributions = ["scipy"], conda = [], add = true }
+seaborn = { distributions = ["seaborn"], conda = ["seaborn-base"], add = true }
+sentence_transformers = { distributions = ["sentence-transformers"], conda = [], add = true }
+serial = { distributions = ["pyserial"], conda = [], add = true }
+setuptools = { distributions = ["setuptools"], conda = [], add = true }
+shapely = { distributions = ["shapely"], conda = [], add = true }
+six = { distributions = ["six"], conda = [], add = true }
+skimage = { distributions = ["scikit-image"], conda = [], add = true }
+sklearn = { distributions = ["scikit-learn"], conda = [], add = true }
+skrl = { distributions = ["skrl"], conda = [], add = false }
+stable_baselines3 = { distributions = ["stable-baselines3"], conda = [], add = true }
+sympy = { distributions = ["sympy"], conda = [], add = true }
+tabulate = { distributions = ["tabulate"], conda = [], add = true }
+tensorboard = { distributions = ["tensorboard"], conda = [], add = true }
+tensorboardX = { distributions = ["tensorboardx"], conda = [], add = true }
+tensordict = { distributions = ["tensordict"], conda = [], add = true }
+tensorflow = { distributions = ["tensorflow", "tensorflow-cpu"], conda = [], add = true }
+timm = { distributions = ["timm"], conda = [], add = true }
+tokenizers = { distributions = ["tokenizers"], conda = [], add = true }
+toml = { distributions = ["toml"], conda = [], add = true }
+tomli = { distributions = ["tomli"], conda = [], add = true }
+torch = { distributions = ["torch"], conda = ["pytorch", "pytorch-cpu", "pytorch-gpu"], add = true }
+torch_geometric = { distributions = ["torch-geometric"], conda = ["pytorch-geometric"], add = true }
+torchaudio = { distributions = ["torchaudio"], conda = [], add = true }
+torchvision = { distributions = ["torchvision"], conda = [], add = true }
+tqdm = { distributions = ["tqdm"], conda = [], add = true }
+transformers = { distributions = ["transformers"], conda = [], add = true }
+tree = { distributions = ["dm-tree"], conda = [], add = true }
+trimesh = { distributions = ["trimesh"], conda = [], add = true }
+typing_extensions = { distributions = ["typing-extensions"], conda = [], add = true }
+tyro = { distributions = ["tyro"], conda = [], add = true }
+usb = { distributions = ["pyusb"], conda = [], add = true }
+viser = { distributions = ["viser"], conda = [], add = true }
+wandb = { distributions = ["wandb"], conda = [], add = true }
+warp = { distributions = ["warp-lang"], conda = [], add = true }
+websocket = { distributions = ["websocket-client"], conda = [], add = true }
+yaml = { distributions = ["pyyaml"], conda = [], add = true }
+zarr = { distributions = ["zarr"], conda = [], add = true }
+zmq = { distributions = ["pyzmq"], conda = [], add = true }

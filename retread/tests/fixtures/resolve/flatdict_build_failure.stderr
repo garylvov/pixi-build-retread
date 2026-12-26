@@ -1,0 +1,32 @@
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (27.2MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Using CPython 3.11.18
+   Updating https://github.com/isaac-sim/IsaacLab.git (37ddf626871758333d6ed89cf64ad702aef127d0)
+    Updated https://github.com/isaac-sim/IsaacLab.git (37ddf626871758333d6ed89cf64ad702aef127d0)
+error: Failed to build `flatdict==4.0.1`
+  cause: The build backend returned an error
+  cause: Call to `setuptools.build_meta:__legacy__.get_requires_for_build_wheel` failed (exit status: 1)
+
+         [stderr]
+         Traceback (most recent call last):
+           File "<string>", line 14, in <module>
+           File "/tmp/retread-probes-9k0na4_w/caches/uv-isaacsim-5-1-isaaclab-starlette-relaxed/builds-v0/.tmp3xkfhp/lib/python3.11/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+             return self._get_build_requires(config_settings, requirements=[])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           File "/tmp/retread-probes-9k0na4_w/caches/uv-isaacsim-5-1-isaaclab-starlette-relaxed/builds-v0/.tmp3xkfhp/lib/python3.11/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+             self.run_setup()
+           File "/tmp/retread-probes-9k0na4_w/caches/uv-isaacsim-5-1-isaaclab-starlette-relaxed/builds-v0/.tmp3xkfhp/lib/python3.11/site-packages/setuptools/build_meta.py", line 520, in run_setup
+             super().run_setup(setup_script=setup_script)
+           File "/tmp/retread-probes-9k0na4_w/caches/uv-isaacsim-5-1-isaaclab-starlette-relaxed/builds-v0/.tmp3xkfhp/lib/python3.11/site-packages/setuptools/build_meta.py", line 317, in run_setup
+             exec(code, locals())  # noqa: S102 # exec is intentional here
+             ^^^^^^^^^^^^^^^^^^^^
+           File "<string>", line 1, in <module>
+         ModuleNotFoundError: No module named 'pkg_resources'
+
+hint: `flatdict` (v4.0.1) was included because `probe` (v0) depends on `isaaclab` (v0.54.2) which depends on `flatdict==4.0.1`
+hint: This error likely indicates that `flatdict@4.0.1` depends on `pkg_resources`, but doesn't declare it as a build dependency. If `flatdict` is a first-party package, consider adding `pkg_resources` to its `build-system.requires`. Otherwise, either add it to your `pyproject.toml` under:
+
+[tool.uv.extra-build-dependencies]
+flatdict = ["pkg_resources"]
+
+or `uv pip install pkg_resources` into the environment and re-run with `--no-build-isolation`.

@@ -1,0 +1,27 @@
+DEBUG Adding direct dependency: retread-closure-isaaclab-2-3x-pack*
+DEBUG Adding direct dependency: isaacsim[all]>=5.1.0, <5.1.0+
+DEBUG Adding direct dependency: isaacsim[extscache]>=5.1.0, <5.1.0+
+DEBUG Adding direct dependency: pin>=2.7.0, <2.7.0+
+DEBUG Selecting: isaacsim==5.1.0.0 [compatible] (isaacsim-5.1.0.0-cp311-none-manylinux_2_35_aarch64.whl)
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim==5.1.0.0
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim[all]==5.1.0.0
+DEBUG Selecting: isaacsim==5.1.0.0 [compatible] (isaacsim-5.1.0.0-cp311-none-manylinux_2_35_aarch64.whl)
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim-kernel>=5.1.0.0, <5.1.0.0+
+DEBUG Selecting: isaacsim==5.1.0.0 [compatible] (isaacsim-5.1.0.0-cp311-none-manylinux_2_35_aarch64.whl)
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim==5.1.0.0
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim[extscache]==5.1.0.0
+DEBUG Selecting: isaacsim==5.1.0.0 [compatible] (isaacsim-5.1.0.0-cp311-none-manylinux_2_35_aarch64.whl)
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim-app>=5.1.0.0, <5.1.0.0+
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim-asset>=5.1.0.0, <5.1.0.0+
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim-benchmark>=5.1.0.0, <5.1.0.0+
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim-code-editor>=5.1.0.0, <5.1.0.0+
+DEBUG Adding transitive dependency for isaacsim==5.1.0.0: isaacsim-core>=5.1.0.0, <5.1.0.0+
+  × No solution found when resolving dependencies for split (markers:
+  │ python_full_version == '3.11.*' and platform_machine == 'x86_64' and
+  │ sys_platform == 'linux'):
+  ╰─▶ Because isaacsim-core==5.1.0.0 depends on packaging==23.0 and
+      packaging==26.3, we can conclude that isaacsim-core==5.1.0.0 cannot
+      be used.
+      And because isaacsim[all]==5.1.0.0 depends on isaacsim-core==5.1.0.0 and
+      your project depends on isaacsim[all]==5.1.0, we can conclude that your
+      project's requirements are unsatisfiable.
