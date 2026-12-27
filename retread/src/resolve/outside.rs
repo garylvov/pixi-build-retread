@@ -29,6 +29,8 @@ const SUBDIRS: [&str; 3] = ["linux-64", "linux-aarch64", "noarch"];
 pub(super) const RETRIES: u32 = 2;
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(60);
 const DOWNLOAD_LIMIT: u64 = 64 << 20;
+/// How many major versions of a conda package are searched for a library.
+const MAJOR_VERSIONS: usize = 4;
 /// Small files downloaded at the same time, per environment.
 const DOWNLOADS: usize = 8;
 
@@ -207,23 +209,25 @@ impl<'a> World<'a> {
         }
     }
 
+    /// The list of files at the end of a zip archive. None when it cannot be read without the rest.
+    fn list_of(&self, url: &str) -> Result<Option<Vec<u8>>> {
+        let Some(tail) = self.tail(url, files::TAIL)? else { return Ok(None) };
+        let Some((start, size)) = files::place(&tail) else { return Ok(None) };
+        // The end record is 22 bytes long and has no comment in a package, so this is where the list starts if it is here.
+        let here = usize::try_from(size + 22).ok().and_then(|length| tail.len().checked_sub(length));
+        match here.and_then(|start| tail.get(start..)).filter(|list| size == 0 || list.starts_with(b"PK")) {
+            Some(list) => Ok(Some(list.to_vec())),
+            None => self.part(url, &format!("{start}-{}", (start + size).saturating_sub(1))),
+        }
+    }
+
     fn files_of(&self, wheel: &Wheel) -> Result<Option<files::Files>> {
         let url = wheel.url().filter(|url| url.starts_with("http")).map(|url| url.split('#').next().unwrap_or(url));
         let (Some(url), Some(hash)) = (url, wheel.hash.as_deref().and_then(|hash| hash.strip_prefix("sha256:"))) else {
             return Ok(None);
         };
         let answer = self.cached("wheel-files", hash, || {
-            let Some(tail) = self.tail(url, files::TAIL)? else { return Ok(None) };
-            let Some((start, size)) = files::place(&tail) else { return Ok(None) };
-            // The end record is 22 bytes long and has no comment in a wheel, so this is where the list starts if it is here.
-            let here = usize::try_from(size + 22).ok().and_then(|length| tail.len().checked_sub(length));
-            let list = match here.and_then(|start| tail.get(start..)).filter(|list| size == 0 || list.starts_with(b"PK")) {
-                Some(list) => list.to_vec(),
-                None => match self.part(url, &format!("{start}-{}", (start + size).saturating_sub(1)))? {
-                    Some(list) => list,
-                    None => return Ok(None),
-                },
-            };
+            let Some(list) = self.list_of(url)? else { return Ok(None) };
             Ok(files::code(&list).map(|files| files.iter().map(|(path, sum)| format!("{sum} {path}\n")).collect()))
         })?;
         Ok(answer.map(|text| {
@@ -367,6 +371,49 @@ impl<'a> World<'a> {
         Ok(known.get_or_init(|| packages.collect()))
     }
 
+    /// Where all builds of a package in a folder of conda-forge are listed. None when it is not there.
+    fn shard(&self, subdir: &str, name: &str) -> Result<Option<&String>> {
+        let Some(at) = SUBDIRS.iter().position(|known| *known == subdir) else { return Ok(None) };
+        Ok(self.packages_in(subdir, &self.packages[at])?.get(name))
+    }
+
+    /// One path per line of what a conda package installs. It is not downloaded: a `.conda` file is a zip archive, and the list
+    /// is in the small part of it that begins with `info-`.
+    fn conda_files(&self, subdir: &str, file: &str) -> Result<Option<String>> {
+        let url = format!("{CONDA_FORGE}/{subdir}/{file}");
+        self.cached("conda-files", &format!("{subdir}-{file}"), || {
+            let Some(list) = self.list_of(&url)? else { return Ok(None) };
+            let Some((start, size)) = files::member(&list, "info-") else { return Ok(None) };
+            let info = self.part(&url, &format!("{start}-{}", start + files::HEADER + size))?;
+            Ok(info.as_deref().and_then(|bytes| files::content(bytes, size)).and_then(paths_in))
+        })
+    }
+
+    /// See `package_with_library`.
+    fn with_library(&self, package: &PackageName, version: &str, libraries: &[String], subdirs: &[&str]) -> Result<Option<(String, String, String)>> {
+        let Some(first) = subdirs.first() else { return Ok(None) };
+        let release = self.conda_release(&(package.clone(), version.to_string()))?;
+        let asked = release.iter().flat_map(|release| &release.builds).flat_map(|build| &build.asks);
+        let stated = asked.filter_map(|spec| spec.split_whitespace().next()).map(str::to_string);
+        let mut seen = BTreeSet::new();
+        for name in libraries.iter().flat_map(|library| names_of(library)).chain(stated).filter(|name| seen.insert(name.clone())) {
+            let mut everywhere = true;
+            for subdir in subdirs {
+                everywhere &= self.shard(subdir, &name)?.is_some();
+            }
+            let Some(url) = self.shard(first, &name)?.filter(|_| everywhere) else { continue };
+            let Some(bytes) = self.bytes(url)? else { continue };
+            for (place, (major, file)) in newest_builds(&unpack(url, &bytes)?).into_iter().enumerate() {
+                let Some(paths) = self.conda_files(first, &file)? else { continue };
+                if let Some(library) = libraries.iter().find_map(|library| paths.lines().find_map(|path| same_library(path, library))) {
+                    let limit = if place == 0 { "*".to_string() } else { format!("{major}.*") };
+                    return Ok(Some((name, limit, library)));
+                }
+            }
+        }
+        Ok(None)
+    }
+
     fn one_metadata(&self, wheel: &Wheel) -> Result<Option<String>> {
         let Some(url) = wheel.url().filter(|url| url.starts_with("http")) else {
             return Ok(None);
@@ -485,6 +532,67 @@ impl Outside for World<'_> {
 pub fn conda_names<'a>(uv: &'a Tool, store: &'a Store) -> impl Fn(&str) -> Result<Option<Vec<PackageName>>> + 'a {
     let world = World::new(uv, store);
     move |conda_name| world.known_pypi_names(conda_name)
+}
+
+/// The conda-forge package that has one of these libraries, for a package from PyPI: its name, a limit on its version, and the
+/// library. It is looked for under names like that of the library, and in what conda-forge's own build of the package depends on.
+/// Only the list of files in the package decides.
+pub fn package_with_library(
+    uv: &Tool,
+    store: &Store,
+    package: &PackageName,
+    version: &str,
+    libraries: &[String],
+    subdirs: &[&str],
+) -> Result<Option<(String, String, String)>> {
+    World::new(uv, store).with_library(package, version, libraries, subdirs)
+}
+
+/// What a conda package with this library can be called: `libhidapi-hidraw.so.0` is in `libhidapi`, `libusb-1.0.so.0` in `libusb`,
+/// and `libX11.so.6` in `xorg-libx11`.
+fn names_of(library: &str) -> Vec<String> {
+    let mut stem = library.split(".so").next().unwrap_or_default().to_lowercase();
+    let mut out = Vec::new();
+    while stem.trim_start_matches("lib").len() > 1 {
+        out.extend([stem.clone(), stem.trim_start_matches("lib").to_string(), format!("xorg-{stem}")]);
+        let without_number = stem.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.');
+        let shorter = if without_number.len() < stem.len() { without_number.trim_end_matches(['-', '_']) } else { stem.rfind(['-', '_']).map_or("", |at| &stem[..at]) };
+        stem = shorter.to_string();
+    }
+    out
+}
+
+/// The name of the library at a path of a conda package, when it is the wanted one. `*` stands for any version of it.
+fn same_library(path: &str, wanted: &str) -> Option<String> {
+    let name = path.strip_prefix("lib/")?;
+    let same = match wanted.strip_suffix('*') {
+        Some(any) => name.strip_prefix(any).is_some_and(|rest| rest.is_empty() || rest.starts_with('.')),
+        None => name == wanted,
+    };
+    same.then(|| name.to_string())
+}
+
+/// The newest build of each of the last major versions, newest first, as major version and file name.
+fn newest_builds(shard: &Shard) -> Vec<(u64, String)> {
+    let mut newest: BTreeMap<u64, (Version, u64, &String)> = BTreeMap::new();
+    for (file, build) in &shard.conda {
+        let Ok(version) = Version::from_str(&build.version) else { continue };
+        let major = version.release().first().copied().unwrap_or_default();
+        let this = (version, build.build_number, file);
+        if newest.get(&major).is_none_or(|known| *known < this) {
+            newest.insert(major, this);
+        }
+    }
+    newest.into_iter().rev().take(MAJOR_VERSIONS).map(|(major, (_, _, file))| (major, file.clone())).collect()
+}
+
+/// The `_path` entries of `info/paths.json`, one per line.
+fn paths_in(info: &[u8]) -> Option<String> {
+    let mut archive = tar::Archive::new(zstd::Decoder::new(info).ok()?);
+    let is_list = |entry: &tar::Entry<'_, _>| entry.path().is_ok_and(|path| path == Path::new("info/paths.json"));
+    let entry = archive.entries().ok()?.map_while(std::result::Result::ok).find(is_list)?;
+    let list: Value = serde_json::from_reader(entry).ok()?;
+    Some(list.get("paths")?.as_array()?.iter().filter_map(|path| path.get("_path")?.as_str()).map(|path| format!("{path}\n")).collect())
 }
 
 /// The names of the files on a page of a package index, asked for once a day.
@@ -614,6 +722,40 @@ mod tests {
         assert_eq!(builds.len(), 2);
         assert_eq!((builds[1].0.number, builds[1].1.as_slice()), (1, &["numpy >=2.0,<3".to_string()][..]));
         assert_eq!(dependencies_of(&builds).into_iter().collect::<Vec<_>>(), ["python", "python_abi"]);
+    }
+
+    #[test]
+    fn a_library_is_looked_for_under_likely_names_and_recognized_by_its_file() {
+        assert!(names_of("libhidapi-hidraw.so.0").contains(&"libhidapi".to_string()));
+        assert!(names_of("libusb-1.0.so.0").contains(&"libusb".to_string()));
+        assert!(names_of("libX11.so.6").contains(&"xorg-libx11".to_string()));
+        assert!(names_of("libsndfile.so*").contains(&"libsndfile".to_string()));
+        assert!(names_of("").is_empty());
+        assert_eq!(same_library("lib/libsndfile.so.1", "libsndfile.so*").as_deref(), Some("libsndfile.so.1"));
+        assert_eq!(same_library("lib/libsndfile.so.1", "libsndfile.so"), None);
+        assert_eq!(same_library("lib/libsndfile.solid", "libsndfile.so*"), None);
+        assert_eq!(same_library("share/libsndfile.so", "libsndfile.so"), None);
+    }
+
+    #[test]
+    fn the_newest_build_of_each_major_version_is_searched() {
+        let record = |version: &str, number: u64| Record { version: version.into(), build_number: number, depends: Vec::new(), constrains: Vec::new() };
+        let conda = [("a", "7.1", 0), ("b", "7.1", 2), ("c", "8.0.1", 0), ("d", "6.9", 5), ("e", "not a version", 0)];
+        let shard = Shard { packages: BTreeMap::new(), conda: conda.into_iter().map(|(file, version, number)| (file.to_string(), record(version, number))).collect() };
+        assert_eq!(newest_builds(&shard), [(8, "c".to_string()), (7, "b".to_string()), (6, "d".to_string())]);
+    }
+
+    #[test]
+    fn the_paths_of_a_conda_package_are_read_from_its_info_part() {
+        let mut tar = tar::Builder::new(Vec::new());
+        for (name, text) in [("info/index.json", "{}"), ("info/paths.json", r#"{"paths": [{"_path": "lib/liba.so.1"}, {"_path": "bin/a"}]}"#)] {
+            let mut header = tar::Header::new_gnu();
+            header.set_size(text.len() as u64);
+            tar.append_data(&mut header, name, text.as_bytes()).unwrap();
+        }
+        let packed = zstd::encode_all(tar.into_inner().unwrap().as_slice(), 1).unwrap();
+        assert_eq!(paths_in(&packed).as_deref(), Some("lib/liba.so.1\nbin/a\n"));
+        assert_eq!(paths_in(b"no archive"), None);
     }
 
     #[test]

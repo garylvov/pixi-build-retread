@@ -64,8 +64,8 @@ mcp = { version = ">=1.9.4, <2", extras = ["cli"] }
 meshcat = "*"
 mujoco = "==3.3.4"
 ninja = "*"
-nvdiffrast = { path = "build/nvdiffrast-d3cabbaa" }
-nvidia-curobo = { path = "build/nvidia-curobo-a4f6e839" }
+nvdiffrast = { path = "build/nvdiffrast-992fa659" }
+nvidia-curobo = { path = "build/nvidia-curobo-a8546d9b" }
 omegaconf = "*"
 omni-isaac-lab = { git = "https://github.com/NVlabs/sage", rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d", subdirectory = "IsaacLab/source/extensions/omni.isaac.lab" }
 omni-isaac-lab-assets = { git = "https://github.com/NVlabs/sage", rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d", subdirectory = "IsaacLab/source/extensions/omni.isaac.lab_assets" }
@@ -80,11 +80,11 @@ pillow = "==9.3.0"
 pip = ">=26.2.2"
 plotly = "*"
 plyfile = "*"
-pointnet2-ops = { path = "build/pointnet2-ops-69bb9372" }
+pointnet2-ops = { path = "build/pointnet2-ops-b829f7bf" }
 pygltflib = "*"
 pyopengl = "*"
 python-dotenv = ">=1.1.0"
-pytorch3d = { path = "build/pytorch3d-a8709b69" }
+pytorch3d = { path = "build/pytorch3d-d6517c7a" }
 requests = "*"
 robosuite = "*"
 rsl-rl-lib = "*"
@@ -402,10 +402,10 @@ index-strategy = "unsafe-best-match"
 no-build-isolation = ["nvdiffrast", "nvidia-curobo", "pointnet2-ops", "pytorch3d"]
 
 [feature.retread-default.pypi-options.dependency-overrides]
-nvidia-curobo = { path = "build/nvidia-curobo-a4f6e839" }
-nvdiffrast = { path = "build/nvdiffrast-d3cabbaa" }
-pytorch3d = { path = "build/pytorch3d-a8709b69" }
-pointnet2-ops = { path = "build/pointnet2-ops-69bb9372" }
+nvidia-curobo = { path = "build/nvidia-curobo-a8546d9b" }
+nvdiffrast = { path = "build/nvdiffrast-992fa659" }
+pytorch3d = { path = "build/pytorch3d-d6517c7a" }
+pointnet2-ops = { path = "build/pointnet2-ops-b829f7bf" }
 
 [feature.retread-default.activation.env]
 CUDA_HOME = "$CONDA_PREFIX"

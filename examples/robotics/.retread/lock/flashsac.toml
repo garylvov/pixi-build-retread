@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "flashsac"
-input_key = "75a22a86b37d46715204738c43983b737907a6a041cb81c889788168e0ca02b8"
+input_key = "001457a6bbd84a1d48e434d1892330347f6be974bb4a9a9b82216509aa10b546"
 uv_version = "0.14.0"
 
 [additions]

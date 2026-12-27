@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "gr00t"
-input_key = "b60cce754bc5ca3f6a86052533a4db95e456ae0c4d94250f059d8c08df02242f"
+input_key = "7a7f6a4696da36deaa8990be3efdaac3d544c173e2c2a54e1cdaa201d9d3e094"
 uv_version = "0.14.0"
 
 [additions]
@@ -1220,7 +1220,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "regex"
-version = "2026.12.25"
+version = "2026.12.28"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]

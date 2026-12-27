@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "default"
-input_key = "92ebaf01ff57fac3b77ce7bea24bf6cd2ecbcfe148496aaafbcf783860dc3ffa"
+input_key = "f83fb298ee5739a30f55d10b848838cdc00485003103d1bca09b6589fd05c473"
 uv_version = "0.14.0"
 
 [additions]

@@ -835,9 +835,32 @@ fn an_older_release_is_used_when_the_newest_one_brings_files_of_another_package(
 
     // The second one is for mujoco in place of mujoco-core.
     let none = || failed("", "error: No solution found when resolving dependencies\n  cause: Because mujoco-mjx==4.2.0 depends on mujoco-core>=4.2.0\n");
-    let script = with_files(vec![clash(), none(), none()]);
+    // The third one is for another release of mujoco-core.
+    let script = with_files(vec![clash(), none(), none(), none()]);
     let result = run(&env, &script).unwrap();
     assert!(result.decisions.iter().any(|d| matches!(d, Decision::Clash { .. })), "nothing else fits, so it is a warning");
+}
+
+/// Seen with BEHAVIOR-1K: Isaac Sim pins mujoco 3.12.0, and mujoco-warp needs mujoco-core 4. Only mujoco 4 is made to work with that.
+#[test]
+fn a_pin_gives_way_when_its_release_overwrites_another_package() {
+    let warp = package("warp", "4.1.0", &["mujoco-core"]);
+    let core = package("mujoco-core", "4.1.0", &[]);
+    let lock = |mujoco: &str, asks: &[&str]| root(&["sim", "warp"]) + &package("sim", "1", &["mujoco"]) + &warp + &core + &package("mujoco", mujoco, asks);
+    let log = "DEBUG Adding transitive dependency for sim==1: mujoco==3.12.0\nDEBUG Adding transitive dependency for warp==4.1.0: mujoco-core>=4.0.0\n";
+    let clash = Run { stderr: log.into(), ..locked(&lock("3.12.0", &[])) };
+    let good = || locked(&lock("4.1.0", &["mujoco-core"]));
+    let none = || failed("", "error: No solution found when resolving dependencies\n  cause: Because warp==4.1.0 depends on mujoco-core>=4.0.0, your project cannot be used\n");
+    // Without one of the two, and with one in place of the other, there is no solution.
+    let mut script = Script::new(vec![clash, none(), none(), none(), none(), none(), good(), good()]);
+    script.code.insert("mujoco-3.12.0-py3-none-any.whl", vec![("mujoco/__init__.py", 1)]);
+    script.code.insert("mujoco_core-4.1.0-py3-none-any.whl", vec![("mujoco/__init__.py", 2)]);
+    let result = run(&environment(&[("sim", ""), ("warp", "")]), &script).unwrap();
+    assert!(result.packages.contains(&held("mujoco", "4.1.0")), "{:?}", result.packages);
+    let limits = script.projects.borrow().last().unwrap()["tool"]["uv"]["constraint-dependencies"].to_string();
+    assert!(limits.contains("mujoco>3.12.0"), "{limits}");
+    let told = |d: &Decision| matches!(d, Decision::Relaxed { asked, because, .. } if asked == "==3.12.0" && because.iter().any(|b| b.contains("mujoco 3.12.0 overwrites files of mujoco-core 4.1.0")));
+    assert!(result.decisions.iter().any(told), "{:?}", result.decisions);
 }
 
 /// Seen with opencv-python and opencv-python-headless, which other packages ask for.
@@ -1032,4 +1055,57 @@ fn only_one_of_two_pins_is_dropped() {
         [Decision::Relaxed { asked_by, because, .. }]
             if asked_by == "sonic 0.1" && *because == ["tried without numpy==1.26.0: no solution"]
     ));
+
+    // What a project of pixi.retread.toml states itself counts more than what something deeper states.
+    let deep = package("kernel", "5.1", &["numpy"]) + &package("sonic", "0.1", &["numpy"]) + &package("lab", "0.5", &["numpy", "sonic"]);
+    let deep = locked(&(root(&["kernel", "lab"]) + &deep + &package("numpy", "1.26.0", &[])));
+    let script = Script::new(vec![failed(log, text), deep]);
+    run(&environment(&[("kernel", ""), ("lab", "")]), &script).unwrap();
+    assert_eq!(script.overrides(1), ["sonic: numpy"]);
+}
+
+/// Seen with BEHAVIOR-1K: uv stopped at omnigibson's cffi, before it read what its extras ask for, and nobody was told that newton
+/// has another version than omnigibson asks for.
+#[test]
+fn the_limits_of_an_extra_are_read_although_another_limit_was_dropped() {
+    let cffi = "DEBUG Adding transitive dependency for sim==1.0: cffi>=1.17, <1.17+\n\
+                DEBUG Adding transitive dependency for kernel==5.0: cffi>=2.1, <2.1+\n";
+    let newton = "DEBUG Adding transitive dependency for sim==1.0: newton>=1.6, <1.6+\n\
+                  DEBUG Adding transitive dependency for kernel==5.0: newton>=1.9, <1.9+\n";
+    let conflict = |name: &str, low: &str, high: &str| {
+        format!(
+            "error: No solution found when resolving dependencies\n  \
+             cause: Because sim==1.0 depends on {name}=={low} and kernel==5.0 depends on {name}=={high}, they are incompatible.\n"
+        )
+    };
+    let mut env = environment(&[("sim", ""), ("kernel", "")]);
+    env.pypi[0].extras = vec!["physics".into()];
+    env.pypi[0].source = Source::Git { url: "https://example.org/sim.git".into(), rev: None, subdirectory: None };
+    let graph = root(&["sim", "kernel"]).replace("{ name = \"sim\" }", "{ name = \"sim\", extra = [\"physics\"] }")
+        + "[[package]]\nname = \"sim\"\nversion = \"1.0\"\n\
+           source = { git = \"https://example.org/sim.git#37ddf626871758333d6ed89cf64ad702aef127d0\" }\n\
+           dependencies = [{ name = \"cffi\" }]\n[package.optional-dependencies]\nphysics = [{ name = \"newton\" }]\n"
+        + &package("kernel", "5.0", &["cffi", "newton"])
+        + &package("cffi", "2.1", &[])
+        + &package("newton", "1.9", &[]);
+    let of_sim = |log: &str| format!("{}\n", log.lines().next().unwrap());
+    let read = Run { lock: Some("version = 1\n".into()), stderr: of_sim(cffi) + &of_sim(newton) };
+    let script = Script::new(vec![
+        failed(cffi, &conflict("cffi", "1.17", "2.1")),
+        failed(newton, &conflict("newton", "1.6", "1.9")),
+        locked(&graph),
+        failed(&of_sim(cffi), &conflict("cffi", "1.17", "2.1")),
+        failed(&(of_sim(cffi) + &of_sim(newton)), &conflict("newton", "1.6", "1.9")),
+        read,
+    ]);
+    let result = run(&env, &script).unwrap();
+    let relaxed: Vec<&str> = result
+        .decisions
+        .iter()
+        .filter_map(|d| match d {
+            Decision::Relaxed { package, asked_by, .. } if asked_by == "sim 1.0" => Some(package.as_str()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(relaxed, ["cffi", "newton"]);
 }

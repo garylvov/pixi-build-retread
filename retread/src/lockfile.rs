@@ -1,6 +1,7 @@
 //! The committed lock, `.retread/lock/<environment>.toml`, and the key that says whether it is current.
 use crate::{
     detect::{SourceTree, conda_path, normalize, source_key, source_tree},
+    libraries,
     store::Store,
     types::{
         Code, CondaRequirement, Environment, EnvironmentLock, Location, Platform, Problem, Requirement,
@@ -18,7 +19,7 @@ use std::{
 };
 
 /// Raised when the format changes or the same input resolves differently. A lock with a lower number is written again.
-pub const SCHEMA: u32 = 14;
+pub const SCHEMA: u32 = 16;
 /// What decides how a conda path source is built, besides the files that detection reads.
 const RECIPE_FILES: [&str; 5] =
     ["pixi.toml", "recipe.yaml", "recipe.yml", "recipe/recipe.yaml", "recipe/recipe.yml"];
@@ -34,7 +35,10 @@ pub fn state(ws: &Workspace, env: &Environment, store: &Store) -> Result<LockSta
     let Some(lock) = read(ws, env)? else {
         return Ok(LockState::Missing);
     };
-    Ok(if lock.input_key == input_key(ws, env, store)? {
+    // Only the environments with that package are concerned by a library that was found, so it is not part of the key.
+    let libraries = libraries::read(ws)?;
+    let complete = libraries::lacking(&libraries, env, &lock.additions, &lock.resolution.packages).is_empty();
+    Ok(if complete && lock.input_key == input_key(ws, env, store)? {
         LockState::Valid(lock)
     } else {
         LockState::Stale(lock)

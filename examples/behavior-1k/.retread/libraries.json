@@ -1,0 +1,8 @@
+[
+  {
+    "package": "hid",
+    "library": "libhidapi-hidraw.so",
+    "conda": "libhidapi",
+    "version": "*"
+  }
+]

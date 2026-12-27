@@ -100,8 +100,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/setuptools-81.0.0-pyh332efcf_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sysroot_linux-64-2.34-h087de78_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - pypi: ./build/common-ae758e90
-      - pypi: ./build/nvdiffrast-ac15844a
+      - pypi: ./build/common-413a3c00
+      - pypi: ./build/nvdiffrast-d2fce7ab
       - pypi: https://download-r2.pytorch.org/whl/cu128/torch-2.10.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl
       - pypi: https://download-r2.pytorch.org/whl/cu128/torchaudio-2.10.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl
       - pypi: https://download-r2.pytorch.org/whl/cu128/torchvision-0.25.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl
@@ -1421,9 +1421,9 @@ packages:
   run_exports: {}
   size: 119208
   timestamp: 1792758382821
-- pypi: ./build/common-ae758e90
+- pypi: ./build/common-413a3c00
   name: common
-- pypi: ./build/nvdiffrast-ac15844a
+- pypi: ./build/nvdiffrast-d2fce7ab
   name: nvdiffrast
   requires_dist:
   - numpy

@@ -8,6 +8,8 @@ import base64, csv, hashlib, io, json, os, pathlib, platform, re, shutil, subpro
 from importlib import metadata
 
 HERE = pathlib.Path(__file__).resolve().parent
+# What nvcc takes for a large file of a torch extension. 16 at once did not fit into 64 GB with Sage and BEHAVIOR-1K.
+MEMORY_OF_A_COMPILER = 6 << 30
 
 
 def say(text):
@@ -50,7 +52,7 @@ def settings(source):
     prefix = pathlib.Path(sys.prefix)
     out = {"PATH": os.pathsep.join([str(prefix / "bin"), os.environ.get("PATH", "")]), "SETUPTOOLS_SCM_PRETEND_VERSION": source["version"]}
     if "MAX_JOBS" not in os.environ:
-        out["MAX_JOBS"] = str(len(os.sched_getaffinity(0)))
+        out["MAX_JOBS"] = str(max(1, min(len(os.sched_getaffinity(0)), free_memory() // MEMORY_OF_A_COMPILER)))
     headers = [prefix / "include" / name for name in source["headers"]]
     if source["cuda"]:
         # The headers of torch include those of CUDA's libraries, and PyPI's torch brings them in these packages.
@@ -147,6 +149,28 @@ def stand_in(source, output, folder):
             write.writestr(name, content)
         write.writestr(f"{info}/RECORD", "".join(f"{name},,\n" for name in [*files, f"{info}/RECORD"]))
     return wheel
+
+
+def free_memory():
+    """Bytes that this job can still take: what the computer has, or less when a cluster or container limits the job."""
+    free = [int(re.search(r"^MemAvailable: +(\d+)", pathlib.Path("/proc/meminfo").read_text(), re.M).group(1)) << 10]
+    for line in pathlib.Path("/proc/self/cgroup").read_text().splitlines():
+        _, controllers, group = line.split(":", 2)
+        if controllers and "memory" not in controllers.split(","):
+            continue
+        top = pathlib.Path("/sys/fs/cgroup/memory" if controllers else "/sys/fs/cgroup")
+        limit, used, cache = ("memory.limit_in_bytes", "memory.usage_in_bytes", "total_cache") if controllers else ("memory.max", "memory.current", "file")
+        folder = top / group.lstrip("/")
+        # The limit of a cluster job is often on a folder above that of its processes.
+        for folder in [folder, *(parent for parent in folder.parents if parent.is_relative_to(top))]:
+            try:
+                stat = dict(entry.split() for entry in (folder / "memory.stat").read_text().splitlines())
+                # The system gives up cached files, but not those on a RAM disk.
+                cached = int(stat[cache]) - int(stat["total_shmem" if controllers else "shmem"])
+                free.append(int((folder / limit).read_text()) - int((folder / used).read_text()) + cached)
+            except (OSError, KeyError, ValueError):
+                continue
+    return max(0, min(free))
 
 
 def killed_for_memory():

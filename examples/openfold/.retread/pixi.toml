@@ -79,7 +79,7 @@ jax = "*"
 ml-collections = "*"
 modelcif = "==0.7"
 numpy = "*"
-openfold = { path = "build/openfold-6ba811f9" }
+openfold = { path = "build/openfold-e51a2ebd" }
 openmm = "*"
 pandas = "*"
 pdbfixer = "*"
@@ -200,7 +200,7 @@ no-build-isolation = ["openfold"]
 [feature.retread-default.pypi-options.dependency-overrides]
 dm-tree = "==0.1.10"
 setuptools = "==81.0.0"
-openfold = { path = "build/openfold-6ba811f9" }
+openfold = { path = "build/openfold-e51a2ebd" }
 
 [feature.retread-default.activation.env]
 CUDA_HOME = "$CONDA_PREFIX"

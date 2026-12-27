@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "holosoma"
-input_key = "d7ce034d9db504ff7b84a6487ef780b74ec91510c4cbdfc3801b70fed3dd1b3f"
+input_key = "028c01219c1e1b0b1ffacf75f781ba0d140a5eab33b95a887667a50f59595849"
 uv_version = "0.14.0"
 
 [additions]
@@ -1553,7 +1553,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "smart-open"
-version = "10.0.6"
+version = "10.1.0"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]
@@ -1658,7 +1658,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "turbohtml"
-version = "1.18.1"
+version = "1.18.2"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]

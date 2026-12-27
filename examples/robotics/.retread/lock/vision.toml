@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "vision"
-input_key = "997b21db5bd99ce74c7ccec007a33b8126e5df1a65ef8d786ee2c69c6dddb09c"
+input_key = "52bd73335d7d5b09807e342830e92a0ea03fa216c41c298dcecf753943e00d2a"
 uv_version = "0.14.0"
 
 [additions]
@@ -631,7 +631,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "regex"
-version = "2026.12.25"
+version = "2026.12.28"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]
@@ -771,7 +771,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "ultralytics"
-version = "8.4.260"
+version = "8.4.262"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]

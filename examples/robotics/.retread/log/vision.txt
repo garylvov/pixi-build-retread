@@ -28,7 +28,7 @@ LISTED IN pixi.retread.toml, always wins (10)
   trimesh 5.2.6
       PyPI, any version
       pixi.retread.toml:95
-  ultralytics 8.4.260
+  ultralytics 8.4.262
       PyPI, any version
       pixi.retread.toml:94
 

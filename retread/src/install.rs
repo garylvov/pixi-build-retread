@@ -190,6 +190,11 @@ pub fn run(workspace: &Workspace, store: &Store, name: &str, command: &[String])
     }
 }
 
+/// Where the result of the imports in the last test is.
+pub fn test_result(workspace: &Workspace, name: &str) -> PathBuf {
+    workspace.root.join(".retread").join("test").join(format!("{name}.json"))
+}
+
 /// Installs if needed, then tests the environment on this machine. Returns whether it works.
 pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
     install(workspace, store, name)?;
@@ -200,6 +205,11 @@ pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
     for (path, text) in [(folder.join(".gitignore"), "*\n"), (script.clone(), TEST)] {
         std::fs::write(&path, text).map_err(|e| io("write", &path, &e))?;
     }
+    // An old result must not pass for the one of this test.
+    let result = test_result(workspace, name);
+    if result.exists() {
+        std::fs::remove_file(&result).map_err(|e| io("remove", &result, &e))?;
+    }
     let status = pixi(workspace, store)?
         .args(["run", "--frozen", "-e", name, "--manifest-path"])
         .arg(generated(workspace))
@@ -207,7 +217,7 @@ pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
         .arg(&script)
         .arg(&workspace.root)
         .arg(name)
-        .arg(folder.join(format!("{name}.json")))
+        .arg(&result)
         .status();
     let status = status.map_err(|e| problem(Code::ToolMissing, "pixi could not be run".into(), vec![e.to_string()], "check the pixi installation"))?;
     let mut failures = Vec::new();
@@ -223,10 +233,23 @@ pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
         }
     }
     let works = failures.is_empty();
+    // Last, because a smoke task can fail after everything has loaded.
+    let verdict = match works {
+        true if needs_data(&result) => "works, and needs data".to_string(),
+        true => "works".to_string(),
+        false => format!("FAILED: {}", failures.join("; ")),
+    };
+    println!("{name}: {verdict}");
     if gpu {
         tested::remember(workspace, name, (!works).then(|| failures.join("; ")));
     }
     Ok(works)
+}
+
+/// Whether something only loads once an environment variable names a folder, as the test wrote it down.
+fn needs_data(result: &Path) -> bool {
+    let read = std::fs::read_to_string(result).ok().and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok());
+    read.is_some_and(|result| result["needs_data"].as_object().is_some_and(|data| !data.is_empty()))
 }
 
 /// Whether one of the environment's features has a task of this name.

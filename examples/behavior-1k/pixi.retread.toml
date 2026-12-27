@@ -14,6 +14,8 @@ omnigibson = { git = "https://github.com/StanfordVL/BEHAVIOR-1K", rev = "e94a72b
 joylo = { git = "https://github.com/StanfordVL/BEHAVIOR-1K", rev = "e94a72b8f128c70aded4f8473a0e898572319d23", subdirectory = "joylo" }
 isaacsim = { version = "==6.2.0.0", extras = ["all", "extscache"] }
 torch = "==2.7.0"
+# Isaac Sim asks for 1.6.1. The setup script of BEHAVIOR-1K replaces it too.
+newton = "==1.9.0"
 
 [pypi-options]
 extra-index-urls = ["https://pypi.nvidia.com"]

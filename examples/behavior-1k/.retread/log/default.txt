@@ -14,13 +14,16 @@ CODE THAT WAS READ (4)
       400 Python files, which provide omnigibson
       https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson
 
-LISTED IN pixi.retread.toml, always wins (5)
+LISTED IN pixi.retread.toml, always wins (6)
   isaacsim 6.2.0.0
       PyPI, ==6.2.0.0
       pixi.retread.toml:15
   joylo 3.9.3
       PyPI, any version
       pixi.retread.toml:14
+  newton 1.9.0
+      PyPI, ==1.9.0
+      pixi.retread.toml:18
   omnigibson 3.9.3
       PyPI, any version
       pixi.retread.toml:13
@@ -31,7 +34,7 @@ LISTED IN pixi.retread.toml, always wins (5)
       PyPI, ==2.7.0
       pixi.retread.toml:16
 
-ADDED, because the code or a requirements file needs it (27)
+ADDED, because the code or a requirements file needs it (26)
   activation CUDA_HOME=$CONDA_PREFIX
       the build of torch extensions looks for nvcc there
   av 15.1.0
@@ -53,6 +56,9 @@ ADDED, because the code or a requirements file needs it (27)
       torchcodec loads the shared libraries of FFmpeg, which its wheels do not contain; every release so far works with 4 to 7
   gxx_linux-64 12.*
       GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both
+  libhidapi
+      hid loads libhidapi-hidraw.so and does not bring it; `retread test` found it in this conda package
+      .retread/libraries.json
   libstdcxx
       files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   nvidia-curobo 0
@@ -72,8 +78,6 @@ ADDED, because the code or a requirements file needs it (27)
   pyarrow 27.0.0
       imported as `pyarrow`
       https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/scripts/learning/update_lerobot_base_qvel.py:36
-  pyopengl-accelerate 3.1.10 needs pyopengl==3.1.10
-      PyPI does not say so; conda-forge states it for pyopengl-accelerate 3.1.10
   pyzmq 27.3.0
       imported as `zmq`
       https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/joylo/gello/utils/zmq_utils.py:4
@@ -92,8 +96,6 @@ ADDED, because the code or a requirements file needs it (27)
       PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
   torchaudio from https://download.pytorch.org/whl/cu128 ==2.7.0
       PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
-  torchcodec >=0.3,<0.6
-      torchcodec does not load with another torch, and its metadata does not mention torch; this is for torch 2.7.0+cu128
   torchvision from https://download.pytorch.org/whl/cu128 ==0.22.0
       PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
   wheel 0.48.0
@@ -105,49 +107,37 @@ COMPILED when it is installed, because its build imports packages of the environ
       its build imports torch
       https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/setup.py
 
-TAKEN FROM CONDA, because PyPI has only its source (2)
-  antlr4-python3-runtime 4.9.3
-      as the conda package antlr-python-runtime
-  progressbar 2.5
-      as the conda package progressbar
-
-LIMITS OF PACKAGES THAT WERE DROPPED, because they contradict something else (6)
-  cffi
-      omnigibson 3.9.3 asks for ==1.17.1, and 2.1.1 is used
-      tried without newton==1.9.0: no solution
-      tried without newton==1.9.0 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution
+LIMITS OF PACKAGES THAT WERE DROPPED, because they contradict something else (11)
+  cryptography
+      isaacsim-core 6.2.0.0 asks for ==50.0.1, and 46.0.0 is used
+  mujoco
+      isaacsim-core 6.2.0.0 asks for ==3.12.0, and 4.1.0 is used
+      mujoco 3.12.0 overwrites files of mujoco-core 4.1.0
+      tried without cryptography==50.0.1 and mujoco>=3.12.0,<3.13 and mujoco-warp==3.12.0 and newton==1.6.1 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and warp-lang==1.12.0 and websockets>=12.0,<15: no solution
+  mujoco
+      mujoco-usd-converter 0.6.1 asks for >=3.12.0,<3.13, and 4.1.0 is used
+      mujoco 3.12.0 overwrites files of mujoco-core 4.1.0
+      tried without cryptography==50.0.1 and mujoco==3.12.0 and mujoco-warp==3.12.0 and newton==1.6.1 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and warp-lang==1.12.0 and websockets>=12.0,<15: no solution
+  mujoco-warp
+      isaacsim-core 6.2.0.0 asks for ==3.12.0, and 4.1.0 is used
+  newton
+      isaacsim-core 6.2.0.0 asks for ==1.6.1, and 1.9.0 is used
+      pixi.retread.toml line 18: newton ==1.9.0
   numpy
       isaacsim-kernel 6.2.0.0 asks for ==2.3.1, and 2.2.6 is used
-      tried without newton==1.9.0: no solution
-      tried without newton==1.9.0 and websockets>=12.0,<15: no solution
   torch
       isaacsim-core 6.2.0.0 asks for ==2.11.0, and 2.7.0+cu128 is used
       pixi.retread.toml line 16: torch ==2.7.0
-      tried without newton==1.9.0: no solution
-      tried without newton==1.9.0 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution
   torchaudio
       isaacsim-core 6.2.0.0 asks for ==2.11.0, and 2.7.0+cu128 is used
       facts.toml: torchaudio ==2.7.0
-      tried without newton==1.9.0: no solution
-      tried without newton==1.9.0 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution
   torchvision
       isaacsim-core 6.2.0.0 asks for ==0.26.0, and 0.22.0+cu128 is used
       facts.toml: torchvision ==0.22.0
-      tried without newton==1.9.0: no solution
-      tried without newton==1.9.0 and websockets>=12.0,<15: no solution
-      tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution
+  warp-lang
+      omnigibson 3.9.3 asks for ==1.12.0, and 1.20.1 is used
   websockets
       isaacsim-kernel 6.2.0.0 asks for >=12.0,<15, and 17.4 is used
-      tried without newton==1.9.0: no solution
 
 FOUND ONLY ON AN INDEX THAT A DEPENDENCY NAMES (1)
   torchcodec 0.5
@@ -253,4 +243,4 @@ SEEN AND NOT ADDED (20)
       it belongs to the extra `smooth`, which is not requested; request it in pixi.retread.toml if you need it
       https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/src/curobo/util/trajectory.py:266
 
-303 packages in total, all in ../lock/default.toml.
+306 packages in total, all in ../lock/default.toml.

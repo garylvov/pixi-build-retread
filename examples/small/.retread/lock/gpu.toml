@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "gpu"
-input_key = "dcb36f9b37e5606456f2def30a5c298cb05319b30f6a8e2183509e066c6c14ea"
+input_key = "d683b3710e73a58c5a633d39bacb96a3c2fe5028ed55d794b0fdb86aaf39d03d"
 uv_version = "0.14.0"
 
 [additions]

@@ -65,14 +65,14 @@ ninja = "*"
 setuptools = "<82"
 
 [feature.retread-default.pypi-dependencies]
-common = { path = "build/common-ae758e90" }
+common = { path = "build/common-413a3c00" }
 h5py = "*"
 imageio = "*"
 joblib = "*"
 kornia = ">=0.7"
 matplotlib = "*"
 ninja = "*"
-nvdiffrast = { path = "build/nvdiffrast-ac15844a" }
+nvdiffrast = { path = "build/nvdiffrast-d2fce7ab" }
 omegaconf = ">=2.3"
 open3d = "*"
 opencv-python = "*"
@@ -234,8 +234,8 @@ no-build-isolation = ["common", "nvdiffrast"]
 
 [feature.retread-default.pypi-options.dependency-overrides]
 pyopengl-accelerate = { version = ">=3.1", env-markers = "python_version < '0'" }
-nvdiffrast = { path = "build/nvdiffrast-ac15844a" }
-common = { path = "build/common-ae758e90" }
+nvdiffrast = { path = "build/nvdiffrast-d2fce7ab" }
+common = { path = "build/common-413a3c00" }
 
 [feature.retread-default.activation.env]
 CUDA_HOME = "$CONDA_PREFIX"

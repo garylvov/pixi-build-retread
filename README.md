@@ -34,6 +34,7 @@ Examples, with what retread wrote for them in `.retread/`: [small](examples/smal
 [nine robotics projects](examples/robotics/pixi.retread.toml), [FoundationPose](examples/foundationpose/pixi.retread.toml),
 [openfold](examples/openfold/pixi.retread.toml), [openpi](examples/openpi/pixi.retread.toml), [curobo](examples/curobo/pixi.retread.toml),
 [mmdetection3d](examples/mmdetection3d/pixi.retread.toml), [Sage](examples/sage/pixi.retread.toml),
-[RoboGen](examples/robogen/pixi.retread.toml). Only solved, not installed yet: [BEHAVIOR-1K](examples/behavior-1k/pixi.retread.toml).
+[RoboGen](examples/robogen/pixi.retread.toml), [BEHAVIOR-1K](examples/behavior-1k/pixi.retread.toml) (needs its own data to run),
+[Isaac Sim 5.1](examples/isaac-sim/pixi.retread.toml) with the NVIDIA drivers it was tested on.
 Not solved yet, because a server it needs is down: [gaussian-splatting](examples/gaussian-splatting/pixi.retread.toml).
 More: [using it](docs/USAGE.md), [how it works](docs/DESIGN.md).

@@ -23,7 +23,7 @@ use lock::{Active, Lock, Package};
 use messages::Failure;
 pub use limits::python_minor;
 pub use lock::PYPI;
-pub use outside::{conda_names, files_of_index};
+pub use outside::{conda_names, files_of_index, package_with_library};
 use outside::{CondaBuild, CondaRelease, Outside, RETRIES, World};
 use pep440_rs::{Operator, Version, VersionSpecifier, VersionSpecifiers};
 use pep508_rs::{ExtraName, MarkerTree, VerbatimUrl, VersionOrUrl};
@@ -31,7 +31,7 @@ use platform::{Fit, Target};
 use project::{Overrides, Project, Stated};
 use sources::{Named, named_indexes, same_index};
 use std::{
-    cell::Cell,
+    cell::{Cell, RefCell},
     collections::{BTreeMap, BTreeSet},
     path::Path,
     str::FromStr,
@@ -197,12 +197,15 @@ fn resolve_with(
         unstated_rounds: 0,
         unbuilt: BTreeMap::new(),
         unbuildable: BTreeMap::new(),
+        apart: BTreeMap::new(),
+        moved: BTreeSet::new(),
         compared: BTreeSet::new(),
         unwanted: BTreeMap::new(),
         inherited: BTreeMap::new(),
         overwritten: BTreeMap::new(),
         solves: 0,
         runs: Cell::new(0),
+        read: RefCell::default(),
         told: BTreeSet::new(),
     }
     .run()
@@ -245,6 +248,15 @@ struct Top {
 
 /// How many files of a clash are named.
 const CLASH_EXAMPLES: usize = 3;
+
+/// A release that is not used, because it overwrites files of another package.
+struct Apart {
+    /// The releases that can be used instead: only newer or only older ones.
+    instead: String,
+    /// The limits that insist on this release. One of them is dropped.
+    limits: BTreeSet<Limit>,
+    reason: String,
+}
 
 /// Two packages that install the same files with different content.
 struct Clash {
@@ -587,6 +599,8 @@ struct Checked {
     honoured: bool,
 }
 
+type Reading = (PackageName, String, BTreeSet<String>, BTreeSet<PackageName>);
+
 /// A release that is passed over because it has no file for a platform.
 #[derive(Clone, Debug)]
 struct Passed {
@@ -681,17 +695,23 @@ struct Search<'a> {
     /// Releases that do not build and that a limit asks for, with those limits. One of them is dropped, so that another release
     /// can be selected.
     unbuildable: BTreeMap<PackageName, (String, BTreeSet<Limit>)>,
+    /// Releases that overwrite files of another selected package, and give way to another release of the same package.
+    apart: BTreeMap<PackageName, Apart>,
+    /// The packages for which that was tried.
+    moved: BTreeSet<PackageName>,
     /// Pairs of packages with the same files that were looked at once.
     compared: BTreeSet<(PackageName, PackageName)>,
     /// Packages that no selected release may need, with the reason.
     unwanted: BTreeMap<PackageName, String>,
     /// Limits stated for a variant that is left out, on the variant that stays. The key is the one that stays, then the other one.
-    inherited: BTreeMap<(PackageName, PackageName), String>,
+    inherited: BTreeMap<(PackageName, PackageName), Vec<String>>,
     /// Why a package in `without_file` is there, when it would overwrite another one.
     overwritten: BTreeMap<PackageName, String>,
     solves: u32,
     /// Every run of uv, also those that are no solve.
     runs: Cell<u32>,
+    /// What `ask_uv` found out, by package, version, extras and the packages it was asked about.
+    read: RefCell<BTreeMap<Reading, Vec<(PackageName, Declared)>>>,
     /// What the last run was told, for the progress lines.
     told: BTreeSet<String>,
 }
@@ -755,6 +775,14 @@ impl Search<'_> {
                     }
                     if self.leave_unbuilt(&lock)? || self.settle_clashes(&lock, &overrides)? {
                         self.conflicts.clear();
+                        self.tried.clear();
+                        solved.clear();
+                        fallback = None;
+                        self.solves -= 1;
+                        continue;
+                    }
+                    if self.keep_apart(&lock)? {
+                        // This only rules out a release more, so the conflicts seen so far still hold.
                         self.tried.clear();
                         solved.clear();
                         fallback = None;
@@ -974,6 +1002,48 @@ impl Search<'_> {
         Ok(false)
     }
 
+    /// The last resort for packages of different releases that overwrite each other: one of them does not work then, whatever the
+    /// limits say. So a newer release of the older one is taken, else an older one of the newer. The limits that insist on the
+    /// present release are a conflict like those that uv finds. Returns whether that solves it.
+    fn keep_apart(&mut self, lock: &Lock) -> Result<bool> {
+        let (clashes, _) = self.clashes(lock)?;
+        for (a, b) in clashes.into_keys() {
+            let mut pair = [&lock.packages[a], &lock.packages[b]];
+            pair.sort_by_key(|p| p.version.as_deref().and_then(|version| Version::from_str(version).ok()));
+            if pair[0].version == pair[1].version {
+                continue;
+            }
+            for (package, other, direction) in [(pair[0], pair[1], ">"), (pair[1], pair[0], "<")] {
+                let name = &package.name;
+                let free = self.input.top(name).next().is_none() && !self.input.conda_names.contains(name.as_str());
+                let Some(version) = package.version.clone().filter(|_| free) else { continue };
+                if !self.moved.insert(name.clone()) {
+                    continue;
+                }
+                let selects = |text: &String| text.contains("==") || text.contains('<');
+                let limits: BTreeSet<Limit> = self.known(name).into_iter().map(|(_, d)| d.limits.text).filter(selects).map(|text| (name.clone(), text)).collect();
+                let before = self.dropped.clone();
+                self.dropped.extend(limits.iter().cloned());
+                self.apart.insert(name.clone(), Apart { instead: format!("{direction}{version}"), limits, reason: format!("{} overwrites files of {}", package.label(), other.label()) });
+                let (overrides, solves) = (self.overrides(), self.solves);
+                let fits = match self.answer(&overrides)? {
+                    Solved::Lock(lock) => {
+                        let both = |p: &Package| p.name == *name || p.name == other.name;
+                        self.unfit(&lock)?.is_none() && !self.clashes(&lock)?.0.into_keys().any(|(a, b)| both(&lock.packages[a]) && both(&lock.packages[b]))
+                    }
+                    _ => false,
+                };
+                self.solves = solves;
+                self.dropped = before;
+                if fits {
+                    return Ok(true);
+                }
+                self.apart.remove(name);
+            }
+        }
+        Ok(false)
+    }
+
     /// Whether the selected release of `name` asks for `other`, by its own metadata: the lock does not have what is left out.
     fn needs(&self, lock: &Lock, name: &PackageName, other: &PackageName) -> Result<bool> {
         let wheels: Vec<&lock::Wheel> = lock.packages.iter().filter(|p| p.name == *name).filter_map(|p| p.wheels.first()).collect();
@@ -996,7 +1066,7 @@ impl Search<'_> {
         let key = (winner.clone(), loser.clone());
         self.without_file.insert(loser.clone(), self.input.uv_environments.clone());
         for limits in tries {
-            self.inherited.insert(key.clone(), limits.join(","));
+            self.inherited.insert(key.clone(), limits.clone());
             let (overrides, solves) = (self.overrides(), self.solves);
             let fits = match self.answer(&overrides)? {
                 Solved::Lock(lock) => self.unfit(&lock)?.is_none() && !self.needs(&lock, winner, loser)?,
@@ -1281,20 +1351,26 @@ impl Search<'_> {
             }
             r
         });
+        Project {
+            dependencies: self.input.own.iter().cloned().chain(added).collect(),
+            constraints: self.conda_limits().chain(self.own_constraints()).collect(),
+            overrides,
+            held: self.input.held,
+            ..self.empty_project()
+        }
+    }
+
+    /// The constraints that only this search made up.
+    fn own_constraints(&self) -> Vec<Requirement> {
         // The last one is the lowest.
         let below = self.below.iter().filter_map(|(name, list)| Some((name, list.last()?)));
         let below = below.map(|(name, passed)| limit(name, less_than(&passed.version), &passed.at));
         let nowhere = Location { file: String::new(), line: None };
         let unwanted = self.unwanted.keys().map(|name| limit(name, "<0".into(), &nowhere));
         let unbuildable = self.unbuildable.iter().map(|(name, (version, _))| limit(name, format!("!={version}"), &nowhere));
-        let inherited = self.inherited.iter().map(|((name, _), text)| limit(name, text.clone(), &nowhere));
-        Project {
-            dependencies: self.input.own.iter().cloned().chain(added).collect(),
-            constraints: self.conda_limits().chain(below).chain(unwanted).chain(unbuildable).chain(inherited).collect(),
-            overrides,
-            held: self.input.held,
-            ..self.empty_project()
-        }
+        let inherited = self.inherited.iter().flat_map(|((name, _), texts)| texts.iter().map(|text| limit(name, text.clone(), &nowhere)));
+        let apart = self.apart.iter().map(|(name, apart)| limit(name, apart.instead.clone(), &nowhere));
+        below.chain(unwanted).chain(unbuildable).chain(inherited).chain(apart).collect()
     }
 
     /// The limits of the top-level conda packages, which hold for their PyPI names too.
@@ -1416,8 +1492,18 @@ impl Search<'_> {
 
     /// Remembers what uv logged about requirements that no override replaced.
     fn learn(&mut self, stderr: &str) {
+        // uv logs the constraints that it was given as if every package that needs the child had stated them.
+        let own: BTreeSet<Limit> = self
+            .own_constraints()
+            .into_iter()
+            .map(|r| (r.name, VersionSpecifiers::from_str(&r.specifier).map_or(r.specifier, |s| Limits::from_specifiers(s).text)))
+            .collect();
+        let is_own = |child: &PackageName, text: &str| {
+            let without_equal = text.strip_prefix(">=").map(|version| format!(">{version}"));
+            std::iter::once(text.to_string()).chain(without_equal).any(|text| own.contains(&(child.clone(), text)))
+        };
         for line in messages::logged(stderr) {
-            if self.is_replaced(line.parent.as_str(), &line.child) {
+            if self.is_replaced(line.parent.as_str(), &line.child) || is_own(&line.child, &line.limits.text) {
                 continue;
             }
             let declared = self.declared(&line);
@@ -1658,6 +1744,7 @@ impl Search<'_> {
     fn choose(&mut self) -> bool {
         let mut conflicts = self.conflicts.clone();
         conflicts.extend(self.unbuildable.values().map(|(_, limits)| limits.clone()));
+        conflicts.extend(self.apart.values().map(|apart| apart.limits.clone()).filter(|limits| !limits.is_empty()));
         loop {
             let Some(dropped) = self.smallest(&conflicts) else {
                 return false;
@@ -1677,18 +1764,20 @@ impl Search<'_> {
         }
     }
 
-    /// The smallest set with a limit of every conflict: the fewest requirements, then the most exact pins, then the order of
-    /// names and texts.
+    /// The smallest set with a limit of every conflict: the fewest requirements, then the most exact pins, then the fewest that a
+    /// project named in pixi.retread.toml states itself, then the order of names and texts.
     fn smallest(&self, conflicts: &[BTreeSet<Limit>]) -> Option<BTreeSet<Limit>> {
         let cost = |limit: &Limit| {
-            let asking = self.known(&limit.0).iter().filter(|(_, d)| d.limits.text == limit.1).count();
+            let known = self.known(&limit.0);
+            let asking: Vec<&String> = known.iter().filter(|(_, d)| d.limits.text == limit.1).map(|(parent, _)| parent).collect();
             let pin = limit.1.starts_with("==") && !limit.1.contains('*');
-            (asking.max(1), usize::from(!pin))
+            let named = asking.iter().any(|parent| self.input.top.iter().any(|t| t.name.as_str() == parent.as_str()));
+            (asking.len().max(1), usize::from(!pin), usize::from(named))
         };
-        let costs: BTreeMap<&Limit, (usize, usize)> = conflicts.iter().flatten().map(|limit| (limit, cost(limit))).collect();
-        let mut queue = BTreeSet::from([((0, 0), BTreeSet::new())]);
+        let costs: BTreeMap<&Limit, (usize, usize, usize)> = conflicts.iter().flatten().map(|limit| (limit, cost(limit))).collect();
+        let mut queue = BTreeSet::from([((0, 0, 0), BTreeSet::new())]);
         for _ in 0..MAX_CHOICES {
-            let ((asking, ranges), set) = queue.pop_first()?;
+            let ((asking, ranges, named), set) = queue.pop_first()?;
             let Some(conflict) = conflicts.iter().find(|conflict| conflict.is_disjoint(&set)) else {
                 return Some(set);
             };
@@ -1696,7 +1785,7 @@ impl Search<'_> {
                 let more = costs[limit];
                 let mut set = set.clone();
                 set.insert(limit.clone());
-                queue.insert(((asking + more.0, ranges + more.1), set));
+                queue.insert(((asking + more.0, ranges + more.1, named + more.2), set));
             }
         }
         None
@@ -1797,7 +1886,8 @@ impl Search<'_> {
                 let replaced = list.iter().map(|d| Requirement {
                     extras: d.extras.iter().cloned().collect(),
                     marker: d.marker.clone().and_then(|m| m.try_to_string()),
-                    ..limit(child, if gone(d) { String::new() } else { d.limits.text.clone() }, &Location { file: String::new(), line: None })
+                    // uv logs some ranges in a form that is no specifier. `check` tells if such a limit is not met.
+                    ..limit(child, if gone(d) || VersionSpecifiers::from_str(&d.limits.text).is_err() { String::new() } else { d.limits.text.clone() }, &Location { file: String::new(), line: None })
                 });
                 scoped.entry(PackageName::new(parent)).or_default().extend(replaced);
             }
@@ -1996,13 +2086,32 @@ impl Search<'_> {
         self.ask_uv(lock, package, node, names)
     }
 
-    /// Has uv read the metadata of one package, for sources without published metadata (git, source releases). The project
-    /// contains nothing but that package and `names`, without overrides; whether it can be solved does not matter.
-    fn ask_uv(
+    /// Has uv read the metadata of one package, for sources without published metadata (git, source releases). Each extra is asked
+    /// for on its own, because extras can exclude each other.
+    fn ask_uv(&self, lock: &Lock, package: &Package, node: &Active, names: &BTreeSet<PackageName>) -> Result<Vec<(PackageName, Declared)>> {
+        let key = (package.name.clone(), package.version.clone().unwrap_or_default(), node.extras.clone(), names.clone());
+        if let Some(known) = self.read.borrow().get(&key) {
+            return Ok(known.clone());
+        }
+        let mut all = Vec::new();
+        let extras: Vec<Option<&String>> = if node.extras.is_empty() { vec![None] } else { node.extras.iter().map(Some).collect() };
+        for extra in extras {
+            for found in self.ask_uv_about(lock, package, extra, names)? {
+                if !all.contains(&found) {
+                    all.push(found);
+                }
+            }
+        }
+        self.read.borrow_mut().insert(key, all.clone());
+        Ok(all)
+    }
+
+    /// The project contains nothing but the package with one extra, and `names`, without overrides.
+    fn ask_uv_about(
         &self,
         lock: &Lock,
         package: &Package,
-        node: &Active,
+        extra: Option<&String>,
         names: &BTreeSet<PackageName>,
     ) -> Result<Vec<(PackageName, Declared)>> {
         let source = match self.own_source(&package.name) {
@@ -2019,21 +2128,21 @@ impl Search<'_> {
             .map(|(_, p)| &p.name)
             .collect();
         // The versions that are selected already. Without them uv tries every release of `names`, and an index of nightly
-        // builds has hundreds. A constraint does not change what uv logs about the package.
+        // builds has hundreds.
         let selected = |name: &PackageName| {
             let mut versions = lock.packages.iter().filter(|p| p.name == *name && p.source.registry.is_some());
-            match (versions.next().and_then(|p| p.version.as_ref()), versions.next()) {
+            match (versions.next().and_then(|p| p.version.clone()), versions.next()) {
                 (Some(version), None) => Some(format!("=={version}")),
                 _ => None,
             }
         };
         let nowhere = Location { file: String::new(), line: None };
         let held = names.iter().filter_map(|name| Some(limit(name, selected(name)?, &nowhere)));
-        let project = Project {
+        let mut project = Project {
             constraints: self.conda_limits().chain(held).collect(),
             dependencies: vec![Requirement {
                 name: package.name.clone(),
-                extras: node.extras.iter().cloned().collect(),
+                extras: extra.into_iter().cloned().collect(),
                 specifier: format!("=={version}"),
                 marker: None,
                 source,
@@ -2042,12 +2151,31 @@ impl Search<'_> {
             removed: removed.into_iter().cloned().collect(),
             ..self.empty_project()
         };
-        let asked = self.ask(&project, &format!("reads what {} asks for", package.label()))?;
+        let news = match extra {
+            None => format!("reads what {} asks for", package.label()),
+            Some(extra) => format!("reads what {} with the extra {extra} asks for", package.label()),
+        };
+        // uv stops at the first conflict, and has not read all requirements then. So a version that something here excludes is no
+        // longer held, until uv gets to the end.
+        let asked = loop {
+            let asked = self.ask(&project, &news)?;
+            let before = project.constraints.len();
+            if asked.lock.is_err() {
+                let lines = messages::logged(&asked.stderr);
+                project.constraints.retain(|held| {
+                    let version = VersionSpecifiers::from_str(&held.specifier).map_or(Limits::none(), Limits::from_specifiers);
+                    lines.iter().filter(|line| line.child == held.name).all(|line| line.limits.fits(&version, &[]))
+                });
+            }
+            if project.constraints.len() == before {
+                break asked;
+            }
+        };
         let logged: Vec<_> =
             messages::logged(&asked.stderr).into_iter().filter(|l| l.parent == package.name && l.version == version).collect();
         // A solved project contains the package, and a logged requirement comes from its metadata. Either way uv has read
-        // them, and then no requirement on `names` is an answer too.
-        if let (Err((_, text)), true) = (&asked.lock, logged.is_empty()) {
+        // them, and then no requirement on `names` is an answer too. Those of an extra come last, so for them it has to be solved.
+        if let (Err((_, text)), true) = (&asked.lock, logged.is_empty() || extra.is_some()) {
             let list: Vec<_> = names.iter().map(PackageName::as_str).collect();
             return Err(Problem::new(
                 Code::RequirementsUnreadable,
@@ -2161,7 +2289,7 @@ impl Search<'_> {
                 asked_by: format!("{} {}", c.parent, c.parent_version).trim_end().to_string(),
                 asked: c.declared.limits.text.clone(),
                 using: c.using.clone(),
-                because: stated.chain(unbuilt).chain(self.tried_without(Some(&limit))).collect(),
+                because: stated.chain(unbuilt).chain(self.apart.get(&c.child).map(|apart| apart.reason.clone())).chain(self.tried_without(Some(&limit))).collect(),
             });
         }
 

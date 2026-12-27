@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "unitree-rl-lab"
-input_key = "d17323845d36524e5daaae0844e348a79f0bce4fa83c35d760ccf669453c4f5f"
+input_key = "039d6ad6003026063fa3ee273b1570e0384a63f98f2d4a0285f80ac669bce194"
 uv_version = "0.14.0"
 
 [additions]
@@ -1000,7 +1000,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "regex"
-version = "2026.12.25"
+version = "2026.12.28"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]

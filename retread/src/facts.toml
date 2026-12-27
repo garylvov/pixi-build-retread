@@ -177,7 +177,8 @@ fits = [
     { is = "==1.0.*", versions = "<1.18" },
 ]
 
-# Packages from PyPI that load libraries of a conda package, and do not say so in their metadata.
+# Packages from PyPI that load libraries of a conda package and only work with some versions of it. Which conda package has a
+# missing library, `retread test` finds out by itself.
 [[needs_conda]]
 package = "torchcodec"
 conda = "ffmpeg"

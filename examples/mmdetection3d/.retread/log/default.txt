@@ -35,7 +35,7 @@ ADDED, because the code or a requirements file needs it (64)
   codecov 2.1.13
       listed in tests.txt
       https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt:1
-  coverage 7.18.0
+  coverage 7.18.1
       listed in test.txt
       https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt:1
   cuda-nvcc_linux-64 12.4.*

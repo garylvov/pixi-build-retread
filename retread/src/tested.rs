@@ -14,7 +14,7 @@ use crate::types::Workspace;
 pub struct Tested {
     environment: String,
     driver: String,
-    /// Of the environment's lock. A result says nothing about another lock.
+    /// Checksum of the environment's packages, see `packages_in`. A result says nothing about other packages.
     lock: String,
     /// None if everything worked.
     failure: Option<String>,
@@ -36,8 +36,25 @@ fn version_in(text: &str) -> Option<String> {
 }
 
 fn lock(workspace: &Workspace, name: &str) -> Option<String> {
-    let path = workspace.root.join(".retread").join("lock").join(format!("{name}.toml"));
-    Some(format!("{:x}", Sha256::digest(std::fs::read(path).ok()?)))
+    let text = std::fs::read_to_string(workspace.root.join(".retread").join("pixi.lock")).ok()?;
+    Some(format!("{:x}", Sha256::digest(packages_in(&text, name)?)))
+}
+
+/// One line for each package that pixi installs in an environment, sorted. The rest of the lock files says how it was found, and
+/// can change while the packages stay the same.
+fn packages_in(pixi_lock: &str, name: &str) -> Option<String> {
+    let lock: serde_yaml::Value = serde_yaml::from_str(pixi_lock).ok()?;
+    let platforms = lock.get("environments")?.get(name)?.get("packages")?.as_mapping()?;
+    let mut lines = Vec::new();
+    for (platform, packages) in platforms {
+        for package in packages.as_sequence()? {
+            for (kind, place) in package.as_mapping()? {
+                lines.push(format!("{} {} {}\n", platform.as_str()?, kind.as_str()?, place.as_str().unwrap_or_default()));
+            }
+        }
+    }
+    lines.sort();
+    Some(lines.concat())
 }
 
 fn read(workspace: &Workspace) -> Result<Vec<Tested>, String> {
@@ -71,10 +88,12 @@ pub fn remember(workspace: &Workspace, name: &str, failure: Option<String>) {
 
 /// Tells what is known about an environment with the driver of this computer.
 pub fn tell(workspace: &Workspace, name: &str) {
-    let (Some(driver), Some(lock)) = (driver(), lock(workspace, name)) else { return };
+    let Some(driver) = driver() else { return };
     match read(workspace) {
         Ok(all) => {
-            if let Some(advice) = advice(&all, name, &driver, &lock) {
+            // pixi.lock can be large, so it is only read when there is a result to compare with.
+            let lock = all.iter().any(|t| t.environment == name).then(|| lock(workspace, name)).flatten();
+            if let Some(advice) = lock.and_then(|lock| advice(&all, name, &driver, &lock)) {
                 eprintln!("warning: {advice}");
             }
         }
@@ -116,6 +135,13 @@ mod tests {
         assert_eq!(version_in(closed).as_deref(), Some("615.71.10"));
         assert_eq!(version_in(open).as_deref(), Some("595.71.05"));
         assert_eq!(version_in(""), None);
+    }
+
+    #[test]
+    fn a_result_belongs_to_the_installed_packages() {
+        let lock = "version: 6\nenvironments:\n  sim:\n    channels: []\n    packages:\n      linux-64:\n      - pypi: https://b.whl\n      - conda: https://a.conda\npackages: []\n";
+        assert_eq!(packages_in(lock, "sim").as_deref(), Some("linux-64 conda https://a.conda\nlinux-64 pypi https://b.whl\n"));
+        assert_eq!(packages_in(lock, "other"), None);
     }
 
     #[test]

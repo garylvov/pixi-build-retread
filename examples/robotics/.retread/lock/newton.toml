@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "newton"
-input_key = "1cb0c0645c3c2ae351b03d5cacea31b9a057336138f7c30b51b47733a34c5f89"
+input_key = "ab6da8aa5f4c92b6e65fc16385110a78a195779561ecfabf0bd74a1144fef472"
 uv_version = "0.14.0"
 
 [additions]

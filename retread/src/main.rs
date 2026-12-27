@@ -6,6 +6,7 @@ mod facts;
 mod install;
 mod intent;
 mod issues;
+mod libraries;
 mod lockfile;
 mod report;
 mod resolve;
@@ -48,6 +49,8 @@ The manifest is ./pixi.retread.toml unless --manifest names another.";
 const MANIFEST: &str = "pixi.retread.toml";
 /// How often pixi is asked for conda packages because an answer changed what to ask.
 const MAX_CONDA_ROUNDS: u8 = 4;
+/// How often an environment is tested again because libraries were found. A library can need another one.
+const MAX_LIBRARY_ROUNDS: u8 = 3;
 /// Exit code for wrong usage.
 const USAGE_ERROR: u8 = 2;
 
@@ -214,7 +217,7 @@ fn main() -> ExitCode {
                 let (workspace, store) = open(&manifest)?;
                 let mut works = true;
                 for name in &environments {
-                    works &= install::test(&workspace, &store, name)?;
+                    works &= test(&manifest, &workspace, &store, name)?;
                 }
                 Ok(works)
             };
@@ -235,6 +238,34 @@ fn main() -> ExitCode {
         Ok(Action::Explain { package }) => explain(&PackageName::new(&package)),
         Err(message) => usage(&message),
     }
+}
+
+/// Tests one environment. When packages miss C libraries that conda has, those are added, and it is locked and tested again.
+fn test(manifest: &Path, workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
+    let mut works = install::test(workspace, store, name)?;
+    let Some(environment) = workspace.environments.iter().find(|e| e.name == name) else { return Ok(works) };
+    for _ in 0..MAX_LIBRARY_ROUNDS {
+        let before = libraries::read(workspace)?;
+        let found = libraries::find(store, environment, &before, &install::test_result(workspace, name))?;
+        if found.is_empty() {
+            break;
+        }
+        let mut all: Vec<_> = before.iter().cloned().chain(found).collect();
+        all.sort();
+        libraries::write(workspace, &all)?;
+        let has_lock = |e: &&Environment| matches!(lockfile::read(workspace, e), Ok(Some(_)));
+        let locked: Vec<String> = workspace.environments.iter().filter(has_lock).map(|e| e.name.clone()).collect();
+        // It prints what goes wrong.
+        let _ = lock(&locked, &Upgrade::Nothing, false, manifest);
+        if !matches!(lockfile::state(workspace, environment, store)?, LockState::Valid(_)) {
+            libraries::write(workspace, &before)?;
+            println!("  library: `{name}` has no solution with that, so {} is as before", libraries::FILE);
+            break;
+        }
+        println!("  `{name}` is tested again");
+        works = install::test(workspace, store, name)?;
+    }
+    Ok(works)
 }
 
 fn usage(message: &str) -> ExitCode {
@@ -297,6 +328,10 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
         .iter()
         .filter(|e| names.is_empty() || names.contains(&e.name))
         .collect();
+    let libraries = match libraries::read(&workspace) {
+        Ok(libraries) => libraries,
+        Err(problem) => return finish(json, &[], &[], &[problem], &[]),
+    };
 
     // The committed lock comes first: a valid one needs no network and no uv.
     let mut reports: Vec<Option<EnvironmentReport>> = Vec::with_capacity(selected.len());
@@ -426,7 +461,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
             // the end of the run says so.
             if let Ok(resolution) = &resolution
                 && resolution.conda.is_empty()
-                && facts::companions(selected[index], &one.lock.additions, &resolution.packages) == Additions::default()
+                && facts::companions(selected[index], &one.lock.additions, &resolution.packages, &libraries) == Additions::default()
             {
                 let mut lock = one.lock.clone();
                 lock.resolution = one.with_earlier(resolution.clone());
@@ -448,7 +483,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
                         to_solve.insert(index);
                     }
                     let resolution = one.with_earlier(resolution);
-                    let companions = facts::companions(selected[index], &one.lock.additions, &resolution.packages);
+                    let companions = facts::companions(selected[index], &one.lock.additions, &resolution.packages, &libraries);
                     if companions != Additions::default() {
                         to_solve.insert(index);
                     }

@@ -49,6 +49,17 @@ Everything runs in a process of its own, so a crash cannot hide. If one crashes 
 so, with the signal, the library that crashed if there is a crash report, and the line of Python that ran. A crash that needs
 real work, such as rendering, only shows with a smoke task.
 
+Two kinds of failed imports are explained and not only shown, for any package:
+
+- **A missing C library.** Some packages load a library that their wheel lacks and their metadata does not state. The test sees which
+  one the code asks for, looks for a conda-forge package that has it, by the package's own list of files, and writes the row to
+  `.retread/libraries.json`. Then it locks and tests again. Commit that file: `retread lock` reads it, so nobody else has to
+  find out again. If your code loads and only a part of a package does not, the test names the library and does not add it. If no
+  package is found, it prints the library, and you name the package under `[dependencies]`.
+- **Missing data.** Some projects do not load without a folder of data. The test tries the environment variables that the project's code
+  reads, with an empty folder. If one makes the import work, the environment `works, and needs data`, and the test names the
+  variable and the line that reads it.
+
 No package says which NVIDIA drivers it works with, so retread remembers each test on a GPU in `.retread/tested.json`. Commit that
 file. `retread install` and `retread run` then warn if the driver of a computer failed with this lock or was not tested with it,
 and name the drivers that work.

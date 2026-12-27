@@ -22,7 +22,8 @@ Facts are collected first, then everything is solved once.
 4. pixi solves the conda part alone. What conda brings is read from its lock, and the PyPI names of each file are looked up
    by the hash of the file, as pixi does. uv gets these packages as fixed.
 5. `resolve` lets uv solve the PyPI part. Each conflict it reports rules out sets of limits; the smallest set that is left is
-   dropped next, and only for the package that asks for it. Then it checks the answer against reality: the metadata inside
+   dropped next, and only for the package that asks for it. Of two equal sets, what a project named in `pixi.retread.toml` states
+   itself stays, and what something deeper states goes. Then it checks the answer against reality: the metadata inside
    the wheels that are really installed, and a test build of releases with source only.
 6. `emit` writes `.retread/pixi.toml` with uv's exact versions as `pypi-constraints`, and pixi writes `.retread/pixi.lock`.
 7. `lock` and `report` write `.retread/lock/<environment>.toml`, `.retread/log/<environment>.txt` and `.retread/issues.json`.
@@ -48,6 +49,7 @@ Everything here is a warning in `.retread/issues.json` and in the log of the env
 | Case | What happens |
 |---|---|
 | Two variants of a package with the same files, in different versions, such as opencv-python and opencv-python-headless | one stays, within the limits stated for both |
+| Two packages of different releases overwrite each other's files, such as mujoco 3.12 and mujoco-core 4.1 | another release of one is used, without a limit that forbids it; if none fits, both stay with a warning |
 | A limit asks for a release that has only source and does not build | the limit is dropped, and another release is tried once |
 | A package that pixi.retread.toml does not name has no file for the platform, or has only source that does not build | left out |
 | A neighbour project that only an import asks for does not build, or cannot load without something only the user can choose | left out |
@@ -57,6 +59,12 @@ Everything here is a warning in `.retread/issues.json` and in the log of the env
 
 Not seen by any solver: a library that needs another version than its metadata says. The import check after an install
 (`retread test`) finds those. The remedy is a limit in pixi.retread.toml, because the metadata is wrong at its source.
+
+A C library that a wheel loads and neither brings nor states is not in any metadata either, so only an import can show it. `retread
+test` repeats the failed import with a Python audit hook on `ctypes.dlopen` and reads the names in the error. Candidates on conda-forge
+are packages with a name like that of the library, and what conda-forge's own build of the same Python package depends on. A name
+proves nothing: the library has to be in the list of files of the package, which is read from the `info-` part of the `.conda` file
+without downloading the rest. The result is an input of the next lock, for the environments that have the package.
 
 ## Parallel work
 

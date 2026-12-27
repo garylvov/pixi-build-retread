@@ -9,13 +9,16 @@ use std::{collections::{BTreeMap, BTreeSet}, str::FromStr, sync::LazyLock};
 use pep440_rs::{Version, VersionSpecifiers};
 use serde::Deserialize;
 
-use crate::types::{
-    Additions, Code, CondaRequirement, Decision, Environment, LockedPackage, Location, PackageName, Problem,
-    Requirement, Result, Source,
+use crate::{
+    libraries::{self, Library},
+    types::{
+        Additions, Code, CondaRequirement, Decision, Environment, LockedPackage, Location, PackageName, Problem, Requirement,
+        Result, Source,
+    },
 };
 
 /// Part of the input key of every lock. Raise it whenever `facts.toml` or the rules here change a result.
-pub const VERSION: &str = "12";
+pub const VERSION: &str = "14";
 /// Equal to `facts.toml`; a test checks it.
 pub const MINIMUM_PIXI: &str = "0.86.0";
 /// Equal to `facts.toml`; a test checks it.
@@ -157,9 +160,10 @@ struct Activation {
 }
 
 /// What has to change so that the selected packages fit each other: the limits that no metadata states, torchvision and torchaudio
-/// of the release of torch and from the same index, and the conda packages whose libraries a selected package loads. PyPI has
+/// of the release of torch and from the same index, and the conda packages whose libraries a selected package loads. `libraries`
+/// is what `retread test` found about those. PyPI has
 /// torchvision and torchaudio for one CUDA version only, and a package that asks for them can mean those of another torch.
-pub fn companions(env: &Environment, additions: &Additions, selected: &[LockedPackage]) -> Additions {
+pub fn companions(env: &Environment, additions: &Additions, selected: &[LockedPackage], libraries: &[Library]) -> Additions {
     let mut out = Additions::default();
     for pair in &FACTS.unstated {
         let version = |name: &str| Version::from_str(&selected.iter().find(|p| p.name.as_str() == name)?.version).ok();
@@ -189,6 +193,12 @@ pub fn companions(env: &Environment, additions: &Additions, selected: &[LockedPa
         }
         out.conda.push(CondaRequirement { name: need.conda.clone(), spec: need.version.clone(), at: at() });
         out.decisions.push(Decision::KnownFact { entry: format!("{} {}", need.conda, need.version), reason: need.reason.clone() });
+    }
+    for library in libraries::lacking(libraries, env, additions, selected) {
+        let at = Location { file: libraries::FILE.into(), line: None };
+        out.conda.push(CondaRequirement { name: library.conda.clone(), spec: library.version.clone(), at: at.clone() });
+        let reason = format!("{} loads {} and does not bring it; `retread test` found it in this conda package", library.package, library.library);
+        out.decisions.push(Decision::Detected { package: PackageName::new(&library.conda), reason, at });
     }
     let index_of = |name: &str| selected.iter().find(|p| p.name.as_str() == name);
     let Some(index) = index_of("torch").and_then(|torch| torch.index.as_ref()) else { return out };
@@ -800,14 +810,14 @@ mod tests {
         let (cu128, pypi) = ("https://download.pytorch.org/whl/cu128", "https://pypi.org/simple");
         let selected = [package("torch", "2.7.0+cu128", cu128), package("torchaudio", "2.7.0", pypi), package("torchvision", "0.22.0+cu128", cu128)];
         let env = environment("", "numpy", "");
-        let found = companions(&env, &Additions::default(), &selected);
+        let found = companions(&env, &Additions::default(), &selected, &[]);
         let list: Vec<_> = found.pypi.iter().map(|r| (r.name.as_str(), r.specifier.as_str(), &r.source)).collect();
         assert_eq!(list, [("torchaudio", "==2.7.0", &Source::Registry { index: Some(cu128.into()) })]);
-        assert!(companions(&env, &found, &selected).pypi.is_empty(), "asked for once");
+        assert!(companions(&env, &found, &selected, &[]).pypi.is_empty(), "asked for once");
         // Seen with BEHAVIOR-1K: Isaac Sim pins the torchvision of another torch.
         let pinned = [package("torch", "2.7.0+cu128", cu128), package("torchvision", "0.26.0+cu128", cu128)];
-        assert_eq!(companions(&env, &Additions::default(), &pinned).pypi[0].specifier, "==0.22.0");
-        assert!(companions(&env, &Additions::default(), &[package("torch", "2.7.0", pypi), package("torchaudio", "2.7.0", pypi)]).pypi.is_empty());
+        assert_eq!(companions(&env, &Additions::default(), &pinned, &[]).pypi[0].specifier, "==0.22.0");
+        assert!(companions(&env, &Additions::default(), &[package("torch", "2.7.0", pypi), package("torchaudio", "2.7.0", pypi)], &[]).pypi.is_empty());
     }
 
     /// Seen with openpi: torch 2.7.1 with torchcodec 1.0.0.
@@ -816,7 +826,7 @@ mod tests {
         let package = |name: &str, version: &str| LockedPackage { name: PackageName::new(name), version: version.into(), index: None };
         let env = environment("", "numpy", "");
         let asked = |torch: &str, codec: &str| {
-            let found = companions(&env, &Additions::default(), &[package("torch", torch), package("torchcodec", codec)]);
+            let found = companions(&env, &Additions::default(), &[package("torch", torch), package("torchcodec", codec)], &[]);
             found.pypi.first().map(|r| r.specifier.clone())
         };
         assert_eq!(asked("2.7.1", "1.0.0").as_deref(), Some(">=0.3,<0.6"));
@@ -824,9 +834,9 @@ mod tests {
         assert_eq!(asked("2.12.0", "0.11.0").as_deref(), Some(">=0.12"));
         assert_eq!(asked("2.1.0", "1.0.0"), None);
         let selected = [package("torch", "2.7.1"), package("torchcodec", "1.0.0")];
-        let found = companions(&env, &Additions::default(), &selected);
+        let found = companions(&env, &Additions::default(), &selected, &[]);
         assert_eq!(found.conda[0].name, "ffmpeg", "its libraries are not in the wheel");
-        let again = companions(&env, &found, &selected);
+        let again = companions(&env, &found, &selected, &[]);
         assert!(again.pypi.is_empty() && again.conda.is_empty());
     }
 

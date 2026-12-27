@@ -41,24 +41,93 @@
     "code": "limit-relaxed",
     "severity": "warning",
     "environment": "default",
-    "package": "cffi",
+    "package": "cryptography",
     "platforms": [],
     "asked_by": [
-      "omnigibson 3.9.3"
+      "isaacsim-core 6.2.0.0"
     ],
-    "asked": "==1.17.1",
-    "using": "2.1.1",
+    "asked": "==50.0.1",
+    "using": "46.0.0",
     "at": null,
-    "message": "omnigibson 3.9.3 asks for cffi ==1.17.1, and 2.1.1 is used",
-    "why": [
-      "tried without newton==1.9.0: no solution",
-      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution"
+    "message": "isaacsim-core 6.2.0.0 asks for cryptography ==50.0.1, and 46.0.0 is used",
+    "why": [],
+    "fix": "nothing if it works; otherwise state a version of `cryptography` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "mujoco",
+    "platforms": [],
+    "asked_by": [
+      "isaacsim-core 6.2.0.0"
     ],
-    "fix": "nothing if it works; otherwise state a version of `cffi` in pixi.retread.toml",
+    "asked": "==3.12.0",
+    "using": "4.1.0",
+    "at": null,
+    "message": "isaacsim-core 6.2.0.0 asks for mujoco ==3.12.0, and 4.1.0 is used",
+    "why": [
+      "mujoco 3.12.0 overwrites files of mujoco-core 4.1.0",
+      "tried without cryptography==50.0.1 and mujoco>=3.12.0,<3.13 and mujoco-warp==3.12.0 and newton==1.6.1 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and warp-lang==1.12.0 and websockets>=12.0,<15: no solution"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `mujoco` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "mujoco",
+    "platforms": [],
+    "asked_by": [
+      "mujoco-usd-converter 0.6.1"
+    ],
+    "asked": ">=3.12.0,<3.13",
+    "using": "4.1.0",
+    "at": null,
+    "message": "mujoco-usd-converter 0.6.1 asks for mujoco >=3.12.0,<3.13, and 4.1.0 is used",
+    "why": [
+      "mujoco 3.12.0 overwrites files of mujoco-core 4.1.0",
+      "tried without cryptography==50.0.1 and mujoco==3.12.0 and mujoco-warp==3.12.0 and newton==1.6.1 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and warp-lang==1.12.0 and websockets>=12.0,<15: no solution"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `mujoco` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "mujoco-warp",
+    "platforms": [],
+    "asked_by": [
+      "isaacsim-core 6.2.0.0"
+    ],
+    "asked": "==3.12.0",
+    "using": "4.1.0",
+    "at": null,
+    "message": "isaacsim-core 6.2.0.0 asks for mujoco-warp ==3.12.0, and 4.1.0 is used",
+    "why": [],
+    "fix": "nothing if it works; otherwise state a version of `mujoco-warp` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "newton",
+    "platforms": [],
+    "asked_by": [
+      "isaacsim-core 6.2.0.0"
+    ],
+    "asked": "==1.6.1",
+    "using": "1.9.0",
+    "at": null,
+    "message": "isaacsim-core 6.2.0.0 asks for newton ==1.6.1, and 1.9.0 is used",
+    "why": [
+      "pixi.retread.toml line 18: newton ==1.9.0"
+    ],
+    "fix": "nothing if it works; otherwise state a version of `newton` in pixi.retread.toml",
     "output": []
   },
   {
@@ -74,10 +143,7 @@
     "using": "2.2.6",
     "at": null,
     "message": "isaacsim-kernel 6.2.0.0 asks for numpy ==2.3.1, and 2.2.6 is used",
-    "why": [
-      "tried without newton==1.9.0: no solution",
-      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution"
-    ],
+    "why": [],
     "fix": "nothing if it works; otherwise state a version of `numpy` in pixi.retread.toml",
     "output": []
   },
@@ -95,12 +161,7 @@
     "at": null,
     "message": "isaacsim-core 6.2.0.0 asks for torch ==2.11.0, and 2.7.0+cu128 is used",
     "why": [
-      "pixi.retread.toml line 16: torch ==2.7.0",
-      "tried without newton==1.9.0: no solution",
-      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and torchaudio==2.11.0 and torchvision==0.26.0 and websockets>=12.0,<15: no solution"
+      "pixi.retread.toml line 16: torch ==2.7.0"
     ],
     "fix": "nothing if it works; otherwise state a version of `torch` in pixi.retread.toml",
     "output": []
@@ -119,11 +180,7 @@
     "at": null,
     "message": "isaacsim-core 6.2.0.0 asks for torchaudio ==2.11.0, and 2.7.0+cu128 is used",
     "why": [
-      "facts.toml: torchaudio ==2.7.0",
-      "tried without newton==1.9.0: no solution",
-      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and torchvision==0.26.0 and websockets>=12.0,<15: no solution"
+      "facts.toml: torchaudio ==2.7.0"
     ],
     "fix": "nothing if it works; otherwise state a version of `torchaudio` in pixi.retread.toml",
     "output": []
@@ -142,12 +199,26 @@
     "at": null,
     "message": "isaacsim-core 6.2.0.0 asks for torchvision ==0.26.0, and 0.22.0+cu128 is used",
     "why": [
-      "facts.toml: torchvision ==0.22.0",
-      "tried without newton==1.9.0: no solution",
-      "tried without newton==1.9.0 and websockets>=12.0,<15: no solution",
-      "tried without newton==1.9.0 and numpy==2.3.1 and websockets>=12.0,<15: no solution"
+      "facts.toml: torchvision ==0.22.0"
     ],
     "fix": "nothing if it works; otherwise state a version of `torchvision` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "limit-relaxed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "warp-lang",
+    "platforms": [],
+    "asked_by": [
+      "omnigibson 3.9.3"
+    ],
+    "asked": "==1.12.0",
+    "using": "1.20.1",
+    "at": null,
+    "message": "omnigibson 3.9.3 asks for warp-lang ==1.12.0, and 1.20.1 is used",
+    "why": [],
+    "fix": "nothing if it works; otherwise state a version of `warp-lang` in pixi.retread.toml",
     "output": []
   },
   {
@@ -163,9 +234,7 @@
     "using": "17.4",
     "at": null,
     "message": "isaacsim-kernel 6.2.0.0 asks for websockets >=12.0,<15, and 17.4 is used",
-    "why": [
-      "tried without newton==1.9.0: no solution"
-    ],
+    "why": [],
     "fix": "nothing if it works; otherwise state a version of `websockets` in pixi.retread.toml",
     "output": []
   },

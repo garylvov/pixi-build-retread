@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "unitree-sdk"
-input_key = "566d3d52fd146b8cba86ecbaf68027be1eba72e9b09dbe2f3c84f648734b4d95"
+input_key = "b4d17de5eb3250c9569adba5d5e7a72fac7d934f5ba5923bd89b7ab2d824f109"
 uv_version = "0.14.0"
 
 [additions]

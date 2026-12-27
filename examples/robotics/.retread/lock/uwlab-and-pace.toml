@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "uwlab-and-pace"
-input_key = "09b0b7f05a108af9990bb94786ded4edc7d2be6c964c99ea71e1e9b14fe54662"
+input_key = "5bf654606536e6ed5ca98a7351486c9d2e029e65e7c4bd6d5ccc459b9eccfe3b"
 uv_version = "0.14.0"
 
 [additions]
@@ -1416,7 +1416,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "regex"
-version = "2026.12.25"
+version = "2026.12.28"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]

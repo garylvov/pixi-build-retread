@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 14
+schema = 16
 environment = "pace"
-input_key = "0dd229e8f7716cfaf66b279778b90085d48f6b7e54264b96369c10d5a094593b"
+input_key = "9f4d7c39f08a8e0bc6d88fb34afc772c39e4e3de9701335b89e779490efb9995"
 uv_version = "0.14.0"
 
 [additions]
@@ -956,7 +956,7 @@ index = "https://pypi.org/simple"
 
 [[resolution.packages]]
 name = "regex"
-version = "2026.12.25"
+version = "2026.12.28"
 index = "https://pypi.org/simple"
 
 [[resolution.packages]]
