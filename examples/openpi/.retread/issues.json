@@ -1,0 +1,57 @@
+[
+  {
+    "code": "no-file-for-platform",
+    "severity": "warning",
+    "environment": "default",
+    "package": "opencv-python-headless",
+    "platforms": [
+      "linux-64"
+    ],
+    "asked_by": [
+      "lerobot"
+    ],
+    "asked": null,
+    "using": null,
+    "at": null,
+    "message": "opencv-python-headless is left out for linux-64: it and opencv-python are variants of one release with the same files, and opencv-python stays because it has all code of the other one",
+    "why": [],
+    "fix": "nothing if it is not needed there; to require it, name `opencv-python-headless` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/training/droid_rlds_dataset.py",
+      "line": 54
+    },
+    "message": "`dlimp`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/training/droid_rlds_dataset.py",
+      "line": 56
+    },
+    "message": "`tensorflow_datasets`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  }
+]

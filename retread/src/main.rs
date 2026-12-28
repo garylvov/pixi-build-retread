@@ -1,3 +1,4 @@
+mod compile;
 mod conda;
 mod detect;
 mod emit;
@@ -5,6 +6,7 @@ mod facts;
 mod install;
 mod intent;
 mod issues;
+mod libraries;
 mod lockfile;
 mod report;
 mod resolve;
@@ -42,11 +44,13 @@ const USAGE: &str = "usage:
   retread test --env NAME... [--manifest PATH]
   retread check [--json]
   retread explain PACKAGE
-The manifest is ./pixi.toml unless --manifest names another.";
+The manifest is ./pixi.retread.toml unless --manifest names another.";
 
-const MANIFEST: &str = "pixi.toml";
+const MANIFEST: &str = "pixi.retread.toml";
 /// How often pixi is asked for conda packages because an answer changed what to ask.
 const MAX_CONDA_ROUNDS: u8 = 4;
+/// How often an environment is tested again because libraries were found. A library can need another one.
+const MAX_LIBRARY_ROUNDS: u8 = 3;
 /// Exit code for wrong usage.
 const USAGE_ERROR: u8 = 2;
 
@@ -213,7 +217,7 @@ fn main() -> ExitCode {
                 let (workspace, store) = open(&manifest)?;
                 let mut works = true;
                 for name in &environments {
-                    works &= install::test(&workspace, &store, name)?;
+                    works &= test(&manifest, &workspace, &store, name)?;
                 }
                 Ok(works)
             };
@@ -234,6 +238,34 @@ fn main() -> ExitCode {
         Ok(Action::Explain { package }) => explain(&PackageName::new(&package)),
         Err(message) => usage(&message),
     }
+}
+
+/// Tests one environment. When packages miss C libraries that conda has, those are added, and it is locked and tested again.
+fn test(manifest: &Path, workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
+    let mut works = install::test(workspace, store, name)?;
+    let Some(environment) = workspace.environments.iter().find(|e| e.name == name) else { return Ok(works) };
+    for _ in 0..MAX_LIBRARY_ROUNDS {
+        let before = libraries::read(workspace)?;
+        let found = libraries::find(store, environment, &before, &install::test_result(workspace, name))?;
+        if found.is_empty() {
+            break;
+        }
+        let mut all: Vec<_> = before.iter().cloned().chain(found).collect();
+        all.sort();
+        libraries::write(workspace, &all)?;
+        let has_lock = |e: &&Environment| matches!(lockfile::read(workspace, e), Ok(Some(_)));
+        let locked: Vec<String> = workspace.environments.iter().filter(has_lock).map(|e| e.name.clone()).collect();
+        // It prints what goes wrong.
+        let _ = lock(&locked, &Upgrade::Nothing, false, manifest);
+        if !matches!(lockfile::state(workspace, environment, store)?, LockState::Valid(_)) {
+            libraries::write(workspace, &before)?;
+            println!("  library: `{name}` has no solution with that, so {} is as before", libraries::FILE);
+            break;
+        }
+        println!("  `{name}` is tested again");
+        works = install::test(workspace, store, name)?;
+    }
+    Ok(works)
 }
 
 fn usage(message: &str) -> ExitCode {
@@ -296,6 +328,10 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
         .iter()
         .filter(|e| names.is_empty() || names.contains(&e.name))
         .collect();
+    let libraries = match libraries::read(&workspace) {
+        Ok(libraries) => libraries,
+        Err(problem) => return finish(json, &[], &[], &[problem], &[]),
+    };
 
     // The committed lock comes first: a valid one needs no network and no uv.
     let mut reports: Vec<Option<EnvironmentReport>> = Vec::with_capacity(selected.len());
@@ -332,7 +368,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
         return usage(&format!("no lock of the chosen environments has {}", list.join(", ")));
     }
 
-    // An environment without a lock starts from another one of its kind: the first in pixi.toml that has a committed lock,
+    // An environment without a lock starts from another one of its kind: the first in pixi.retread.toml that has a committed lock,
     // else the first of its group, which is solved now. So the end of a solve never decides who starts from whom.
     let committed_locks: Vec<(String, EnvironmentLock)> = if held.contains(&None) {
         let read = |e: &Environment| Some((kind(e), lockfile::read(&workspace, e).ok()??));
@@ -385,7 +421,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
         let chosen: Vec<String> = open.keys().map(|index| selected[*index].name.clone()).collect();
         let command = pixi_command(if names.is_empty() { names } else { &chosen }, upgrade);
         let asked = if rounds > MAX_CONDA_ROUNDS {
-            Err(pixi_problem(Code::NoSolution, "conda and PyPI do not settle on versions that fit both", Vec::new(), "state versions of the packages that both have in pixi.toml"))
+            Err(pixi_problem(Code::NoSolution, "conda and PyPI do not settle on versions that fit both", Vec::new(), "state versions of the packages that both have in pixi.retread.toml"))
         } else {
             take_from_conda(&workspace, &store, &selected, &mut open, &uv, &command)
         };
@@ -403,7 +439,14 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
             let one = &open[&index];
             let before = &one.lock.resolution;
             // A second solve starts from the first one.
-            let from = if rounds == 1 { start(index) } else { before.packages.clone() };
+            let mut from = if rounds == 1 { start(index) } else { before.packages.clone() };
+            // The versions of an exported environment.yml come after those of its own lock, and before those of another environment.
+            let preferred = &one.lock.additions.preferred;
+            if rounds == 1 && held[index].is_none() {
+                from.retain(|package| !preferred.iter().any(|p| p.name == package.name));
+            }
+            let missing: Vec<LockedPackage> = preferred.iter().filter(|p| !from.iter().any(|package| package.name == p.name)).cloned().collect();
+            from.extend(missing);
             let resolution = uv
                 .get_or_init(tools::uv)
                 .clone()
@@ -418,7 +461,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
             // the end of the run says so.
             if let Ok(resolution) = &resolution
                 && resolution.conda.is_empty()
-                && facts::companions(&one.lock.additions, &resolution.packages).pypi.is_empty()
+                && facts::companions(selected[index], &one.lock.additions, &resolution.packages, &libraries) == Additions::default()
             {
                 let mut lock = one.lock.clone();
                 lock.resolution = one.with_earlier(resolution.clone());
@@ -440,11 +483,12 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
                         to_solve.insert(index);
                     }
                     let resolution = one.with_earlier(resolution);
-                    let companions = facts::companions(&one.lock.additions, &resolution.packages);
-                    if !companions.pypi.is_empty() {
+                    let companions = facts::companions(selected[index], &one.lock.additions, &resolution.packages, &libraries);
+                    if companions != Additions::default() {
                         to_solve.insert(index);
                     }
                     one.lock.additions.pypi.extend(companions.pypi);
+                    one.lock.additions.conda.extend(companions.conda);
                     one.lock.additions.decisions.extend(companions.decisions);
                     one.lock.resolution = resolution;
                 }
@@ -573,11 +617,11 @@ struct Open {
 }
 
 impl Open {
-    /// A new resolution with what earlier rounds took from conda.
+    /// A new resolution with what earlier rounds took from conda and the limits they learned, which it starts from.
     fn with_earlier(&self, mut resolution: Resolution) -> Resolution {
         let before = &self.lock.resolution;
         resolution.conda.extend(before.conda.iter().cloned());
-        let earlier = before.decisions.iter().filter(|d| matches!(d, Decision::TakenFromConda { .. }));
+        let earlier = before.decisions.iter().filter(|d| matches!(d, Decision::TakenFromConda { .. } | Decision::KnownFact { .. }));
         resolution.decisions.extend(earlier.cloned());
         resolution
     }
@@ -601,14 +645,26 @@ fn alone<T: Send>(jobs: &[usize], workers: usize, work: impl Fn(usize) -> T + Sy
 /// Everything before the solve: detect, facts, merge.
 fn prepare(workspace: &Workspace, environment: &Environment, store: &Store, uv: &OnceLock<Result<Tool>>) -> Result<EnvironmentLock> {
     let uv = uv.get_or_init(tools::uv).clone()?;
-    let mut found = detect::detect(workspace, environment, store)?;
+    let files = resolve::files_of_index(&uv, store);
+    let mut found = detect::detect(workspace, environment, store, &uv, &[])?;
     resolve::settle_markers(environment, &mut found)?;
-    let known = facts::apply(environment, &found)?;
+    let sources = facts::from_source(environment, &found, &files)?;
+    if !sources.is_empty() {
+        // Their own dependencies count too, so everything is read again with them.
+        let choose = |wanted: &Requirement| match &wanted.source {
+            Source::Git { url, .. } => detect::Release::choose(wanted, &store.tags(url)?),
+            _ => unreachable!("facts give the repository"),
+        };
+        let releases = sources.iter().map(choose).collect::<Result<Vec<_>>>()?;
+        found = detect::detect(workspace, environment, store, &uv, &releases)?;
+        resolve::settle_markers(environment, &mut found)?;
+    }
+    let known = facts::apply(environment, &found, &files)?;
     Ok(EnvironmentLock {
         schema: lockfile::SCHEMA,
         environment: environment.name.clone(),
         input_key: lockfile::input_key(workspace, environment, store)?,
-        uv_version: uv.version,
+        uv_version: uv.version.clone(),
         additions: merge(found, known)?,
         resolution: Resolution::default(),
     })
@@ -635,7 +691,7 @@ fn merge(mut found: Additions, known: Additions) -> Result<Additions> {
                 format!("`{}` has two different sources", fact.name),
                 vec![format!("detection found one at {} and a known fact gives another", old.at.file)],
                 Some(old.at.clone()),
-                format!("state the source of `{}` in pixi.toml", fact.name),
+                format!("state the source of `{}` in pixi.retread.toml", fact.name),
             )
             .about(&fact.name));
         }
@@ -655,7 +711,7 @@ fn merge(mut found: Additions, known: Additions) -> Result<Additions> {
 }
 
 /// Asks pixi which conda packages it selects for the open environments, and notes what they bring. When one breaks a limit of
-/// pixi.toml, pixi is told the limit and asked again.
+/// pixi.retread.toml, pixi is told the limit and asked again.
 fn take_from_conda(
     workspace: &Workspace,
     store: &Store,
@@ -665,15 +721,29 @@ fn take_from_conda(
     command: &[String],
 ) -> Result<()> {
     let uv = uv.get_or_init(tools::uv).clone()?;
-    for _ in 0..MAX_CONDA_ROUNDS {
-        let by_conda = ask_conda(workspace, store, &open.values().map(|one| &one.lock).collect::<Vec<_>>(), command)?;
+    let mut prefer = true;
+    for _ in 0..=MAX_CONDA_ROUNDS {
+        let asked = ask_conda(workspace, store, &open.values().map(|one| &one.lock).collect::<Vec<_>>(), command);
+        let wished = prefer && open.values().any(|one| !one.lock.additions.preferred.is_empty() && !one.lock.resolution.conda_constraints.is_empty());
+        let by_conda = match asked {
+            Err(_) if wished => {
+                eprintln!("conda cannot bring all versions of the exported environment.yml, so it chooses itself");
+                prefer = false;
+                open.values_mut().for_each(|one| one.lock.resolution.conda_constraints.clear());
+                continue;
+            }
+            asked => asked?,
+        };
         let indexes: Vec<usize> = open.keys().copied().collect();
         let answers = alone(&indexes, store.workers(), |index| -> Result<(Vec<Given>, resolve::CondaConstraints)> {
             let environment = selected[index];
             let packages = by_conda.get(&environment.name).map_or(&[] as &[conda::Package], Vec::as_slice);
             let given = resolve::given_by_conda(environment, packages, &uv, store)?;
-            let additions = &open[&index].lock.additions;
-            let constraints = resolve::conda_constraints(workspace, environment, additions, &given, &uv, store)?;
+            let mut additions = open[&index].lock.additions.clone();
+            if !prefer {
+                additions.preferred.clear();
+            }
+            let constraints = resolve::conda_constraints(workspace, environment, &additions, &given, &uv, store)?;
             Ok((given, constraints))
         });
         let mut broken = false;
@@ -691,7 +761,7 @@ fn take_from_conda(
     }
     Err(pixi_problem(
         Code::NoSolution,
-        "conda keeps selecting packages that break limits of pixi.toml",
+        "conda keeps selecting packages that break limits of pixi.retread.toml",
         Vec::new(),
         "loosen the limits of the packages that conda brings, or state them under [dependencies]",
     ))
@@ -786,7 +856,7 @@ fn run_pixi(workspace: &Workspace, store: &Store, manifest: &Path, command: &[St
         Code::PixiRefused,
         "pixi cannot lock the generated manifest",
         Vec::new(),
-        "change the entry pixi names in pixi.toml; if retread added it, report a retread bug",
+        "change the entry pixi names in pixi.retread.toml; if retread added it, report a retread bug",
     )
     .printed(pixi_error(&String::from_utf8_lossy(&output.stderr))))
 }
@@ -806,7 +876,13 @@ fn generate(
             Outcome::Failed { .. } => None,
         })
         .collect();
-    let manifest = emit::write(workspace, &all_locks(workspace, store, &known)?)?;
+    let locks = all_locks(workspace, store, &known)?;
+    let without = workspace.environments.iter().map(|e| e.name.as_str()).filter(|name| locks.iter().all(|lock| lock.environment != *name));
+    let without: Vec<&str> = without.collect();
+    if !without.is_empty() {
+        eprintln!("not in .retread/pixi.toml, because they have no valid lock: {}; `retread lock` makes one", without.join(", "));
+    }
+    let manifest = emit::write(workspace, &locks)?;
     let lock_file = manifest.with_file_name("pixi.lock");
     // Committed beside the lock, so that a new machine with valid locks needs no network.
     let accepted = manifest.with_file_name("pixi.accepted");

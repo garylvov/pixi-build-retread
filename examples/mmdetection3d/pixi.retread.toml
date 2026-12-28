@@ -1,0 +1,17 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# Its setup.py imports torch. Its requirements files ask for mmcv below 2.2, which nobody built for this torch: retread compiles
+# release 2.1.0 of it, with CUDA. They also name a package without files for this Python.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.11.*"
+
+[pypi-dependencies]
+mmdet3d = { git = "https://github.com/open-mmlab/mmdetection3d", rev = "fe25f7a51d36e3702f961e198894580d83c4387b" }
+torch = "==2.5.1"
+
+[tasks]
+smoke = "python check_operators.py"

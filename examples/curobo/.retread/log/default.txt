@@ -1,0 +1,72 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+CODE THAT WAS READ (1)
+  project nvidia-curobo
+      743 Python files, which provide curobo
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/
+
+LISTED IN pixi.retread.toml, always wins (2)
+  nvidia-curobo 0.9.0.post1.dev45
+      PyPI, any version
+      pixi.retread.toml:12
+  python
+      conda, 3.11.*
+      pixi.retread.toml:9
+
+ADDED, because the code or a requirements file needs it (6)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  lxml 6.2.1
+      imported as `lxml`
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/robot/parser/parser_urdf.py:14
+  packaging 26.4
+      imported as `packaging`
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/util/torch_util.py:16
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+
+IMPORTED, and a file of the same source: nothing to install (1)
+  export_robot_aot
+      it is cpp_runtime/robot/tools/export_robot_aot.py
+      imported at https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/robot/tools/export_kinematics.py:8
+
+SEEN AND NOT ADDED (11)
+  imports in benchmark
+      this is not part of the installed project; add to pixi.retread.toml what you need of pandas, pinocchio, robometrics, seaborn, tabulate
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/benchmark
+  imports in cpp_runtime/benchmarks
+      this is not part of the installed project; add to pixi.retread.toml what you need of pinocchio, pytest, robometrics, tabulate
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/benchmarks
+  imports in cpp_runtime/mapper/tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of pytest
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/mapper/tests
+  imports in cpp_runtime/robot/tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of cuda, export_robot_aot, pytest
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/robot/tests
+  imports in curobo/examples
+      this is not part of the installed project; add to pixi.retread.toml what you need of imageio, pyrealsense2, soma_retargeter
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/examples
+  imports in curobo/tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of cuda, packaging, pinocchio, pxr, pytest
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/tests
+  imports in docs
+      this is not part of the installed project; add to pixi.retread.toml what you need of sphinx
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/docs
+  pxr
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/util/usd_scene_parser.py:32
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/mapper/tools/export_mapper_aot.py:143
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/robot/tools/export_robot_aot.py:351
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/examples/reference/lidar_volumetric_mapping.py:1804
+
+90 packages in total, all in ../lock/default.toml.

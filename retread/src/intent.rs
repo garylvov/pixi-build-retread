@@ -1,4 +1,4 @@
-//! Reads the top-level pixi.toml. A key that is not understood is an error, never ignored.
+//! Reads the top-level pixi.retread.toml. A key that is not understood is an error, never ignored.
 use crate::types::{Code, CondaRequirement, Environment, Location, PackageName, Platform, Problem, Requirement, Result, Source, Workspace};
 use pep440_rs::{Version, VersionSpecifiers};
 use std::{collections::BTreeMap, path::Component, path::Path, path::PathBuf, str::FromStr};
@@ -7,7 +7,12 @@ use toml_edit::{Document, InlineTable, Item, TableLike};
 pub fn load(manifest: &Path) -> Result<Workspace> {
     let file = manifest.file_name().map_or_else(|| manifest.display().to_string(), |n| n.to_string_lossy().into_owned());
     let unreadable = |e: std::io::Error| {
-        problem(Location { file: file.clone(), line: None }, format!("cannot read {}: {e}", manifest.display()), "pass the path of a readable pixi.toml")
+        let fix = if manifest.with_file_name("pixi.toml").is_file() {
+            "there is a pixi.toml, which is for pixi alone; to lock it with retread, rename it to pixi.retread.toml"
+        } else {
+            "write a pixi.retread.toml here, or name one with --manifest"
+        };
+        problem(Location { file: file.clone(), line: None }, format!("cannot read {}: {e}", manifest.display()), fix)
     };
     let absolute = std::path::absolute(manifest).map_err(unreadable)?;
     let text = std::fs::read_to_string(&absolute).map_err(unreadable)?;
@@ -656,7 +661,7 @@ mod tests {
 
     fn read(body: &str) -> Result<Workspace> {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("pixi.toml");
+        let path = dir.path().join("pixi.retread.toml");
         let head = "[workspace]\nname = \"t\"\nchannels = [\"conda-forge\"]\nplatforms = [\"linux-64\", \"linux-aarch64\"]\n";
         std::fs::write(&path, format!("{head}{body}")).unwrap();
         load(&path)
@@ -664,7 +669,7 @@ mod tests {
 
     #[test]
     fn merges_features_and_keeps_lines() {
-        let ws = load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/intent/pixi.toml")).unwrap();
+        let ws = load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/intent/pixi.retread.toml")).unwrap();
         let gpu = ws.environments.iter().find(|e| e.name == "gpu").unwrap();
         assert_eq!(gpu.features, ["gpu", "default"]);
         assert_eq!(gpu.platforms.len(), 1);
@@ -677,7 +682,7 @@ mod tests {
     #[test]
     fn contradictions_name_both_lines() {
         let p = read("[dependencies]\nnumpy = \"==1.26.4\"\n[feature.a.dependencies]\nnumpy = \">=2\"\n[environments]\ne = [\"a\"]\n").unwrap_err();
-        assert_eq!(p.why, ["first: pixi.toml line 8", "second: pixi.toml line 6"]);
+        assert_eq!(p.why, ["first: pixi.retread.toml line 8", "second: pixi.retread.toml line 6"]);
     }
 
     #[test]
@@ -685,6 +690,15 @@ mod tests {
         for (written, kept) in [("./a/../pkg", "pkg"), ("../../pkg", "../../pkg"), ("a/../..", ".."), ("./", ".")] {
             assert_eq!(normalize(Path::new(written)), Path::new(kept), "{written}");
         }
+    }
+
+    #[test]
+    fn a_folder_with_only_a_manifest_for_pixi_is_told_what_to_do() {
+        let dir = tempfile::tempdir().unwrap();
+        let wanted = dir.path().join("pixi.retread.toml");
+        assert!(load(&wanted).unwrap_err().fix.starts_with("write a pixi.retread.toml"));
+        std::fs::write(dir.path().join("pixi.toml"), "").unwrap();
+        assert!(load(&wanted).unwrap_err().fix.contains("rename it to pixi.retread.toml"));
     }
 
     #[test]

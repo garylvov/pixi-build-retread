@@ -45,6 +45,7 @@ h5py = { distributions = ["h5py"], conda = [], add = true }
 httpx = { distributions = ["httpx"], conda = [], add = true }
 huggingface_hub = { distributions = ["huggingface-hub"], conda = [], add = true }
 hydra = { distributions = ["hydra-core"], conda = [], add = true }
+igl = { distributions = ["libigl"], conda = ["igl"], add = true }
 igraph = { distributions = ["igraph"], conda = ["python-igraph"], add = true }
 imageio = { distributions = ["imageio"], conda = [], add = true }
 isaaclab_assets = { distributions = ["isaaclab", "isaaclab-assets"], conda = [], add = false }

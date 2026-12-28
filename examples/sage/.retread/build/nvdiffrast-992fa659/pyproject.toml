@@ -1,0 +1,10 @@
+# Written by retread. Do not edit; commit this folder.
+[project]
+name = "nvdiffrast"
+version = "0.4.0"
+dependencies = ["numpy"]
+
+[build-system]
+requires = []
+build-backend = "compile_project"
+backend-path = ["."]

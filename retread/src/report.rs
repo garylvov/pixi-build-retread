@@ -114,11 +114,15 @@ fn sentence(decision: &Decision) -> (String, String) {
         Decision::Local { module, file, at } => ("local", format!("{module}: a file of the same source, {file} ({at})")),
         Decision::Detected { package, reason, at } => ("detected", format!("{package}: {reason} ({at})")),
         Decision::Skipped { subject, reason, at } => ("skipped", format!("{subject}: {reason} ({at})")),
+        Decision::Compiled { package, needs, at } => {
+            ("compiled", format!("{package}: its build imports {}, so it is compiled after those are installed ({at})", needs.join(", ")))
+        }
         Decision::TakenFromConda { package, version, conda_name } => {
             ("conda", format!("{package} {version}: source only on PyPI, taken from conda as {conda_name}"))
         }
         Decision::KnownFact { entry, reason } => ("fact", format!("{entry}: {reason}")),
         Decision::Missing { .. }
+        | Decision::Unavailable { .. }
         | Decision::Dropped { .. }
         | Decision::NotInstalled { .. }
         | Decision::Clash { .. }
@@ -137,6 +141,7 @@ enum Part {
     Read,
     Listed,
     Added,
+    Compiled,
     Conda,
     Relaxed,
     Index,
@@ -148,10 +153,11 @@ enum Part {
 }
 
 impl Part {
-    const ALL: [(Part, &str); 11] = [
+    const ALL: [(Part, &str); 12] = [
         (Part::Read, "CODE THAT WAS READ"),
-        (Part::Listed, "LISTED IN pixi.toml, always wins"),
+        (Part::Listed, "LISTED IN pixi.retread.toml, always wins"),
         (Part::Added, "ADDED, because the code or a requirements file needs it"),
+        (Part::Compiled, "COMPILED when it is installed, because its build imports packages of the environment"),
         (Part::Conda, "TAKEN FROM CONDA, because PyPI has only its source"),
         (Part::Relaxed, "LIMITS OF PACKAGES THAT WERE DROPPED, because they contradict something else"),
         (Part::Index, "FOUND ONLY ON AN INDEX THAT A DEPENDENCY NAMES"),
@@ -215,11 +221,14 @@ pub fn log(environment: &Environment, report: &EnvironmentReport) -> String {
                 (Part::Clash, format!("{package} and {other}"), vec![format!("{count} files, such as {}", files.join(", "))])
             }
             Decision::NotInstalled { package, reason, at } => {
-                let what = "states no build system and does not build, so only its dependencies are installed";
+                let what = "it is not installed, only its dependencies";
                 (Part::Dropped, package.to_string(), vec![what.into(), reason.clone(), at.to_string()])
             }
-            Decision::Missing { module, reason, fix, at } => {
+            Decision::Unavailable { package: module, reason, fix, at } | Decision::Missing { module, reason, fix, at } => {
                 (Part::Missing, module.clone(), vec![reason.clone(), format!("to fix it, {fix}"), at.to_string()])
+            }
+            Decision::Compiled { package, needs, at } => {
+                (Part::Compiled, package.to_string(), vec![format!("its build imports {}", needs.join(", ")), at.to_string()])
             }
             Decision::Local { module, file, at } => {
                 (Part::Local, module.clone(), vec![format!("it is {file}"), format!("imported at {at}")])
@@ -300,6 +309,7 @@ fn reasons(
             Decision::Detected { package: p, .. }
             | Decision::Dropped { package: p, .. }
             | Decision::NotInstalled { package: p, .. }
+            | Decision::Compiled { package: p, .. }
             | Decision::DependencyIndex { package: p, .. }
             | Decision::TakenFromConda { package: p, .. } => p == package,
             Decision::Relaxed { package: p, asked_by, .. } => {
@@ -309,6 +319,7 @@ fn reasons(
             Decision::Clash { package: p, other, .. } => p == package || other == package,
             Decision::Skipped { subject, .. }
             | Decision::Local { module: subject, .. }
+            | Decision::Unavailable { package: subject, .. }
             | Decision::Missing { module: subject, .. } => {
                 &PackageName::new(subject) == package
             }

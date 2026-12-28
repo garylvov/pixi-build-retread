@@ -1,0 +1,679 @@
+# Written by retread. Do not edit; commit this file.
+schema = 16
+environment = "default"
+input_key = "f83fb298ee5739a30f55d10b848838cdc00485003103d1bca09b6589fd05c473"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "lxml"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/robot/parser/parser_urdf.py"
+line = 14
+
+[[additions.pypi]]
+name = "packaging"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/util/torch_util.py"
+line = 16
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "read"
+subject = "project nvidia-curobo"
+what = "743 Python files, which provide curobo"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/mapper/tools/export_mapper_aot.py"
+line = 143
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/robot/tools/export_robot_aot.py"
+line = 351
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/examples/reference/lidar_volumetric_mapping.py"
+line = 1804
+
+[[additions.decisions]]
+kind = "local"
+module = "export_robot_aot"
+file = "cpp_runtime/robot/tools/export_robot_aot.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/robot/tools/export_kinematics.py"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "lxml"
+reason = "imported as `lxml`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/robot/parser/parser_urdf.py"
+line = 14
+
+[[additions.decisions]]
+kind = "detected"
+package = "packaging"
+reason = "imported as `packaging`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/util/torch_util.py"
+line = 16
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "pxr"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/util/usd_scene_parser.py"
+line = 32
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in benchmark"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of pandas, pinocchio, robometrics, seaborn, tabulate"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/benchmark"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in cpp_runtime/benchmarks"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of pinocchio, pytest, robometrics, tabulate"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/benchmarks"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in cpp_runtime/mapper/tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of pytest"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/mapper/tests"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in cpp_runtime/robot/tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of cuda, export_robot_aot, pytest"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/cpp_runtime/robot/tests"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in curobo/examples"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of imageio, pyrealsense2, soma_retargeter"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/examples"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in curobo/tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of cuda, packaging, pinocchio, pxr, pytest"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/tests"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in docs"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of sphinx"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/docs"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[resolution]
+stand_in = []
+conda_constraints = []
+conda = []
+decisions = []
+solves = 1
+
+[[resolution.packages]]
+name = "anyio"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "26.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.5.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "colorlog"
+version = "6.12.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-bindings"
+version = "12.9.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-core"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-pathfinder"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-toolkit"
+version = "12.9.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "embreex"
+version = "4.4.0.post1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "4.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.69.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2026.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h11"
+version = "0.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore"
+version = "1.0.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx"
+version = "0.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.22"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.39.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-resources"
+version = "7.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema"
+version = "4.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema-specifications"
+version = "2025.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lxml"
+version = "6.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "manifold3d"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mapbox-earcut"
+version = "2.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "3.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.11.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "msgspec"
+version = "0.23.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "2.4.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy-quaternion"
+version = "2024.0.14"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.8.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvcc-cu12"
+version = "12.9.86"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.10.2.21"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.3.3.83"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufile-cu12"
+version = "1.13.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.9.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-curobo"
+version = "0.9.0.post1.dev45"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.7.3.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.5.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparselt-cu12"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.27.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvfatbin-cu12"
+version = "12.9.82"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvshmem-cu12"
+version = "3.3.20"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "13.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycollada"
+version = "0.9.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "referencing"
+version = "0.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.34.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "14.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rpds-py"
+version = "2026.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rtree"
+version = "1.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.17.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools"
+version = "84.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools-scm"
+version = "10.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shapely"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "svg-path"
+version = "7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "5.2.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tzdata"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "vcs-versioning"
+version = "2.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "vhacdx"
+version = "0.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "viser"
+version = "1.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "warp-lang"
+version = "1.20.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "websockets"
+version = "16.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wheel"
+version = "0.48.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "xxhash"
+version = "4.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "yourdfpy"
+version = "0.0.60"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zstandard"
+version = "0.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.overrides]]
+name = "torch"
+extras = []
+specifier = "==2.9.1"
+
+[resolution.overrides.source.registry]
+
+[resolution.overrides.at]
+file = "https://pypi.org/simple/torch/"

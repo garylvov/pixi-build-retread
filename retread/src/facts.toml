@@ -13,9 +13,9 @@ reason = "first release with the uv security fix; raised by the maintainer"
 source = "https://github.com/prefix-dev/pixi/releases/tag/v0.86.0"
 
 [minimum.python]
-version = "3.9"
-reason = "Python 3.8 is not supported"
-source = "maintainer decision of 2026-12-25"
+version = "3.10"
+reason = "the minimum version of pip needs Python 3.10, and older ones get no security fixes"
+source = "https://pypi.org/project/pip/26.2.2/, and https://devguide.python.org/versions/"
 
 [minimum.pip]
 version = "26.2.2"
@@ -38,6 +38,12 @@ source = "maintainer decision of 2026-12-25"
 version = "4.5.1"
 reason = "security floor, applied only where sigstore is used"
 source = "maintainer decision of 2026-12-25"
+
+# Every environment with packages from PyPI gets this conda package.
+[cpp_library]
+conda = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+source = "open3d 0.20 on RHEL 9: `GLIBCXX_3.4.30' not found, RoboGen on 2026-12-26"
 
 [torch]
 index_base = "https://download.pytorch.org/whl/"
@@ -78,20 +84,118 @@ torchvision = "0.26.0"
 torchaudio = "2.11.0"
 cuda = ["cu126", "cu128", "cu130"]
 
-[pytorch3d]
+# Files that somebody built for each torch, CUDA and Python version. The version ends in both, `0.7.9+pt2.10.0cu128`.
+[torch_builds]
 index = "https://miropsota.github.io/torch_packages_builder"
-reason = "pytorch3d publishes no wheels on PyPI; these are built per torch and CUDA version"
+reason = "it publishes no files on PyPI that fit one torch and CUDA version; these are built for each"
 source = "https://github.com/facebookresearch/pytorch3d/discussions/1752"
+# simple-knn is left out: PyPI has another package of that name.
+packages = ["detectron2", "diff-gaussian-rasterization", "fused-ssim", "nvdiffrast", "pytorch3d", "tinycudann"]
 
-[[pytorch3d.build]]
-torch = "2.7.0"
-cuda = "cu128"
-version = "0.7.8+pt2.7.0cu128"
+# When no file fits, these are compiled from the tag of the newest allowed release, `v2.1.0`. Their source on PyPI does not do:
+# built before torch is installed, flash-attn fails, and mmcv leaves its operators out without an error.
+[[torch_builds.from_source]]
+package = "flash-attn"
+repository = "https://github.com/Dao-AILab/flash-attention.git"
 
-[[pytorch3d.build]]
-torch = "2.10.0"
-cuda = "cu128"
-version = "0.7.9+d9839a9pt2.10.0cu128"
+[[torch_builds.from_source]]
+package = "mmcv"
+repository = "https://github.com/open-mmlab/mmcv.git"
+
+# Limits that no metadata states: `package` has to be in `versions` when `with` is in `is`. Applied to what was selected.
+[[unstated]]
+package = "torchcodec"
+with = "torch"
+reason = "torchcodec does not load with another torch, and its metadata does not mention torch"
+source = "https://github.com/pytorch/torchcodec#installing-torchcodec, read on 2026-12-26"
+fits = [
+    { is = "==2.5.*", versions = "==0.1.*" },
+    { is = "==2.6.*", versions = "==0.2.*" },
+    { is = "==2.7.*", versions = ">=0.3,<0.6" },
+    { is = "==2.8.*", versions = ">=0.6,<0.8" },
+    { is = "==2.9.*", versions = ">=0.8,<0.10" },
+    { is = "==2.10.*", versions = "==0.10.*" },
+    { is = "==2.11.*", versions = ">=0.11" },
+    { is = ">=2.12", versions = ">=0.12" },
+]
+
+[[unstated]]
+package = "transformers"
+with = "torch"
+reason = "transformers does not use a torch that is too old for it, and says so only while it runs"
+source = "`torch>=` in setup.py at the tags v4.48.0 to v5.27.0 of https://github.com/huggingface/transformers, read on 2026-12-26"
+fits = [
+    { is = "<2.1", versions = "<4.52" },
+    { is = "==2.1.*", versions = "<4.56" },
+    { is = ">=2.2,<2.4", versions = "<5.1" },
+    { is = "==2.4.*", versions = "<5.15" },
+    { is = "==2.5.*", versions = "<5.20" },
+]
+
+[[unstated]]
+package = "huggingface-hub"
+with = "sentence-transformers"
+reason = "sentence-transformers before 2.3 imports cached_download, which huggingface_hub 0.26 removed"
+source = "SentenceTransformer.py at the tags v2.2.2 and v2.3.0 of https://github.com/UKPLab/sentence-transformers"
+fits = [
+    { is = "<2.3", versions = "<0.26" },
+]
+
+[[unstated]]
+package = "huggingface-hub"
+with = "diffusers"
+reason = "diffusers before 0.29 imports cached_download, which huggingface_hub 0.26 removed"
+source = "dynamic_modules_utils.py at the tags v0.11.1 to v0.29.0 of https://github.com/huggingface/diffusers"
+fits = [
+    { is = "<0.29", versions = "<0.26" },
+]
+
+[[unstated]]
+package = "setuptools"
+with = "torchmetrics"
+reason = "torchmetrics before 1.0 imports pkg_resources, which setuptools 82 removed"
+source = "utilities/imports.py at the tags v0.6.0 to v1.0.0 of https://github.com/Lightning-AI/torchmetrics"
+fits = [
+    { is = "<1.0", versions = "<82" },
+]
+
+[[unstated]]
+package = "pandas"
+with = "arch"
+reason = "arch 7 does not load with pandas 3"
+source = "import check of FlashSAC with arch 7.2.0 on 2026-12-26"
+fits = [
+    { is = "==7.*", versions = "<3" },
+]
+
+[[unstated]]
+package = "warp-lang"
+with = "newton"
+reason = "newton 1.0 reads warp.config.verbose, which warp 1.18 removed"
+source = "import check with newton 1.0 on 2026-12-25"
+fits = [
+    { is = "==1.0.*", versions = "<1.18" },
+]
+
+# Packages from PyPI that load libraries of a conda package and only work with some versions of it. Which conda package has a
+# missing library, `retread test` finds out by itself.
+[[needs_conda]]
+package = "torchcodec"
+conda = "ffmpeg"
+version = ">=4,<8"
+reason = "torchcodec loads the shared libraries of FFmpeg, which its wheels do not contain; every release so far works with 4 to 7"
+source = "https://github.com/pytorch/torchcodec#installing-torchcodec and the same page at v0.1.1, v0.5.0 and v0.10.0, read on 2026-12-26"
+
+# For projects that are compiled against the packages of the environment.
+[compiler.gxx]
+version = "12.*"
+reason = "GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both"
+source = "https://gcc.gnu.org/gcc-13/porting_to.html, and gaussian-splatting on 2026-12-26"
+
+[compiler.setuptools]
+version = "<82"
+reason = "setuptools 82 removed pkg_resources, which build scripts import"
+source = "https://setuptools.pypa.io/en/latest/history.html"
 
 # Activation variables that depend only on a conda package being listed.
 [[activation]]

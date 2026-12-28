@@ -1,0 +1,21 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# Isaac Sim 6, a newer Newton than Isaac Sim pins, a fork of curobo that is compiled with torch, and projects from one repository.
+# To run Isaac Sim you have to accept NVIDIA's licence yourself: OMNI_KIT_ACCEPT_EULA=YES.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+omnigibson = { git = "https://github.com/StanfordVL/BEHAVIOR-1K", rev = "e94a72b8f128c70aded4f8473a0e898572319d23", subdirectory = "OmniGibson", extras = ["primitives", "eval", "newton", "renderers"] }
+joylo = { git = "https://github.com/StanfordVL/BEHAVIOR-1K", rev = "e94a72b8f128c70aded4f8473a0e898572319d23", subdirectory = "joylo" }
+isaacsim = { version = "==6.2.0.0", extras = ["all", "extscache"] }
+torch = "==2.7.0"
+# Isaac Sim asks for 1.6.1. The setup script of BEHAVIOR-1K replaces it too.
+newton = "==1.9.0"
+
+[pypi-options]
+extra-index-urls = ["https://pypi.nvidia.com"]

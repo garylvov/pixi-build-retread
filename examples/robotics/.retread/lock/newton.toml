@@ -1,0 +1,852 @@
+# Written by retread. Do not edit; commit this file.
+schema = 16
+environment = "newton"
+input_key = "ab6da8aa5f4c92b6e65fc16385110a78a195779561ecfabf0bd74a1144fef472"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "ipython"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py"
+line = 1372
+
+[[additions.pypi]]
+name = "matplotlib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py"
+line = 444
+
+[[additions.pypi]]
+name = "networkx"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/sim/builder.py"
+line = 5223
+
+[[additions.pypi]]
+name = "numpy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/actuators/actuator.py"
+line = 9
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "read"
+subject = "project newton"
+what = "628 Python files, which provide asv.benchmarks, newton"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/"
+
+[[additions.decisions]]
+kind = "local"
+module = "benchmark_ik"
+file = "asv/benchmarks/benchmark_ik.py"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/asv/benchmarks/simulation/bench_cpu.py"
+line = 29
+
+[[additions.decisions]]
+kind = "local"
+module = "benchmark_mujoco"
+file = "asv/benchmarks/benchmark_mujoco.py"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/asv/benchmarks/setup/bench_model.py"
+line = 21
+
+[[additions.decisions]]
+kind = "local"
+module = "generate_api"
+file = "docs/generate_api.py"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/docs/conf.py"
+line = 487
+
+[[additions.decisions]]
+kind = "detected"
+package = "ipython"
+reason = "imported as `IPython`"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py"
+line = 1372
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "PIL"
+reason = "it belongs to the extra `examples`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/utils/heightfield.py"
+line = 38
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "alphashape"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py"
+line = 594
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "coacd"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/sim/builder.py"
+line = 7164
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "fast_simplification"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py"
+line = 621
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "git"
+reason = "it belongs to the extra `docs`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/utils/download_assets.py"
+line = 150
+
+[[additions.decisions]]
+kind = "missing"
+module = "google"
+reason = "it is imported, but no package of the environment provides it"
+fix = "write the one you want of protobuf under [pypi-dependencies] in pixi.retread.toml"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py"
+line = 307
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imgui_bundle"
+reason = "it belongs to the extra `examples`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/gl/image_logger.py"
+line = 417
+
+[[additions.decisions]]
+kind = "missing"
+module = "jupyter_server"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py"
+line = 274
+
+[[additions.decisions]]
+kind = "detected"
+package = "matplotlib"
+reason = "imported as `matplotlib`"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py"
+line = 444
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "meshio"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/types.py"
+line = 1914
+
+[[additions.decisions]]
+kind = "detected"
+package = "networkx"
+reason = "imported as `networkx`"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/sim/builder.py"
+line = 5223
+
+[[additions.decisions]]
+kind = "detected"
+package = "numpy"
+reason = "imported as `numpy`"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/actuators/actuator.py"
+line = 9
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "open3d"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/remesh.py"
+line = 1445
+
+[[additions.decisions]]
+kind = "missing"
+module = "openmesh"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py"
+line = 389
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "ovrtx"
+reason = "it belongs to the extra `rtx`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_rtx.py"
+line = 686
+
+[[additions.decisions]]
+kind = "missing"
+module = "point_cloud_utils"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py"
+line = 395
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "pxr"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/actuators/usd_parser.py"
+line = 62
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "pyfqmr"
+reason = "it belongs to the extra `remesh`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/remesh.py"
+line = 1516
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "pyglet"
+reason = "it belongs to the extra `examples`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/camera.py"
+line = 26
+
+[[additions.decisions]]
+kind = "missing"
+module = "pytetwild"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py"
+line = 538
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "requests"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/utils/import_urdf.py"
+line = 42
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "scipy"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/remesh.py"
+line = 1604
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "trimesh"
+reason = "it belongs to the extra `importers`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py"
+line = 400
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "viser"
+reason = "it belongs to the extra `docs`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py"
+line = 966
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "cbor2"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_file.py"
+line = 23
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imageio_ffmpeg"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/solvers/kamino/_src/utils/sim/viewer.py"
+line = 623
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "newton_usd_schemas"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/usd/__init__.py"
+line = 6
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "rerun"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_rerun.py"
+line = 21
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "resolve_robotics_uri_py"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/utils/import_urdf.py"
+line = 36
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "typing_extensions"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/core/types.py"
+line = 25
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in asv/benchmarks"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of asv_runner, numpy"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/asv/benchmarks"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in docs"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of docutils, pypandoc, sphinx"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/docs"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in docs/tutorials/00_introduction.ipynb"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of pxr"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/docs/tutorials/00_introduction.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in docs/tutorials/01_robotics.ipynb"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of IPython, numpy"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/docs/tutorials/01_robotics.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in newton/_src/solvers/kamino/_src/utils/benchmark"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of git, h5py, matplotlib, numpy, rich"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/solvers/kamino/_src/utils/benchmark"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in newton/_src/solvers/kamino/examples"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of PIL, imageio_ffmpeg, numpy, scipy, xbox360controller, yaml"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/solvers/kamino/examples"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in newton/_src/solvers/kamino/tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of matplotlib, numpy, pxr, scipy"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/solvers/kamino/tests"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in newton/examples"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of matplotlib, numpy, psutil, pxr, trimesh, yaml"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/examples"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in newton/tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of PIL, coverage, git, meshio, numpy, pxr, resolve_robotics_uri_py, scipy"
+
+[additions.decisions.at]
+file = "https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/tests"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu128 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[resolution]
+stand_in = []
+overrides = []
+conda_constraints = []
+conda = []
+decisions = []
+solves = 1
+
+[[resolution.packages]]
+name = "absl-py"
+version = "2.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-bindings"
+version = "12.9.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-pathfinder"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "etils"
+version = "1.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "2.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "4.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.69.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2026.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "glfw"
+version = "2.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "9.19.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython-pygments-lexers"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "3.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.11.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco"
+version = "3.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco-warp"
+version = "3.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "newton"
+version = "1.3.0"
+
+[[resolution.packages]]
+name = "newton-actuators"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "2.5.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.8.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.10.2.21"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.3.3.83"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufile-cu12"
+version = "1.13.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.9.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.7.3.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.5.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparselt-cu12"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.27.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvshmem-cu12"
+version = "3.4.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "13.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.53"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "7.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyopengl"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools"
+version = "84.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.10.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tzdata"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "warp-lang"
+version = "1.20.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"

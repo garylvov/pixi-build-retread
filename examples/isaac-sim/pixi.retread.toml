@@ -1,0 +1,19 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# The smallest Isaac Sim. `retread test` starts it on a computer with a GPU, and remembers which NVIDIA drivers it works with.
+# To run Isaac Sim you have to accept NVIDIA's licence yourself: OMNI_KIT_ACCEPT_EULA=YES.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.11.*"
+
+[pypi-dependencies]
+isaacsim = { version = "==5.1.*", extras = ["all", "extscache"] }
+
+[pypi-options]
+extra-index-urls = ["https://pypi.nvidia.com"]
+
+[tasks]
+smoke-gpu = """python -c "from isaacsim import SimulationApp; app = SimulationApp({'headless': True}); app.update(); print('started', flush=True); app.close()\""""

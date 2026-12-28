@@ -1,0 +1,1907 @@
+# Written by retread. Do not edit; commit this file.
+schema = 16
+environment = "hover"
+input_key = "d76a1893574cd850f309d4cd41d87386b35e07860584765d3f5ea034a323cd7c"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "neural-wbc-core"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/HOVER.git"
+rev = "8088f6cfb42a8f307dc614735197796a86ce8490"
+subdirectory = "neural_wbc/core"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/body_state.py"
+line = 19
+
+[[additions.pypi]]
+name = "neural-wbc-data"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/HOVER.git"
+rev = "8088f6cfb42a8f307dc614735197796a86ce8490"
+subdirectory = "neural_wbc/data"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/neural_wbc_env_cfg_h1.py"
+line = 22
+
+[[additions.pypi]]
+name = "phc"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/HOVER.git"
+rev = "8088f6cfb42a8f307dc614735197796a86ce8490"
+subdirectory = "third_party/human2humanoid/phc"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/rewards/rewards.py"
+line = 30
+
+[[additions.pypi]]
+name = "mujoco-python-viewer"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/HOVER.git"
+rev = "8088f6cfb42a8f307dc614735197796a86ce8490"
+subdirectory = "third_party/mujoco_viewer"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py"
+line = 27
+
+[[additions.pypi]]
+name = "neural-wbc-mujoco-wrapper"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/HOVER.git"
+rev = "8088f6cfb42a8f307dc614735197796a86ce8490"
+subdirectory = "neural_wbc/mujoco_wrapper"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py"
+line = 28
+
+[[additions.pypi]]
+name = "neural-wbc-student-policy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/HOVER.git"
+rev = "8088f6cfb42a8f307dc614735197796a86ce8490"
+subdirectory = "neural_wbc/student_policy"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py"
+line = 29
+
+[[additions.pypi]]
+name = "hw-wrappers"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/HOVER.git"
+rev = "8088f6cfb42a8f307dc614735197796a86ce8490"
+subdirectory = "neural_wbc/hw_wrappers"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/scripts/s2r_player.py"
+line = 22
+
+[[additions.pypi]]
+name = "gymnasium"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/__init__.py"
+line = 17
+
+[[additions.pypi]]
+name = "aiohttp"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py"
+line = 53
+
+[[additions.pypi]]
+name = "opencv-python"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py"
+line = 53
+
+[[additions.pypi]]
+name = "gym"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/vec_task.py"
+line = 29
+
+[[additions.pypi]]
+name = "joblib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py"
+line = 39
+
+[[additions.pypi]]
+name = "lxml"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_local_robot.py"
+line = 15
+
+[[additions.pypi]]
+name = "matplotlib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_amp.py"
+line = 37
+
+[[additions.pypi]]
+name = "open3d"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im.py"
+line = 25
+
+[[additions.pypi]]
+name = "requests"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_mcp_demo.py"
+line = 25
+
+[[additions.pypi]]
+name = "rl-games"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_mcp.py"
+line = 7
+
+[[additions.pypi]]
+name = "scipy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py"
+line = 49
+
+[[additions.pypi]]
+name = "scikit-image"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/draw_utils.py"
+line = 2
+
+[[additions.pypi]]
+name = "tensorboardx"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/amp_agent.py"
+line = 20
+
+[[additions.pypi]]
+name = "torchvision"
+extras = []
+specifier = "==0.20.1"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu124"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/unrealego/network.py"
+line = 8
+
+[[additions.pypi]]
+name = "wandb"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/common_agent.py"
+line = 31
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu124"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "transformers"
+extras = []
+specifier = "<5.20"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "detected"
+package = "neural-wbc-core"
+reason = "`neural_wbc.core` is imported by neural-wbc-isaac-lab-wrapper and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/body_state.py"
+line = 19
+
+[[additions.decisions]]
+kind = "detected"
+package = "neural-wbc-data"
+reason = "`neural_wbc.data` is imported by neural-wbc-isaac-lab-wrapper and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/neural_wbc_env_cfg_h1.py"
+line = 22
+
+[[additions.decisions]]
+kind = "detected"
+package = "phc"
+reason = "`phc.utils` is imported by neural-wbc-isaac-lab-wrapper and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/rewards/rewards.py"
+line = 30
+
+[[additions.decisions]]
+kind = "detected"
+package = "mujoco-python-viewer"
+reason = "required by neural-wbc-inference-env and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py"
+line = 27
+
+[[additions.decisions]]
+kind = "detected"
+package = "neural-wbc-mujoco-wrapper"
+reason = "required by neural-wbc-inference-env and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py"
+line = 28
+
+[[additions.decisions]]
+kind = "detected"
+package = "neural-wbc-student-policy"
+reason = "required by neural-wbc-inference-env and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py"
+line = 29
+
+[[additions.decisions]]
+kind = "detected"
+package = "hw-wrappers"
+reason = "`hw_wrappers.unitree_h1` is imported by neural-wbc-inference-env and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/scripts/s2r_player.py"
+line = 22
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "submodules"
+reason = "code in other git repositories inside this one only counts for the projects there that are used: third_party/human2humanoid"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "other projects in the same source"
+reason = "nothing that is installed needs them; add to pixi.retread.toml what you want of the root folder, third_party/human2humanoid/legged_gym, third_party/human2humanoid/rsl_rl, third_party/rsl_rl"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project neural-wbc-isaac-lab-wrapper"
+what = "21 Python files, which provide neural_wbc.isaac_lab_wrapper"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project neural-wbc-inference-env"
+what = "14 Python files, which provide inference_env"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project neural-wbc-core"
+what = "24 Python files, which provide neural_wbc.core"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/core"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project neural-wbc-data"
+what = "3 Python files, which provide neural_wbc.data"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/data"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project phc"
+what = "75 Python files, which provide phc"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project mujoco-python-viewer"
+what = "4 Python files, which provide mujoco_viewer"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/mujoco_viewer"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project neural-wbc-mujoco-wrapper"
+what = "10 Python files, which provide mujoco_wrapper"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/mujoco_wrapper"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project neural-wbc-student-policy"
+what = "9 Python files, which provide neural_wbc.student_policy, neural_wbc.tests"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/student_policy"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project hw-wrappers"
+what = "5 Python files, which provide hw_wrappers"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/hw_wrappers"
+
+[[additions.decisions]]
+kind = "detected"
+package = "gymnasium"
+reason = "imported as `gymnasium`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/__init__.py"
+line = 17
+
+[[additions.decisions]]
+kind = "missing"
+module = "smpl_sim"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/core/neural_wbc/core/reference_motion.py"
+line = 22
+
+[[additions.decisions]]
+kind = "local"
+module = "env"
+file = "third_party/human2humanoid/phc/phc/env/__init__.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_amp_getup.py"
+line = 34
+
+[[additions.decisions]]
+kind = "local"
+module = "learning"
+file = "third_party/human2humanoid/phc/phc/learning/__init__.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/amp_agent.py"
+line = 17
+
+[[additions.decisions]]
+kind = "local"
+module = "utils"
+file = "third_party/human2humanoid/phc/phc/utils/__init__.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_getup.py"
+line = 38
+
+[[additions.decisions]]
+kind = "detected"
+package = "aiohttp"
+reason = "imported as `aiohttp`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py"
+line = 53
+
+[[additions.decisions]]
+kind = "missing"
+module = "copycat"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/transform_utils.py"
+line = 5
+
+[[additions.decisions]]
+kind = "detected"
+package = "opencv-python"
+reason = "imported as `cv2`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py"
+line = 53
+
+[[additions.decisions]]
+kind = "missing"
+module = "easydict"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/network_loader.py"
+line = 7
+
+[[additions.decisions]]
+kind = "detected"
+package = "gym"
+reason = "imported as `gym`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/vec_task.py"
+line = 29
+
+[[additions.decisions]]
+kind = "missing"
+module = "horovod"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/run.py"
+line = 73
+
+[[additions.decisions]]
+kind = "missing"
+module = "ipdb"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py"
+line = 295
+
+[[additions.decisions]]
+kind = "missing"
+module = "isaacgym"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py"
+line = 42
+
+[[additions.decisions]]
+kind = "detected"
+package = "joblib"
+reason = "imported as `joblib`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py"
+line = 39
+
+[[additions.decisions]]
+kind = "detected"
+package = "lxml"
+reason = "imported as `lxml`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_local_robot.py"
+line = 15
+
+[[additions.decisions]]
+kind = "detected"
+package = "matplotlib"
+reason = "imported as `matplotlib`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_amp.py"
+line = 37
+
+[[additions.decisions]]
+kind = "detected"
+package = "open3d"
+reason = "imported as `open3d`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im.py"
+line = 25
+
+[[additions.decisions]]
+kind = "missing"
+module = "pyvirtualdisplay"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py"
+line = 65
+
+[[additions.decisions]]
+kind = "detected"
+package = "requests"
+reason = "imported as `requests`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_mcp_demo.py"
+line = 25
+
+[[additions.decisions]]
+kind = "detected"
+package = "rl-games"
+reason = "imported as `rl_games`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_mcp.py"
+line = 7
+
+[[additions.decisions]]
+kind = "detected"
+package = "scipy"
+reason = "imported as `scipy`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py"
+line = 49
+
+[[additions.decisions]]
+kind = "detected"
+package = "scikit-image"
+reason = "imported as `skimage`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/draw_utils.py"
+line = 2
+
+[[additions.decisions]]
+kind = "missing"
+module = "smpl_sim"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py"
+line = 46
+
+[[additions.decisions]]
+kind = "missing"
+module = "smplx"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_parser.py"
+line = 7
+
+[[additions.decisions]]
+kind = "missing"
+module = "sru"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/network_builder.py"
+line = 102
+
+[[additions.decisions]]
+kind = "missing"
+module = "stl"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_local_robot.py"
+line = 28
+
+[[additions.decisions]]
+kind = "detected"
+package = "tensorboardx"
+reason = "imported as `tensorboardX`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/amp_agent.py"
+line = 20
+
+[[additions.decisions]]
+kind = "missing"
+module = "tensorboard_logger"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/logger.py"
+line = 95
+
+[[additions.decisions]]
+kind = "missing"
+module = "termcolor"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/utils/logger.py"
+line = 14
+
+[[additions.decisions]]
+kind = "detected"
+package = "torchvision"
+reason = "imported as `torchvision`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/unrealego/network.py"
+line = 8
+
+[[additions.decisions]]
+kind = "missing"
+module = "uhc"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py"
+line = 41
+
+[[additions.decisions]]
+kind = "detected"
+package = "wandb"
+reason = "imported as `wandb`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/common_agent.py"
+line = 31
+
+[[additions.decisions]]
+kind = "missing"
+module = "unitree_sdk2py"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/hw_wrappers/hw_wrappers/h1_sdk_wrapper.py"
+line = 21
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu124 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "transformers <5.20"
+reason = "transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.5.1+cu124"
+
+[resolution]
+stand_in = []
+overrides = []
+conda_constraints = []
+solves = 2
+
+[[resolution.packages]]
+name = "absl-py"
+version = "2.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiohappyeyeballs"
+version = "2.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiohttp"
+version = "3.14.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiosignal"
+version = "1.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-doc"
+version = "0.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-types"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "anyio"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "async-timeout"
+version = "5.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "26.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "blinker"
+version = "1.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "boto3"
+version = "1.45.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "botocore"
+version = "1.45.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.5.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cloudpickle"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "comm"
+version = "0.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "configargparse"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dash"
+version = "4.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "decorator"
+version = "5.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "docstring-parser"
+version = "0.18.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "einops"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "etils"
+version = "1.13.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "exceptiongroup"
+version = "1.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "2.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "farama-notifications"
+version = "0.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fastjsonschema"
+version = "2.22.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "4.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flask"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.65.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "frozenlist"
+version = "1.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2026.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitdb"
+version = "4.0.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitpython"
+version = "3.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "glfw"
+version = "2.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "grpcio"
+version = "1.86.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gym"
+version = "0.26.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gym-notices"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gymnasium"
+version = "1.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h11"
+version = "0.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h5py"
+version = "3.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hf-xet"
+version = "1.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hidapi"
+version = "0.14.0.post2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore2"
+version = "2.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx2"
+version = "2.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "huggingface-hub"
+version = "2.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hw-wrappers"
+version = "0.1.0"
+
+[[resolution.packages]]
+name = "hydra-core"
+version = "1.3.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.22"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.38.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio-ffmpeg"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-metadata"
+version = "9.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-resources"
+version = "7.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "8.39.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipywidgets"
+version = "8.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "isaaclab"
+version = "2.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-app"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-asset"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-benchmark"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-code-editor"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-core"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-cortex"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-example"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-kit"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-kit-sdk"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-physics"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-gui"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-kernel"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-replicator"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-rl"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot-motion"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot-setup"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-ros1"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-ros2"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-sensor"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-storage"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-template"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-test"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-utils"
+version = "4.5.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "itsdangerous"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "janus"
+version = "2.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jmespath"
+version = "1.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "joblib"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema"
+version = "4.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema-specifications"
+version = "2025.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-core"
+version = "5.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab-widgets"
+version = "3.0.17"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-loader"
+version = "0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lxml"
+version = "6.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown"
+version = "3.10.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "3.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.10.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "moviepy"
+version = "2.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco"
+version = "3.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco-python-viewer"
+version = "0.1.4"
+
+[[resolution.packages]]
+name = "multidict"
+version = "7.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "narwhals"
+version = "2.30.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nbformat"
+version = "5.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "neural-wbc-core"
+version = "0.1.0"
+
+[[resolution.packages]]
+name = "neural-wbc-data"
+version = "0.1.0"
+
+[[resolution.packages]]
+name = "neural-wbc-inference-env"
+version = "0.1.0"
+
+[[resolution.packages]]
+name = "neural-wbc-isaac-lab-wrapper"
+version = "0.1.0"
+
+[[resolution.packages]]
+name = "neural-wbc-mujoco-wrapper"
+version = "0.1.0"
+
+[[resolution.packages]]
+name = "neural-wbc-student-policy"
+version = "0.0.0"
+
+[[resolution.packages]]
+name = "numpy"
+version = "1.26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.4.5.8"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.1.0.70"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.2.1.3"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.5.147"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.6.1.9"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.3.1.170"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.21.5"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "omegaconf"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "omniverse-kit"
+version = "106.5.0.162521"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "onnx"
+version = "1.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "open3d"
+version = "0.20.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opencv-python"
+version = "4.11.0.86"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "osqp"
+version = "0.6.7.post3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "phc"
+version = "1.0.0"
+
+[[resolution.packages]]
+name = "pillow"
+version = "11.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "4.12.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plotly"
+version = "7.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prettytable"
+version = "3.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "proglog"
+version = "0.1.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.53"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "propcache"
+version = "0.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "protobuf"
+version = "4.25.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "5.9.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "2.14.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-core"
+version = "2.50.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygame-ce"
+version = "2.5.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyglet"
+version = "1.5.31"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyopengl"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyperclip"
+version = "1.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "3.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dotenv"
+version = "1.2.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "qdldl"
+version = "0.1.9.post1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "referencing"
+version = "0.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "regex"
+version = "2026.9.29"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.34.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "retrying"
+version = "1.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "15.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rl-games"
+version = "1.6.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rpds-py"
+version = "0.30.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "s3transfer"
+version = "0.19.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "safetensors"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-image"
+version = "0.25.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.15.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sentry-sdk"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setproctitle"
+version = "1.3.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools"
+version = "84.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shellingham"
+version = "1.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "smmap"
+version = "5.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard"
+version = "2.20.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard-data-server"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboardx"
+version = "2.6.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tifffile"
+version = "2025.5.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tokenizers"
+version = "0.23.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "toml"
+version = "0.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tomli"
+version = "2.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.5.1+cu124"
+index = "https://download.pytorch.org/whl/cu124"
+
+[[resolution.packages]]
+name = "torchvision"
+version = "0.20.1+cu124"
+index = "https://download.pytorch.org/whl/cu124"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "transformers"
+version = "5.19.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "5.2.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "truststore"
+version = "0.10.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typeguard"
+version = "4.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typer"
+version = "0.29.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspection"
+version = "0.4.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tyro"
+version = "1.0.17"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tzdata"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wandb"
+version = "0.28.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "warp-lang"
+version = "1.19.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "watchdog"
+version = "6.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "websockets"
+version = "16.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "widgetsnbextension"
+version = "4.0.16"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "yarl"
+version = "1.25.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.conda]]
+name = "antlr-python-runtime"
+spec = "==4.9.3"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/antlr4-python3-runtime/4.9.3/"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "antlr4-python3-runtime"
+version = "4.9.3"
+conda_name = "antlr-python-runtime"

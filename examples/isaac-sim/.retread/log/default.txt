@@ -1,0 +1,30 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+LISTED IN pixi.retread.toml, always wins (2)
+  isaacsim 5.1.0.0
+      PyPI, ==5.1.*
+      pixi.retread.toml:13
+  python
+      conda, 3.11.*
+      pixi.retread.toml:10
+
+ADDED, because the code or a requirements file needs it (4)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+
+TAKEN FROM CONDA, because PyPI has only its source (1)
+  pyperclip 1.8.0
+      as the conda package pyperclip
+
+SEEN AND NOT ADDED (1)
+  requirements of isaacsim-core 5.1.0.0 for other platforms
+      its files differ in what they ask for; those of the file that is installed here are used
+      https://pypi.nvidia.com/isaacsim-core/
+
+139 packages in total, all in ../lock/default.toml.

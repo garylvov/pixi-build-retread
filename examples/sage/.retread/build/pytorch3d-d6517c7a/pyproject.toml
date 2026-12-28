@@ -1,0 +1,15 @@
+# Written by retread. Do not edit; commit this folder.
+[project]
+name = "pytorch3d"
+version = "0"
+dependencies = ["iopath"]
+
+[project.optional-dependencies]
+all = ["matplotlib", "tqdm>4.29.0", "imageio", "ipywidgets"]
+dev = ["flake8", "usort"]
+implicitron = ["hydra-core>=1.1", "visdom", "lpips", "tqdm>4.29.0", "matplotlib", "accelerate", "sqlalchemy>=2.0"]
+
+[build-system]
+requires = []
+build-backend = "compile_project"
+backend-path = ["."]

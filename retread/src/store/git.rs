@@ -79,7 +79,7 @@ pub(super) fn resolve(store: &Store, url: &str, rev: Option<&str>) -> Result<Str
                 Code::ManifestInvalid,
                 format!("`{name}` is both a branch and a tag of {url}"),
                 vec![format!("{head} and {tag} point to different commits")],
-                format!("write `{head}` or `{tag}` in pixi.toml"),
+                format!("write `{head}` or `{tag}` in pixi.retread.toml"),
             ));
         }
         tagged.or(branch)
@@ -94,8 +94,14 @@ pub(super) fn resolve(store: &Store, url: &str, rev: Option<&str>) -> Result<Str
         Code::SourceUnavailable,
         format!("{url} has no branch or tag `{name}`"),
         Vec::new(),
-        "correct the revision in pixi.toml".into(),
+        "correct the revision in pixi.retread.toml".into(),
     ))
+}
+
+/// The names of all tags.
+pub(super) fn tags(url: &str) -> Result<Vec<String>> {
+    let listing = git(None, &["ls-remote", "--tags", "--refs", "--", url])?;
+    Ok(listing.lines().filter_map(|line| Some(line.split_once("refs/tags/")?.1.to_owned())).collect())
 }
 
 /// An abbreviated commit can only be expanded with the history at hand.

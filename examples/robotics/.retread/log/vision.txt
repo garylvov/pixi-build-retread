@@ -1,0 +1,64 @@
+What retread read and decided for the environment vision. Generated, do not edit.
+
+LISTED IN pixi.retread.toml, always wins (10)
+  kornia 0.9.2
+      PyPI, any version
+      pixi.retread.toml:92
+  open3d 0.19.0
+      PyPI, any version
+      pixi.retread.toml:91
+  python
+      conda, 3.12.*
+      pixi.retread.toml:85
+  pytorch3d 0.7.9+pt2.10.0cu128
+      PyPI, any version
+      pixi.retread.toml:90
+  torch 2.10.0+cu128
+      PyPI, ==2.10.0
+      pixi.retread.toml:87
+  torchaudio 2.10.0+cu128
+      PyPI, any version
+      pixi.retread.toml:89
+  torchvision 0.25.0+cu128
+      PyPI, any version
+      pixi.retread.toml:88
+  transformers 5.27.1
+      PyPI, any version
+      pixi.retread.toml:93
+  trimesh 5.2.6
+      PyPI, any version
+      pixi.retread.toml:95
+  ultralytics 8.4.262
+      PyPI, any version
+      pixi.retread.toml:94
+
+ADDED, because the code or a requirements file needs it (8)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  pytorch3d from https://miropsota.github.io/torch_packages_builder ==0.7.9+pt2.10.0cu128
+      it publishes no files on PyPI that fit one torch and CUDA version; these are built for each; this is the one for torch 2.10.0, cu128 and Python 3.12
+  torch from https://download.pytorch.org/whl/cu128 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchaudio from https://download.pytorch.org/whl/cu128 ==2.10.0
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==2.10.0 is the version that pairs with torch 2.10.0
+  torchvision from https://download.pytorch.org/whl/cu128 ==0.25.0
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.25.0 is the version that pairs with torch 2.10.0
+
+SEEN AND NOT ADDED (3)
+  comparison of installed files
+      the index does not serve the list of files of pytorch3d
+      cuda
+  open3d 0.20.0
+      it needs glibc 2.35, platform `cuda` has 2.34
+      https://pypi.org/project/open3d/0.20.0/
+  requirements of open3d 0.19.0 for other platforms
+      its files differ in what they ask for; those of the file that is installed here are used
+      https://pypi.org/project/open3d/0.19.0/
+
+135 packages in total, all in ../lock/vision.toml.

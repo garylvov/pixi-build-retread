@@ -1,0 +1,19 @@
+{
+  "name": "common",
+  "version": "0",
+  "git": "https://github.com/NVlabs/FoundationPose",
+  "rev": "a1b694b83e633c2cb6115b9063d940a687759392",
+  "subdirectory": "bundlesdf/mycuda",
+  "cuda": true,
+  "headers": [
+    "eigen3"
+  ],
+  "newer_standard": true,
+  "optional": [
+    "common",
+    "gridencoder"
+  ],
+  "needs": [
+    "torch"
+  ]
+}

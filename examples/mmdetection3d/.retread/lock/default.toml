@@ -1,0 +1,2801 @@
+# Written by retread. Do not edit; commit this file.
+schema = 16
+environment = "default"
+input_key = "ff2b835cd3f4e7b88dab54be7c30351e3b883a53feb94dd6ac3375b3f83e0eaf"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "setuptools"
+spec = "<82"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "gxx_linux-64"
+spec = "12.*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "cuda-nvcc_linux-64"
+spec = "12.4.*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "mmcv"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/open-mmlab/mmcv.git"
+rev = "57c4e25e06e2d4f8a9357c84bcd24089a284dc88"
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/mminstall.txt"
+line = 1
+
+[[additions.pypi]]
+name = "black"
+extras = []
+specifier = "==20.8b1"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt"
+line = 1
+
+[[additions.pypi]]
+name = "typing-extensions"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt"
+line = 2
+
+[[additions.pypi]]
+name = "waymo-open-dataset-tf-2-6-0"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt"
+line = 3
+
+[[additions.pypi]]
+name = "lyft-dataset-sdk"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 1
+
+[[additions.pypi]]
+name = "networkx"
+extras = []
+specifier = ">=2.5"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 2
+
+[[additions.pypi]]
+name = "numba"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 3
+
+[[additions.pypi]]
+name = "numpy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 4
+
+[[additions.pypi]]
+name = "nuscenes-devkit"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 5
+
+[[additions.pypi]]
+name = "open3d"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 6
+
+[[additions.pypi]]
+name = "plyfile"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 7
+
+[[additions.pypi]]
+name = "scikit-image"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 8
+
+[[additions.pypi]]
+name = "tensorboard"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 10
+
+[[additions.pypi]]
+name = "trimesh"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 11
+
+[[additions.pypi]]
+name = "codecov"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 1
+
+[[additions.pypi]]
+name = "flake8"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 2
+
+[[additions.pypi]]
+name = "interrogate"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 3
+
+[[additions.pypi]]
+name = "isort"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 4
+
+[[additions.pypi]]
+name = "kwarray"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 6
+
+[[additions.pypi]]
+name = "parameterized"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 7
+
+[[additions.pypi]]
+name = "pytest"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 8
+
+[[additions.pypi]]
+name = "pytest-cov"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 9
+
+[[additions.pypi]]
+name = "pytest-runner"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 10
+
+[[additions.pypi]]
+name = "ubelt"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 11
+
+[[additions.pypi]]
+name = "xdoctest"
+extras = []
+specifier = ">=0.10.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 12
+
+[[additions.pypi]]
+name = "yapf"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 13
+
+[[additions.pypi]]
+name = "ninja"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/optional.txt"
+line = 1
+
+[[additions.pypi]]
+name = "psutil"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/optional.txt"
+line = 2
+
+[[additions.pypi]]
+name = "addict"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 1
+
+[[additions.pypi]]
+name = "mmengine"
+extras = []
+specifier = ">=0.3.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 2
+
+[[additions.pypi]]
+name = "packaging"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 4
+
+[[additions.pypi]]
+name = "pillow"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 5
+
+[[additions.pypi]]
+name = "pyyaml"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 6
+
+[[additions.pypi]]
+name = "coverage"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 1
+
+[[additions.pypi]]
+name = "lmdb"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 2
+
+[[additions.pypi]]
+name = "onnx"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 3
+
+[[additions.pypi]]
+name = "onnxoptimizer"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 4
+
+[[additions.pypi]]
+name = "onnxruntime"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 5
+
+[[additions.pypi]]
+name = "pyturbojpeg"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 7
+
+[[additions.pypi]]
+name = "scipy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 8
+
+[[additions.pypi]]
+name = "tifffile"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 9
+
+[[additions.pypi]]
+name = "opencv-python"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/datasets/transforms/transforms_3d.py"
+line = 6
+
+[[additions.pypi]]
+name = "einops"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/projects/CenterFormer/centerformer/transformer.py"
+line = 4
+
+[[additions.pypi]]
+name = "imageio"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/scannet/extract_posed_images.py"
+line = 8
+
+[[additions.pypi]]
+name = "matplotlib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/visualization/local_visualizer.py"
+line = 9
+
+[[additions.pypi]]
+name = "mmdet"
+extras = []
+specifier = ">=3.0.0, <3.3.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/mminstall.txt"
+line = 2
+
+[[additions.pypi]]
+name = "pandas"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/s3dis/indoor3d_util.py"
+line = 5
+
+[[additions.pypi]]
+name = "requests"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/deployment/test_torchserver.py"
+line = 4
+
+[[additions.pypi]]
+name = "rich"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/apis/inferencers/base_3d_inferencer.py"
+line = 16
+
+[[additions.pypi]]
+name = "seaborn"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/analysis_tools/analyze_logs.py"
+line = 7
+
+[[additions.pypi]]
+name = "shapely"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/datasets/convert_utils.py"
+line = 10
+
+[[additions.pypi]]
+name = "tensorflow"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/dataset_converters/waymo_converter.py"
+line = 21
+
+[[additions.pypi]]
+name = "torchvision"
+extras = []
+specifier = "==0.20.1"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu124"
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/deform_conv.py"
+line = 445
+
+[[additions.pypi]]
+name = "wheel"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu124"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+CUDA_HOME = "$CONDA_PREFIX"
+
+[[additions.compiled]]
+name = "mmdet3d"
+version = "0"
+dependencies = []
+needs = ["torch"]
+cuda = true
+headers = []
+newer_standard = false
+optional = []
+
+[additions.compiled.source.git]
+url = "https://github.com/open-mmlab/mmdetection3d"
+rev = "fe25f7a51d36e3702f961e198894580d83c4387b"
+
+[additions.compiled.extras]
+all = []
+build = []
+mim = []
+optional = []
+tests = []
+
+[additions.compiled.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+
+[[additions.compiled]]
+name = "mmcv"
+version = "2.1.0"
+dependencies = []
+needs = ["torch"]
+cuda = true
+headers = []
+newer_standard = true
+optional = []
+
+[additions.compiled.source.git]
+url = "https://github.com/open-mmlab/mmcv.git"
+rev = "57c4e25e06e2d4f8a9357c84bcd24089a284dc88"
+
+[additions.compiled.extras]
+all = []
+build = []
+optional = []
+tests = []
+
+[additions.compiled.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py"
+
+[[additions.decisions]]
+kind = "detected"
+package = "mmcv"
+reason = "release 2.1.0 is compiled, because no build of it fits this torch, CUDA and Python"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/mminstall.txt"
+line = 1
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "other projects in the same source"
+reason = "nothing that is installed needs them; add to pixi.retread.toml what you want of projects/BEVFusion, projects/DSVT"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project mmdet3d"
+what = "783 Python files, which provide mmdet3d; requirements.txt, requirements/build.txt, requirements/optional.txt, requirements/runtime.txt, requirements/tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project the code of the repository"
+what = "250 Python files, which provide mmcv; requirements.txt, requirements/build.txt, requirements/optional.txt, requirements/runtime.txt, requirements/test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "install_requires"
+reason = "it is not a literal list, so only the build knows all of it; an import it covers can be added again"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+line = 194
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `all`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+line = 194
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `tests`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+line = 194
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `build`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+line = 194
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `optional`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+line = 194
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `mim`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+line = 194
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/docs/en/conf.py"
+line = 20
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/docs/zh_cn/conf.py"
+line = 20
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "projects inside this one"
+reason = "they have project files of their own, so they count only where something needs them: projects/BEVFusion, projects/DSVT"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/projects/BEVFusion"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "other requirements files"
+reason = "only requirements.txt is used in full, and what the code imports from requirements/docs.txt, requirements/mminstall.txt, requirements/readthedocs.txt; add to pixi.retread.toml what else you need"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/docs.txt"
+
+[[additions.decisions]]
+kind = "detected"
+package = "black"
+reason = "listed in optional.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt"
+line = 1
+
+[[additions.decisions]]
+kind = "detected"
+package = "typing-extensions"
+reason = "listed in optional.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "waymo-open-dataset-tf-2-6-0"
+reason = "listed in optional.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt"
+line = 3
+
+[[additions.decisions]]
+kind = "detected"
+package = "lyft-dataset-sdk"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 1
+
+[[additions.decisions]]
+kind = "detected"
+package = "networkx"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "numba"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 3
+
+[[additions.decisions]]
+kind = "detected"
+package = "numpy"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "nuscenes-devkit"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 5
+
+[[additions.decisions]]
+kind = "detected"
+package = "open3d"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 6
+
+[[additions.decisions]]
+kind = "detected"
+package = "plyfile"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 7
+
+[[additions.decisions]]
+kind = "detected"
+package = "scikit-image"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "tensorboard"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 10
+
+[[additions.decisions]]
+kind = "detected"
+package = "trimesh"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/runtime.txt"
+line = 11
+
+[[additions.decisions]]
+kind = "detected"
+package = "codecov"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 1
+
+[[additions.decisions]]
+kind = "detected"
+package = "flake8"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "interrogate"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 3
+
+[[additions.decisions]]
+kind = "detected"
+package = "isort"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "kwarray"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 6
+
+[[additions.decisions]]
+kind = "detected"
+package = "parameterized"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 7
+
+[[additions.decisions]]
+kind = "detected"
+package = "pytest"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "pytest-cov"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 9
+
+[[additions.decisions]]
+kind = "detected"
+package = "pytest-runner"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 10
+
+[[additions.decisions]]
+kind = "detected"
+package = "ubelt"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 11
+
+[[additions.decisions]]
+kind = "detected"
+package = "xdoctest"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 12
+
+[[additions.decisions]]
+kind = "detected"
+package = "yapf"
+reason = "listed in tests.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/tests.txt"
+line = 13
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "install_requires"
+reason = "it is not a literal list, so only the build knows all of it; an import it covers can be added again"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py"
+line = 448
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `all`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py"
+line = 448
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `tests`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py"
+line = 448
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `build`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py"
+line = 448
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `optional`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py"
+line = 448
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/docs/en/conf.py"
+line = 20
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/docs/zh_cn/conf.py"
+line = 20
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "other requirements files"
+reason = "only requirements.txt is used in full, and what the code imports from requirements/docs.txt; add to pixi.retread.toml what else you need"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/docs.txt"
+
+[[additions.decisions]]
+kind = "detected"
+package = "ninja"
+reason = "listed in optional.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/optional.txt"
+line = 1
+
+[[additions.decisions]]
+kind = "detected"
+package = "psutil"
+reason = "listed in optional.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/optional.txt"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "addict"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 1
+
+[[additions.decisions]]
+kind = "detected"
+package = "mmengine"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "packaging"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "pillow"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 5
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyyaml"
+reason = "listed in runtime.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/runtime.txt"
+line = 6
+
+[[additions.decisions]]
+kind = "detected"
+package = "coverage"
+reason = "listed in test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 1
+
+[[additions.decisions]]
+kind = "detected"
+package = "lmdb"
+reason = "listed in test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "onnx"
+reason = "listed in test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 3
+
+[[additions.decisions]]
+kind = "detected"
+package = "onnxoptimizer"
+reason = "listed in test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "onnxruntime"
+reason = "listed in test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 5
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyturbojpeg"
+reason = "listed in test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 7
+
+[[additions.decisions]]
+kind = "detected"
+package = "scipy"
+reason = "listed in test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "tifffile"
+reason = "listed in test.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/requirements/test.txt"
+line = 9
+
+[[additions.decisions]]
+kind = "missing"
+module = "MinkowskiEngine"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py"
+line = 34
+
+[[additions.decisions]]
+kind = "detected"
+package = "opencv-python"
+reason = "imported as `cv2`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/datasets/transforms/transforms_3d.py"
+line = 6
+
+[[additions.decisions]]
+kind = "detected"
+package = "einops"
+reason = "imported as `einops`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/projects/CenterFormer/centerformer/transformer.py"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "imageio"
+reason = "imported as `imageio`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/scannet/extract_posed_images.py"
+line = 8
+
+[[additions.decisions]]
+kind = "local"
+module = "indoor3d_util"
+file = "data/s3dis/indoor3d_util.py"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/s3dis/collect_indoor3d_data.py"
+line = 5
+
+[[additions.decisions]]
+kind = "local"
+module = "load_scannet_data"
+file = "data/scannet/load_scannet_data.py"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/scannet/batch_load_scannet_data.py"
+line = 18
+
+[[additions.decisions]]
+kind = "detected"
+package = "matplotlib"
+reason = "imported as `matplotlib`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/visualization/local_visualizer.py"
+line = 9
+
+[[additions.decisions]]
+kind = "detected"
+package = "mmdet"
+reason = "imported as `mmdet`, and listed in requirements/mminstall.txt"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/mminstall.txt"
+line = 2
+
+[[additions.decisions]]
+kind = "detected"
+package = "pandas"
+reason = "imported as `pandas`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/s3dis/indoor3d_util.py"
+line = 5
+
+[[additions.decisions]]
+kind = "detected"
+package = "requests"
+reason = "imported as `requests`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/deployment/test_torchserver.py"
+line = 4
+
+[[additions.decisions]]
+kind = "detected"
+package = "rich"
+reason = "imported as `rich`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/apis/inferencers/base_3d_inferencer.py"
+line = 16
+
+[[additions.decisions]]
+kind = "local"
+module = "scannet_utils"
+file = "data/scannet/scannet_utils.py"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/data/scannet/load_scannet_data.py"
+line = 15
+
+[[additions.decisions]]
+kind = "detected"
+package = "seaborn"
+reason = "imported as `seaborn`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/analysis_tools/analyze_logs.py"
+line = 7
+
+[[additions.decisions]]
+kind = "detected"
+package = "shapely"
+reason = "imported as `shapely`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/datasets/convert_utils.py"
+line = 10
+
+[[additions.decisions]]
+kind = "missing"
+module = "spconv"
+reason = "it is imported, but no package of the environment provides it. This source has mmdet3d/models/layers/spconv/__init__.py too, so it can also be that one"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py"
+line = 26
+
+[[additions.decisions]]
+kind = "detected"
+package = "tensorflow"
+reason = "imported as `tensorflow`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/dataset_converters/waymo_converter.py"
+line = 21
+
+[[additions.decisions]]
+kind = "missing"
+module = "torchsparse"
+reason = "it is imported, but no package of the environment provides it. This source has mmdet3d/models/layers/torchsparse/__init__.py too, so it can also be that one"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py"
+line = 31
+
+[[additions.decisions]]
+kind = "missing"
+module = "ts"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/deployment/mmdet3d_handler.py"
+line = 7
+
+[[additions.decisions]]
+kind = "missing"
+module = "waymo_open_dataset"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/dataset_converters/waymo_converter.py"
+line = 25
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "model_archiver"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/deployment/mmdet3d2torchserve.py"
+line = 9
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in docs"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of pytorch_sphinx_theme"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/docs"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of MinkowskiEngine, cv2, spconv, torchsparse"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tests"
+
+[[additions.decisions]]
+kind = "missing"
+module = "parrots"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/info.py"
+line = 5
+
+[[additions.decisions]]
+kind = "missing"
+module = "torch_npu"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/masked_conv.py"
+line = 49
+
+[[additions.decisions]]
+kind = "detected"
+package = "torchvision"
+reason = "imported as `torchvision`"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/deform_conv.py"
+line = 445
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "turbojpeg"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/image/io.py"
+line = 16
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in docs"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of pytorch_sphinx_theme, sphinx"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/docs"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of StringIO, parrots, torchvision"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/tests"
+
+[[additions.decisions]]
+kind = "detected"
+package = "wheel"
+reason = "the build of mmdet3d needs it"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+
+[[additions.decisions]]
+kind = "compiled"
+package = "mmdet3d"
+needs = ["torch"]
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/setup.py"
+
+[[additions.decisions]]
+kind = "compiled"
+package = "mmcv"
+needs = ["torch"]
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "-std=c++14 of mmcv"
+reason = "the headers of torch need C++17, so nvcc gets -std=c++17"
+
+[additions.decisions.at]
+file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/setup.py"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu124 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "setuptools <82"
+reason = "setuptools 82 removed pkg_resources, which build scripts import"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "gxx_linux-64 12.*"
+reason = "GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "cuda-nvcc_linux-64 12.4.*"
+reason = "the CUDA version of the chosen torch, for the projects that are compiled against it"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "activation CUDA_HOME=$CONDA_PREFIX"
+reason = "the build of torch extensions looks for nvcc there"
+
+[resolution]
+stand_in = []
+conda_constraints = []
+conda = []
+solves = 1
+
+[[resolution.packages]]
+name = "absl-py"
+version = "2.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "addict"
+version = "2.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-types"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "anyio"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "appdirs"
+version = "1.4.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "argon2-cffi"
+version = "25.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "argon2-cffi-bindings"
+version = "26.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "arrow"
+version = "1.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "astunparse"
+version = "1.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "async-lru"
+version = "2.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "26.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "babel"
+version = "2.19.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "beautifulsoup4"
+version = "4.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "black"
+version = "20.8b1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "blinker"
+version = "1.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cachetools"
+version = "8.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cffi"
+version = "2.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.5.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cloudpickle"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "codecov"
+version = "2.1.13"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "colorama"
+version = "0.4.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "comm"
+version = "0.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "configargparse"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "coverage"
+version = "7.18.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dash"
+version = "4.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "debugpy"
+version = "1.8.23"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "defusedxml"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "descartes"
+version = "1.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "einops"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "2.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fastjsonschema"
+version = "2.22.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "4.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fire"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flake8"
+version = "7.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flask"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flatbuffers"
+version = "26.12.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.69.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fqdn"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2026.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gast"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "google-pasta"
+version = "0.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "grpcio"
+version = "1.86.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h11"
+version = "0.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h5py"
+version = "3.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore2"
+version = "2.18.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx2"
+version = "2.18.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.22"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.39.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-metadata"
+version = "10.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "iniconfig"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "interrogate"
+version = "1.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipykernel"
+version = "7.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "9.19.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython-pygments-lexers"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipywidgets"
+version = "8.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "isoduration"
+version = "20.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "isort"
+version = "9.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "itsdangerous"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "janus"
+version = "2.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "joblib"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "json5"
+version = "0.17.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonpointer"
+version = "3.13"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema"
+version = "4.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema-specifications"
+version = "2025.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter"
+version = "1.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-builder"
+version = "1.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-client"
+version = "8.10.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-console"
+version = "6.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-core"
+version = "5.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-events"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-lsp"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-server"
+version = "2.21.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-server-terminals"
+version = "0.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab"
+version = "4.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab-pygments"
+version = "0.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab-server"
+version = "2.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab-widgets"
+version = "3.0.17"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "keras"
+version = "3.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kwarray"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lark"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-importer"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-loader"
+version = "0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "libclang"
+version = "18.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "llvmlite"
+version = "0.50.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lmdb"
+version = "3.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lyft-dataset-sdk"
+version = "0.0.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown"
+version = "3.11.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "3.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.11.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mccabe"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mistune"
+version = "3.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ml-dtypes"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mmcv"
+version = "2.1.0"
+
+[[resolution.packages]]
+name = "mmdet"
+version = "3.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mmdet3d"
+version = "0"
+
+[[resolution.packages]]
+name = "mmengine"
+version = "0.10.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mypy-extensions"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "namex"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "narwhals"
+version = "2.31.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nbclient"
+version = "0.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nbconvert"
+version = "7.18.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nbformat"
+version = "5.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio2"
+version = "1.7.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ninja"
+version = "1.13.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "notebook"
+version = "7.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "notebook-shim"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numba"
+version = "0.68.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "2.4.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nuscenes-devkit"
+version = "1.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.4.5.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.4.127"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.4.127"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.4.127"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.1.0.70"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.2.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.5.147"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.6.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.3.1.170"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.21.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.4.127"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.4.127"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnx"
+version = "1.24.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnxoptimizer"
+version = "0.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnxruntime"
+version = "1.32.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "open3d"
+version = "0.20.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opencv-python"
+version = "5.1.0.95"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opt-einsum"
+version = "3.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "optree"
+version = "0.20.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "overrides"
+version = "7.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandas"
+version = "3.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandocfilters"
+version = "1.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parameterized"
+version = "0.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pathspec"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "13.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plotly"
+version = "7.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pluggy"
+version = "1.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plyfile"
+version = "1.1.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prometheus-client"
+version = "0.27.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.53"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "protobuf"
+version = "7.37.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "7.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "py"
+version = "1.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycocotools"
+version = "2.0.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycodestyle"
+version = "2.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycparser"
+version = "3.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "2.14.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-core"
+version = "2.50.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyflakes"
+version = "4.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyquaternion"
+version = "0.9.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytest"
+version = "9.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytest-cov"
+version = "7.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytest-runner"
+version = "6.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-json-logger"
+version = "4.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyturbojpeg"
+version = "2.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyzmq"
+version = "27.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "referencing"
+version = "0.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "regex"
+version = "2026.12.28"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.34.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "retrying"
+version = "1.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rfc3339-validator"
+version = "0.1.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rfc3986-validator"
+version = "0.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rfc3987-syntax"
+version = "1.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "15.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rpds-py"
+version = "2026.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-image"
+version = "0.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-learn"
+version = "1.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.17.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "seaborn"
+version = "0.13.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "send2trash"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shapely"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "soupsieve"
+version = "4.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tabulate"
+version = "0.10.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard"
+version = "2.22.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard-data-server"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorflow"
+version = "2.22.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "termcolor"
+version = "3.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "terminado"
+version = "0.19.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "terminaltables"
+version = "3.1.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "threadpoolctl"
+version = "3.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tifffile"
+version = "2026.3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "toml"
+version = "0.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.5.1+cu124"
+index = "https://download.pytorch.org/whl/cu124"
+
+[[resolution.packages]]
+name = "torchvision"
+version = "0.20.1+cu124"
+index = "https://download.pytorch.org/whl/cu124"
+
+[[resolution.packages]]
+name = "tornado"
+version = "6.6.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "5.2.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "truststore"
+version = "0.10.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "turbohtml"
+version = "1.18.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typed-ast"
+version = "1.5.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspection"
+version = "0.4.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tzdata"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ubelt"
+version = "1.4.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "uri-template"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "webcolors"
+version = "25.10.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "websocket-client"
+version = "1.9.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wheel"
+version = "0.48.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "widgetsnbextension"
+version = "4.0.16"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wrapt"
+version = "2.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "xdoctest"
+version = "1.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "yapf"
+version = "0.43.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.overrides]]
+name = "waymo-open-dataset-tf-2-6-0"
+extras = []
+specifier = ""
+marker = "python_version < '0'"
+
+[resolution.overrides.source.registry]
+
+[resolution.overrides.at]
+file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt"
+line = 3
+
+[[resolution.decisions]]
+kind = "dropped"
+package = "waymo-open-dataset-tf-2-6-0"
+reason = "it has no file there"
+platforms = ["linux-64"]
+asked_by = ["detection (https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt line 3)"]

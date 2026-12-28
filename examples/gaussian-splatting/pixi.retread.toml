@@ -1,0 +1,19 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# A research repository without a pyproject.toml. Its environment.yml names three CUDA projects in submodules, which are compiled against
+# torch when they are installed. It asks for Python 3.7 and torch 1.12; what is written here wins.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+gaussian-splatting = { git = "https://github.com/graphdeco-inria/gaussian-splatting", rev = "54c035f7834b564019656c3e3fcc3646292f727d" }
+torch = "==2.10.0"
+torchvision = "*"
+torchaudio = "*"
+
+[tasks]
+smoke = "python -c 'import torch, diff_gaussian_rasterization._C, simple_knn._C, fused_ssim, plyfile'"

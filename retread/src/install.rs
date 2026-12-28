@@ -1,22 +1,26 @@
 //! `retread install` and `retread run`: pixi installs what is locked, and the environment gets a newer C library (glibc) where
-//! the machine has an older one than pixi.toml declares.
+//! the machine has an older one than pixi.retread.toml declares.
 //!
 //! The C library is a conda package with a lock of its own in `.retread/glibc`. The Python of the environment is changed to
 //! start with the loader of that package, so everything it loads uses the same C library. Nothing is set in the shell, so
 //! programs of the machine that Python starts keep the machine's C library.
+//!
+//! Python also loads the C++ library of the environment when it starts. Some packages look for it only in the system, and the
+//! first one that is loaded serves all: `GLIBCXX_3.4.30 not found` is a package that came after such a one.
 
 use std::{
     collections::BTreeSet,
-    os::unix::process::CommandExt,
+    os::unix::process::{CommandExt, ExitStatusExt},
     path::{Path, PathBuf},
-    process::Command,
+    process::{Command, ExitStatus},
 };
 
 use crate::{
+    compile::NOT_COMPILED,
     declared_system,
     lockfile::{self, LockState},
     run_pixi,
-    store::Store,
+    store::{Store, added_git_environment},
     tested,
     tools,
     types::{Code, Environment, Problem, Result, Workspace},
@@ -31,11 +35,12 @@ const PARTS: [&str; 8] = [
 /// What the C library's own environment says the machine has. It brings its own, so the machine's must not decide which one
 /// is chosen: pixi would take an old one.
 const ANY_GLIBC: &str = "99";
-/// Tasks of pixi.toml that `retread test` runs: what a user's packages have to be able to do. The second only with a GPU.
+/// Tasks of pixi.retread.toml that `retread test` runs: what a user's packages have to be able to do. The second only with a GPU.
 const SMOKE_TASKS: [&str; 2] = ["smoke", "smoke-gpu"];
 const SMOKE_LIMIT_S: &str = "900";
 /// How many lines with an error of a failed task are shown.
 const SMOKE_ERRORS: usize = 8;
+const LOAD_CPP: &str = "import ctypes, os, sys; _cpp = os.path.join(sys.base_prefix, 'lib', 'libstdc++.so.6'); os.path.exists(_cpp) and ctypes.CDLL(_cpp)\n";
 /// Runs inside the environment.
 const TEST: &str = include_str!("test_environment.py");
 /// Prints the C library that a Python really runs with.
@@ -53,7 +58,7 @@ fn io(what: &str, path: &Path, e: &std::io::Error) -> Box<Problem> {
     problem(Code::FileAccess, format!("cannot {what} {}", path.display()), vec![e.to_string()], "check the permissions and the free space")
 }
 
-/// The manifest of the C library: the newest one that conda-forge has, for each system whose glibc pixi.toml declares.
+/// The manifest of the C library: the newest one that conda-forge has, for each system whose glibc pixi.retread.toml declares.
 fn manifest(workspace: &Workspace) -> Option<String> {
     let subdirs: BTreeSet<&str> = workspace
         .environments
@@ -69,7 +74,7 @@ fn manifest(workspace: &Workspace) -> Option<String> {
     let list: Vec<String> =
         subdirs.iter().map(|s| format!("{{ subdir = \"{s}\", glibc = \"{ANY_GLIBC}\" }}")).collect();
     let mut text = format!(
-        "# Written by retread: a newer C library for machines whose own is older than pixi.toml declares.\n\
+        "# Written by retread: a newer C library for machines whose own is older than pixi.retread.toml declares.\n\
          [workspace]\nname = \"glibc\"\nchannels = [\"conda-forge\"]\nplatforms = [{}]\n\n[dependencies]\npatchelf = \"*\"\n",
         list.join(", ")
     );
@@ -97,22 +102,27 @@ pub fn lock_glibc(workspace: &Workspace, store: &Store, command: Option<&[String
 /// Installs one environment from its lock and gives it a newer C library where the machine needs one.
 pub fn install(workspace: &Workspace, store: &Store, name: &str) -> Result<()> {
     let environment = environment(workspace, name)?;
-    match lockfile::state(workspace, environment, store)? {
-        LockState::Valid(_) => {}
+    let lock = match lockfile::state(workspace, environment, store)? {
+        LockState::Valid(lock) => lock,
         LockState::Missing => return Err(problem(Code::LockMissing, format!("`{name}` has no lock"), Vec::new(), "run `retread lock`")),
         LockState::Stale(_) => {
             return Err(problem(Code::LockOutOfDate, format!("the lock of `{name}` is out of date"), Vec::new(), "run `retread lock`"));
         }
-    }
+    };
     let manifest = generated(workspace);
     pixi_install(pixi(workspace, store)?, &manifest, name)?;
+    let installed = prefix(&manifest, name)?;
+    load_cpp_first(&installed)?;
+    if lock.additions.compiled.iter().any(|compiled| !compiled.optional.is_empty()) {
+        tell_not_compiled(&installed, name);
+    }
 
     let Some(declared) = declared_glibc(environment) else { return Ok(()) };
     let machine = machine_glibc();
     if machine.as_ref().is_some_and(|machine| version_parts(machine) >= version_parts(&declared)) {
         return Ok(());
     }
-    let python = prefix(&manifest, name)?.join("bin").join("python");
+    let python = installed.join("bin").join("python");
     if !python.exists() {
         return Ok(());
     }
@@ -128,14 +138,42 @@ pub fn install(workspace: &Workspace, store: &Store, name: &str) -> Result<()> {
     if version_parts(&version) < version_parts(&declared) {
         return Err(problem(
             Code::GlibcTooOld,
-            format!("pixi.toml declares glibc {declared}, and the newest one of conda-forge is {version}"),
+            format!("pixi.retread.toml declares glibc {declared}, and the newest one of conda-forge is {version}"),
             Vec::new(),
             "declare an older glibc, or use a machine that has it",
         ));
     }
     let machine = machine.unwrap_or_else(|| "none".into());
-    eprintln!("glibc: this machine has {machine} and pixi.toml declares {declared}, so the Python of `{name}` uses {version} from conda-forge");
+    eprintln!("glibc: this machine has {machine} and pixi.retread.toml declares {declared}, so the Python of `{name}` uses {version} from conda-forge");
     Ok(())
+}
+
+/// The folder of the installed Python packages. conda has a second name for it, a link.
+fn site_packages(prefix: &Path) -> BTreeSet<PathBuf> {
+    let versions = std::fs::read_dir(prefix.join("lib")).into_iter().flatten().flatten();
+    versions.filter_map(|entry| entry.path().join("site-packages").canonicalize().ok()).collect()
+}
+
+/// Python runs this line when it starts.
+fn load_cpp_first(prefix: &Path) -> Result<()> {
+    if !prefix.join("lib").join("libstdc++.so.6").exists() {
+        return Ok(());
+    }
+    for folder in site_packages(prefix) {
+        let path = folder.join("retread-cpp-library.pth");
+        if std::fs::read_to_string(&path).ok().as_deref() != Some(LOAD_CPP) {
+            std::fs::write(&path, LOAD_CPP).map_err(|e| io("write", &path, &e))?;
+        }
+    }
+    Ok(())
+}
+
+/// Warns about the projects that were left out because they did not compile, see `Compiled::optional`.
+fn tell_not_compiled(prefix: &Path, name: &str) {
+    let packages = site_packages(prefix).into_iter().flat_map(|folder| std::fs::read_dir(folder).into_iter().flatten().flatten().map(|entry| entry.path()));
+    for reason in packages.filter_map(|package| std::fs::read_to_string(package.join(NOT_COMPILED)).ok()) {
+        eprintln!("warning  not-compiled  [{name}]\n    {}", reason.trim_end().replace('\n', "\n    "));
+    }
 }
 
 /// Installs if needed, then becomes the command. Returns only when that fails.
@@ -152,6 +190,11 @@ pub fn run(workspace: &Workspace, store: &Store, name: &str, command: &[String])
     }
 }
 
+/// Where the result of the imports in the last test is.
+pub fn test_result(workspace: &Workspace, name: &str) -> PathBuf {
+    workspace.root.join(".retread").join("test").join(format!("{name}.json"))
+}
+
 /// Installs if needed, then tests the environment on this machine. Returns whether it works.
 pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
     install(workspace, store, name)?;
@@ -162,6 +205,11 @@ pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
     for (path, text) in [(folder.join(".gitignore"), "*\n"), (script.clone(), TEST)] {
         std::fs::write(&path, text).map_err(|e| io("write", &path, &e))?;
     }
+    // An old result must not pass for the one of this test.
+    let result = test_result(workspace, name);
+    if result.exists() {
+        std::fs::remove_file(&result).map_err(|e| io("remove", &result, &e))?;
+    }
     let status = pixi(workspace, store)?
         .args(["run", "--frozen", "-e", name, "--manifest-path"])
         .arg(generated(workspace))
@@ -169,7 +217,7 @@ pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
         .arg(&script)
         .arg(&workspace.root)
         .arg(name)
-        .arg(folder.join(format!("{name}.json")))
+        .arg(&result)
         .status();
     let status = status.map_err(|e| problem(Code::ToolMissing, "pixi could not be run".into(), vec![e.to_string()], "check the pixi installation"))?;
     let mut failures = Vec::new();
@@ -181,14 +229,27 @@ pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
         if has_task(workspace, environment(workspace, name)?, task)? {
             failures.extend(smoke(workspace, name, task, &folder)?.map(|why| format!("task {task}: {why}")));
         } else if gpu && task.ends_with("-gpu") {
-            println!("  task {task}: pixi.toml has none for `{name}`, so a crash while the GPU works would not be seen");
+            println!("  task {task}: pixi.retread.toml has none for `{name}`, so a crash while the GPU works would not be seen");
         }
     }
     let works = failures.is_empty();
+    // Last, because a smoke task can fail after everything has loaded.
+    let verdict = match works {
+        true if needs_data(&result) => "works, and needs data".to_string(),
+        true => "works".to_string(),
+        false => format!("FAILED: {}", failures.join("; ")),
+    };
+    println!("{name}: {verdict}");
     if gpu {
         tested::remember(workspace, name, (!works).then(|| failures.join("; ")));
     }
     Ok(works)
+}
+
+/// Whether something only loads once an environment variable names a folder, as the test wrote it down.
+fn needs_data(result: &Path) -> bool {
+    let read = std::fs::read_to_string(result).ok().and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok());
+    read.is_some_and(|result| result["needs_data"].as_object().is_some_and(|data| !data.is_empty()))
 }
 
 /// Whether one of the environment's features has a task of this name.
@@ -202,7 +263,7 @@ fn has_task(workspace: &Workspace, environment: &Environment, task: &str) -> Res
     Ok(environment.features.iter().filter_map(feature).any(|tasks| tasks.get(task).is_some()))
 }
 
-/// Runs a task of pixi.toml and keeps all it prints. Returns why it failed.
+/// Runs a task of pixi.retread.toml and keeps all it prints. Returns why it failed.
 fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result<Option<String>> {
     let log = folder.join(format!("{name}.{task}.log"));
     let out = std::fs::File::create(&log).map_err(|e| io("write", &log, &e))?;
@@ -230,7 +291,7 @@ fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result
         return Ok(None);
     }
     let text = String::from_utf8_lossy(&std::fs::read(&log).map_err(|e| io("read", &log, &e))?).into_owned();
-    let crash = crash(status.code(), &text);
+    let crash = crash(exit_code(status), &text);
     if let Some(crash) = &crash {
         println!("    {crash}");
     }
@@ -241,11 +302,16 @@ fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result
     Ok(Some(crash.unwrap_or_else(|| status.to_string())))
 }
 
+/// As a shell reports it: 128 more than the signal when one ended the program.
+fn exit_code(status: ExitStatus) -> i32 {
+    status.code().or_else(|| status.signal().map(|signal| 128 + signal)).unwrap_or(1)
+}
+
 /// Says that a program crashed instead of failing with an error: the signal, the library at the top of the crash report that is
 /// not one of the system's, and the line of Python that ran. A shell reports signal N as exit code 128 + N.
-fn crash(code: Option<i32>, log: &str) -> Option<String> {
+fn crash(code: i32, log: &str) -> Option<String> {
     const SYSTEM: [&str; 7] = ["libc.", "libpthread", "ld-linux", "libstdc++", "libgcc_s", "libm.", "libdl"];
-    let signal = match code? - 128 {
+    let signal = match code - 128 {
         4 => "SIGILL, an instruction that this CPU does not have",
         6 => "SIGABRT, it stopped itself",
         7 => "SIGBUS",
@@ -273,7 +339,7 @@ fn crash(code: Option<i32>, log: &str) -> Option<String> {
 fn environment<'a>(workspace: &'a Workspace, name: &str) -> Result<&'a Environment> {
     workspace.environments.iter().find(|e| e.name == name).ok_or_else(|| {
         let names: Vec<&str> = workspace.environments.iter().map(|e| e.name.as_str()).collect();
-        problem(Code::ManifestInvalid, format!("there is no environment `{name}`"), vec![format!("pixi.toml has {}", names.join(", "))], "name one of them")
+        problem(Code::ManifestInvalid, format!("there is no environment `{name}`"), vec![format!("pixi.retread.toml has {}", names.join(", "))], "name one of them")
     })
 }
 
@@ -281,7 +347,7 @@ fn generated(workspace: &Workspace) -> PathBuf {
     workspace.root.join(".retread").join("pixi.toml")
 }
 
-/// Pixi with the user's own settings, and the system that pixi.toml declares instead of the machine's.
+/// Pixi with the user's own settings, and the system that pixi.retread.toml declares instead of the machine's.
 fn pixi(workspace: &Workspace, store: &Store) -> Result<Command> {
     let mut command = Command::new(tools::pixi()?.path);
     command.envs(declared_system(workspace)).envs(store.pixi_cache());
@@ -289,6 +355,8 @@ fn pixi(workspace: &Workspace, store: &Store) -> Result<Command> {
 }
 
 fn pixi_install(mut pixi: Command, manifest: &Path, name: &str) -> Result<()> {
+    // As when it was locked: uv leaves the files of Git LFS as pointers, so a missing git-lfs must not stop it.
+    pixi.envs(added_git_environment());
     let status = pixi.args(["install", "--frozen", "-e", name, "--manifest-path"]).arg(manifest).status();
     match status {
         Ok(status) if status.success() => Ok(()),
@@ -322,7 +390,7 @@ fn command_name(command: &Command) -> String {
     words.map(|word| word.to_string_lossy()).collect::<Vec<_>>().join(" ")
 }
 
-/// The glibc that pixi.toml declares for this kind of machine.
+/// The glibc that pixi.retread.toml declares for this kind of machine.
 fn declared_glibc(environment: &Environment) -> Option<String> {
     let subdir = match std::env::consts::ARCH {
         "x86_64" => "linux-64",
@@ -412,7 +480,7 @@ mod tests {
             extra_indexes: Vec::new(),
             activation: BTreeMap::new(),
         };
-        Workspace { root: PathBuf::from("/w"), manifest: PathBuf::from("/w/pixi.toml"), environments: vec![environment] }
+        Workspace { root: PathBuf::from("/w"), manifest: PathBuf::from("/w/pixi.retread.toml"), environments: vec![environment] }
     }
 
     #[test]
@@ -428,12 +496,15 @@ mod tests {
     #[test]
     fn a_crash_is_explained_by_its_own_report() {
         let kit = "[Fatal] 000: libc.so.6!__sigaction+0x50 (??:?)\n[Fatal] 001: librtx.scenedb.plugin.so!void std::vector<int>\n";
-        assert_eq!(crash(Some(139), kit).unwrap(), "crashed in native code (SIGSEGV), in librtx.scenedb.plugin.so");
+        assert_eq!(crash(139, kit).unwrap(), "crashed in native code (SIGSEGV), in librtx.scenedb.plugin.so");
         let python = "cannot open libx.so: no such file\nFatal Python error: Segmentation fault\n\nCurrent thread 0x1 (most recent call first):\n  \
                       File \"<frozen importlib._bootstrap>\", line 241 in _call\n  File \"/a/b.py\", line 3 in run\n";
-        assert_eq!(crash(Some(139), python).unwrap(), "crashed in native code (SIGSEGV), while Python ran File \"/a/b.py\", line 3 in run");
-        assert_eq!(crash(Some(1), kit), None);
-        assert_eq!(crash(Some(124), kit), None);
+        assert_eq!(crash(139, python).unwrap(), "crashed in native code (SIGSEGV), while Python ran File \"/a/b.py\", line 3 in run");
+        // `timeout` ends itself with the signal that ended the task, and a shell returns 128 more than the signal.
+        assert_eq!(exit_code(ExitStatus::from_raw(11)), 139);
+        assert_eq!(exit_code(ExitStatus::from_raw(139 << 8)), 139);
+        assert_eq!(crash(1, kit), None);
+        assert_eq!(crash(124, kit), None);
     }
 
     #[test]

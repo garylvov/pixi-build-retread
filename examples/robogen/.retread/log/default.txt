@@ -1,0 +1,155 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+CODE THAT WAS READ (2)
+  project bardapi
+      37 Python files, which provide bardapi; requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/
+  project the code of the repository
+      192 Python files; environment.yaml
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/
+
+LISTED IN pixi.retread.toml, always wins (3)
+  python
+      conda, 3.10.*
+      pixi.retread.toml:11
+  robogen
+      PyPI, any version
+      pixi.retread.toml:14
+  torch 2.0.0+cu118
+      PyPI, ==2.0.0
+      pixi.retread.toml:15
+
+ADDED, because the code or a requirements file needs it (29)
+  aiohttp 3.8.4
+      imported as `aiohttp`
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/translate_to_other_programming_language/asyncio_core.py:6
+  bardapi 1.0.0
+      listed in environment.yaml
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/environment.yaml:442
+  browser-cookie3 0.19.1
+      listed in requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:8
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  deep-translator 1.11.4
+      listed in requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:6
+  google-cloud-translate 3.29.0
+      listed in requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:7
+  gym
+      imported as `gym`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/example_tasks/Adjust_Chair_Position/task_Adjust_Chair_Position/grasp_the_chair.py:6
+  huggingface-hub <0.26
+      sentence-transformers before 2.3 imports cached_download, which huggingface_hub 0.26 removed; this is for sentence-transformers 2.2.2
+  langdetect 1.0.9
+      listed in requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:5
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  moviepy 1.0.3
+      imported as `moviepy`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/cem_policy/utils.py:2
+  numpy
+      imported as `numpy`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py:2
+  objaverse 0.0.7
+      imported as `objaverse`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py:3
+  open3d 0.20.0
+      imported as `open3d`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/manipulation/gpt_primitive_api.py:4
+  openai 0.27.8
+      imported as `openai`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/query.py:1
+  pandas 1.5.2
+      imported as `pandas`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/objaverse_utils/embed_all_annotations.py:5
+  pillow 9.4.0
+      imported as `PIL`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py:4
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  pybullet 3.2.7
+      imported as `pybullet`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/cem_policy/parallel_worker.py:4
+  pyyaml 6.0
+      imported as `yaml`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py:173
+  ray 2.60.1
+      imported as `ray`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/RL/ray_learn.py:1
+  scipy 1.9.1
+      imported as `scipy`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/execute_locomotion.py:8
+  sentence-transformers 2.2.2
+      imported as `sentence_transformers`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/verification.py:2
+  torch from https://download.pytorch.org/whl/cu118 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchvision from https://download.pytorch.org/whl/cu118 ==0.15.1
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
+  tqdm 4.65.0
+      imported as `tqdm`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/execute_locomotion.py:9
+  transformers <4.52
+      transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.0.0+cu118
+  trimesh 3.20.2
+      imported as `trimesh`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/manipulation/utils.py:19
+
+TAKEN FROM CONDA, because PyPI has only its source (1)
+  gym 0.21.0
+      as the conda package gym
+
+LEFT OUT, because it cannot be installed (1)
+  robogen
+      it is not installed, only its dependencies
+      it has no pyproject.toml, setup.cfg or setup.py
+      pixi.retread.toml:14
+
+IMPORTED, but no package provides it: needs your decision (3)
+  lavis
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py:8
+  ompl
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/pybullet_ompl/pb_ompl.py:9
+  pickle5
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/objaverse_utils/embed_all_annotations.py:4
+
+IMPORTED, and a file of the same source: nothing to install (1)
+  pb_ompl
+      it is pybullet_ompl/pb_ompl.py
+      imported at https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/pybullet_ompl/examples/demo_franka.py:8
+
+SEEN AND NOT ADDED (7)
+  environment.yaml
+      it is an export of 433 installed packages, so the ones that the code imports are added, and the exported versions are used where they fit
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/environment.yaml
+  google
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/bardapi/core.py:19
+  imports in pybullet_ompl/examples
+      this is not part of the installed project; add to pixi.retread.toml what you need of my_planar_robot, pybullet, pybullet_data, scipy
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/pybullet_ompl/examples
+  imports in scripts/google_official_api.ipynb
+      this is not part of the installed project; add to pixi.retread.toml what you need of google
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/scripts/google_official_api.ipynb
+  imports in tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of data
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/tests
+  python-gemini-api>2.3.0
+      the project metadata in https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/setup.py declares `python-gemini-api`, which is used
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:9
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/docs/conf.py:30
+
+137 packages in total, all in ../lock/default.toml.

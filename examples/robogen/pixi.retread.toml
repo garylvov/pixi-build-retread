@@ -1,0 +1,15 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# A research repository without a pyproject.toml. Its environment.yaml is an export of everything that was once installed: about 400 pins.
+# retread takes from it only what the code imports, in the exported versions where they fit. CUDA and torch are those of the export.
+# The export has Python 3.9, for which there is no pip without known security problems.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "11" }]
+
+[dependencies]
+python = "3.10.*"
+
+[pypi-dependencies]
+robogen = { git = "https://github.com/Genesis-Embodied-AI/RoboGen", rev = "486612cd0baa40857b561419c5a42fbb7e67724f" }
+torch = "==2.0.0"

@@ -8,12 +8,15 @@ Usage: python test_environment.py WORKSPACE ENVIRONMENT OUT.json
    what the own projects need are failures, the rest are warnings.
 3. Compiled packages are imported together in the orders that the own code uses. If an order fails, the two packages that do
    not work in it are named.
-4. If there is an NVIDIA GPU, the driver interfaces that installed packages use are tried in this Python: CUDA, Vulkan, OptiX and
+4. A failed import that is about a file is repeated while its questions are watched. C libraries that it did not get are written
+   down for retread, which looks for them on conda-forge. If it works once an environment variable that it reads names an empty
+   folder, it only needs data, and that is no failure.
+5. If there is an NVIDIA GPU, the driver interfaces that installed packages use are tried in this Python: CUDA, Vulkan, OptiX and
    EGL. If a package uses CUDA, it has to work.
-What a package does with them is not known here. For that, pixi.toml can have a task `smoke` or `smoke-gpu`.
+What a package does with them is not known here. For that, pixi.retread.toml can have a task `smoke` or `smoke-gpu`.
 Own projects are the distributions installed from a folder of WORKSPACE. Runs on Python 3.10, so without tomllib.
 """
-import ast, concurrent.futures, ctypes, importlib.metadata, importlib.util, json, os, pathlib, re, signal, subprocess, sys, tempfile
+import ast, concurrent.futures, ctypes, ctypes.util, importlib.metadata, importlib.util, json, os, pathlib, re, signal, subprocess, sys, tempfile, traceback
 from urllib.parse import unquote, urlparse
 
 IMPORT_TIMEOUT_S = 300
@@ -21,6 +24,12 @@ PARALLEL_IMPORTS = 8
 # How packages reach a GPU: (name, what their compiled files mention). It does not matter which package it is.
 GPU_INTERFACES = {"CUDA": "libcuda.so", "Vulkan": "libvulkan.so", "OptiX": "libnvoptix.so", "EGL": "libEGL.so"}
 GPU_TIMEOUT_S = 120
+# These come with the driver of NVIDIA and from nowhere else.
+DRIVER_LIBRARIES = ("libcuda.so", "libnvoptix.so", "libnvidia-")
+# How many environment variables are tried for an import that fails.
+MAX_VARIABLES = 12
+# Folders that some packages install by mistake.
+NOT_LIBRARIES = {"tests", "test", "docs", "examples", "example", "scripts", "benchmarks", "tools"}
 
 
 def own_projects(workspace):
@@ -32,6 +41,17 @@ def own_projects(workspace):
         folder = pathlib.Path(unquote(urlparse(url).path)) if url.startswith("file:") else None
         if folder and folder.is_dir() and folder.resolve().is_relative_to(workspace):
             out[dist.metadata["Name"]] = (dist, folder.resolve())
+    return out
+
+
+def git_projects():
+    """top-level module -> the git repository that its project was installed from."""
+    out = {}
+    for dist in importlib.metadata.distributions():
+        origin = json.loads(dist.read_text("direct_url.json") or "{}")
+        if "vcs_info" in origin:
+            files = [file for file in dist.files or [] if len(file.parts) == 2 and file.name == "__init__.py"]
+            out.update({file.parts[0]: origin["url"] for file in files if file.parts[0] not in NOT_LIBRARIES})
     return out
 
 
@@ -101,20 +121,115 @@ def inside_packages(modules):
 
 def libraries():
     """The top-level modules of all installed distributions."""
-    skip = {"tests", "test", "docs", "examples", "example", "scripts", "benchmarks", "tools"}
     names = importlib.metadata.packages_distributions()
-    return {name for name in names if name.isidentifier() and not name.startswith("_") and name not in skip and found(name)}
+    return {name for name in names if name.isidentifier() and not name.startswith("_") and name not in NOT_LIBRARIES and found(name)}
 
 
 def load(module):
-    return error_of(f"import {module}")
+    """None, or why it cannot be imported. A package can count on another one to have loaded a library: such a pair is right."""
+    error = error_of(f"import {module}")
+    library = re.search(r"ImportError: ([\w.+-]+): cannot open shared object file", error or "")
+    for owner in owners_of(library.group(1)) if library else ():
+        if not error_of(f"import {owner}; import {module}"):
+            return None
+    return error
 
 
-def error_of(code):
+def owners_of(library):
+    """The top-level modules of the distributions that bring a library."""
+    with_it = {dist.metadata["Name"] for dist in importlib.metadata.distributions() if any(file.name == library for file in dist.files or [])}
+    return sorted(name for name, owners in importlib.metadata.packages_distributions().items() if with_it & set(owners) and name.isidentifier())
+
+
+def watch(module, out):
+    """Import a module in this process. If that fails, write what it asked for and did not get."""
+    libraries, variables = [], {}
+    standard = os.path.dirname(os.__file__)
+
+    def asked_for_library(event, arguments):
+        if event == "ctypes.dlopen" and isinstance(arguments[0], str):
+            libraries.append(os.path.basename(arguments[0]))
+
+    def find_library(name, real=ctypes.util.find_library):
+        answer = real(name)
+        if answer is None:
+            libraries.append(f"lib{name}.so*")
+        return answer
+
+    def variable(self, key, real=type(os.environ).__getitem__):
+        try:
+            return real(self, key)
+        except KeyError:
+            frame = sys._getframe(1)
+            while frame and os.path.dirname(frame.f_code.co_filename) == standard or frame and frame.f_code.co_filename.startswith("<"):
+                frame = frame.f_back
+            if frame:
+                variables.setdefault(key, (frame.f_code.co_filename, frame.f_lineno))
+            raise
+
+    sys.addaudithook(asked_for_library)
+    ctypes.util.find_library = find_library
+    type(os.environ).__getitem__ = variable
+    try:
+        importlib.import_module(module)
+        return
+    except BaseException as error:
+        text = "".join(traceback.format_exception(type(error), error, error.__traceback__))
+        files = [frame.filename for frame in traceback.extract_tb(error.__traceback__)]
+    # The code that failed is that of the last package in the traceback.
+    tops = [found.group(1) for file in files if (found := re.search(r"site-packages/(\w+)", file))]
+    top = tops[-1] if tops else module.split(".")[0]
+    named = re.findall(r"\blib[\w+-]+(?:\.[\w+-]+)*?\.so(?:\.\d+)*", text)
+    absent = [name for name in dict.fromkeys(named or libraries) if name.startswith("lib") and not name.startswith(DRIVER_LIBRARIES) and is_absent(name)]
+    owner = importlib.metadata.packages_distributions().get(top)
+    mine = {name: f"{file.split('site-packages/')[-1]}:{line}" for name, (file, line) in variables.items() if f"site-packages/{top}/" in file}
+    answer = dict(package=owner[0] if owner else top, version=importlib.metadata.version(owner[0]) if owner else "0", libraries=absent, variables=mine)
+    pathlib.Path(out).write_text(json.dumps(answer))
+
+
+def is_absent(library):
+    """Whether a library is neither on this computer nor in the environment. Its name can end with `*` for any version."""
+    start = library.rstrip("*")
+    if start == library:
+        try:
+            ctypes.CDLL(library)
+            return False
+        except OSError:
+            pass
+    here = [file.name for file in pathlib.Path(sys.prefix, "lib").glob(f"{start}*")]
+    here += [file.name for dist in importlib.metadata.distributions() for file in dist.files or [] if file.name.startswith(start)]
+    return not any(name == start or start != library and name.startswith(start + ".") for name in here)
+
+
+def reasons(module, error):
+    """(missing libraries, data): what `watch` finds out about a failed import, each None if that is not the reason."""
+    if "No module named" in error or not re.search(r"\.so\b|librar|OSError|FileNotFoundError|NotADirectoryError|[Nn]o such file|not exist|not found", error):
+        return None, None
+    with tempfile.TemporaryDirectory() as folder:
+        out = pathlib.Path(folder, "answer.json")
+        try:
+            subprocess.run([sys.executable, __file__, "--watch", module, str(out)], cwd=folder, capture_output=True, timeout=IMPORT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+        except subprocess.TimeoutExpired:
+            pass
+        if not out.exists():
+            return None, None
+        answer = json.loads(out.read_text())
+    if answer["libraries"]:
+        return {name: answer[name] for name in ("package", "version", "libraries")}, None
+    # Those that sound like a folder come first, because each try is a whole import.
+    likely = sorted(answer["variables"].items(), key=lambda item: not re.search("PATH|DIR|ROOT|FOLDER|HOME|DATA", item[0]))
+    for name, place in likely[:MAX_VARIABLES]:
+        with tempfile.TemporaryDirectory() as data:
+            if not error_of(f"import {module}", {name: data}):
+                return None, f"loads once the environment variable {name} names a folder that exists. It is read at {place}"
+    return None, None
+
+
+def error_of(code, variables=None):
     """None, or the last lines of the error."""
     with tempfile.TemporaryDirectory() as empty:
         try:
-            done = subprocess.run([sys.executable, "-X", "faulthandler", "-c", code], cwd=empty, capture_output=True, text=True, timeout=IMPORT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+            done = subprocess.run([sys.executable, "-X", "faulthandler", "-c", code], cwd=empty, env={**os.environ, **(variables or {})}, capture_output=True, text=True, timeout=IMPORT_TIMEOUT_S, stdin=subprocess.DEVNULL)
         except subprocess.TimeoutExpired:
             return f"no end after {IMPORT_TIMEOUT_S}s"
     if done.returncode == 0:
@@ -296,9 +411,18 @@ def main():
     required = {name: at for name, at in required.items() if name not in known}
     missing = {name: at for name, at in sorted(required.items()) if name not in own and not found(name)}
     missing_optional = {name: at for name, at in sorted(optional.items()) if name not in known | set(own) | set(required) and not found(name)}
+    log_text = (workspace / ".retread" / "log" / f"{environment}.txt").read_text()
+    # Code that cannot be installed is not found here. The log names what it imports.
+    for name in re.findall(r"^ +imported as `(\w+)", log_text, re.M):
+        if name not in known and found(name):
+            required.setdefault(name, f"the log of {environment}")
+    # Projects from git are what a person wants to use, like those of the workspace.
+    for name, url in git_projects().items():
+        if found(name):
+            required.setdefault(name, url)
     known_to_retread = reported(workspace, environment)
     told = {name: at for name, at in missing.items() if name in known_to_retread}
-    log = set(re.findall(r"\w+", (workspace / ".retread" / "log" / f"{environment}.txt").read_text()))
+    log = set(re.findall(r"\w+", log_text))
     noted = {name: at for name, at in missing.items() if name not in told and name in log}
     inside = inside_packages(set(missing) - set(told) - set(noted))
     missing = {name: at for name, at in missing.items() if name not in told and name not in noted and name not in inside}
@@ -319,20 +443,39 @@ def main():
     # Cluster nodes have no display, so this says nothing about the environment.
     no_display = {name: error for name, error in errors.items() if "DISPLAY" in error}
     errors = {name: error for name, error in errors.items() if name not in no_display}
-    loadable = (compiled() & (set(to_load) | set(others))) - set(errors) - set(library_errors) - set(own)
+    failed = {**library_errors, **errors}
+    with concurrent.futures.ThreadPoolExecutor(PARALLEL_IMPORTS) as pool:
+        why = dict(zip(failed, pool.map(reasons, failed, failed.values())))
+    # Several modules can fail for the same library. It is needed if something that has to load fails without it, or if nothing of an
+    # installed package loads. One module of many that fails, such as `nvfuser` in torch, is an extra that most people never use.
+    modules_of = {}
+    for name, packages_of_it in importlib.metadata.packages_distributions().items():
+        for package in packages_of_it if name in failed or name in to_load or name in others else ():
+            modules_of.setdefault(package, set()).add(name)
+    unusable = set().union(*(names for names in modules_of.values() if names <= set(failed)))
+    missing_libraries = {}
+    for name, (answer, _) in why.items():
+        if answer:
+            entry = missing_libraries.setdefault(answer["package"], dict(answer, modules=[], needed=False))
+            entry["modules"].append(name)
+            entry["needed"] |= name in errors or name in unusable
+    needs_data = {name: data for name, (_, data) in why.items() if data}
+    errors = {name: error for name, error in errors.items() if name not in needs_data}
+    library_errors = {name: error for name, error in library_errors.items() if name not in needs_data}
+    loadable = (compiled() & (set(to_load) | set(others))) - set(errors) - set(library_errors) - set(needs_data) - set(own)
     tried = longest(set().union(*(orders(package, loadable) for package in own.values())))
     with concurrent.futures.ThreadPoolExecutor(PARALLEL_IMPORTS) as pool:
         wrong = dict(filter(None, pool.map(in_order, tried)))
     here = machine()
     gpu, gpu_failed = on_the_gpu(here["GPUs and their driver"])
-    result = dict(machine=here, gpu=gpu, orders=len(tried), wrong_order=wrong, python=sys.version.split()[0], projects={name: str(folder) for name, (_, folder) in projects.items()}, own=sorted(own), loaded=len(to_load) - len(errors), libraries=len(others) - len(library_errors), missing=missing, load_errors=errors, library_errors=library_errors, reported_by_retread=told, only_in_the_log=noted, there_once_an_app_runs=inside, needs_a_display=no_display, missing_optional=missing_optional, unread=unread)
+    result = dict(machine=here, gpu=gpu, orders=len(tried), wrong_order=wrong, python=sys.version.split()[0], projects={name: str(folder) for name, (_, folder) in projects.items()}, own=sorted(own), loaded=len(to_load) - len(errors), libraries=len(others) - len(library_errors), missing_libraries=list(missing_libraries.values()), needs_data=needs_data, missing=missing, load_errors=errors, library_errors=library_errors, reported_by_retread=told, only_in_the_log=noted, there_once_an_app_runs=inside, needs_a_display=no_display, missing_optional=missing_optional, unread=unread)
     out.write_text(json.dumps(result, indent=1).replace(str(workspace) + os.sep, ""))
     # A check that looked at nothing must not pass.
     if projects and not own or not to_load and not others:
         sys.exit(f"no importable package found in {sorted(projects) or 'the environment'}")
-    print(f"{environment}: {'FAILED' if missing or errors or gpu_failed or wrong else 'works'}, Python {result['python']}, {here['glibc of this Python']}, {'; '.join(here['GPUs and their driver']) or 'no GPU'}")
+    print(f"{environment}: {'FAILED' if missing or errors or gpu_failed or wrong else 'loads'}, Python {result['python']}, {here['glibc of this Python']}, {'; '.join(here['GPUs and their driver']) or 'no GPU'}")
     print(f"  own packages {result['own']}, {result['loaded']} modules load, and {result['libraries']} modules of other libraries, {len(tried)} import orders tried")
-    for title in ("gpu", "missing", "load_errors", "wrong_order", "library_errors", "needs_a_display", "there_once_an_app_runs", "only_in_the_log", "reported_by_retread", "missing_optional"):
+    for title in ("gpu", "missing", "load_errors", "wrong_order", "needs_data", "library_errors", "needs_a_display", "there_once_an_app_runs", "only_in_the_log", "reported_by_retread", "missing_optional"):
         for module, text in result[title].items():
             print(f"  {title} {module}: {text}"[:1200])
     sys.exit(1 if missing or errors or gpu_failed or wrong else 0)
@@ -341,5 +484,7 @@ def main():
 if __name__ == "__main__":
     if sys.argv[1] == "--interface":
         {"CUDA": cuda, "Vulkan": vulkan, "OptiX": optix, "EGL": egl}[sys.argv[2]]()
+    elif sys.argv[1] == "--watch":
+        watch(*sys.argv[2:])
     else:
         main()

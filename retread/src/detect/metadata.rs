@@ -21,11 +21,17 @@ const DYNAMIC: &str = "project.dependencies";
 pub struct Metadata {
     pub name: Option<PackageName>,
     pub requires_python: Option<String>,
+    /// None when no file states it literally.
+    pub version: Option<String>,
+    /// What the build installs for itself. Empty: not stated.
+    pub build_requires: Vec<Requirement>,
     /// None when no file states them literally.
     pub dependencies: Option<Vec<Requirement>>,
     pub extras: BTreeMap<String, Vec<Requirement>>,
     /// Dependencies whose place the project itself states under `[tool.uv.sources]`.
     pub uv_sources: BTreeSet<PackageName>,
+    /// Those whose place is a folder at an absolute path that does not exist, with the path. uv refuses to read such a project.
+    pub elsewhere: BTreeMap<PackageName, String>,
     /// Folders that hold the top-level packages, relative to the source tree. Empty: not stated.
     pub roots: Vec<String>,
     /// Module names that a `package_dir` maps to a folder.
@@ -61,6 +67,10 @@ impl Metadata {
     fn or(mut self, next: Metadata) -> Metadata {
         self.states_build |= next.states_build;
         self.name = self.name.or(next.name);
+        self.version = self.version.or(next.version);
+        if self.build_requires.is_empty() {
+            self.build_requires = next.build_requires;
+        }
         self.requires_python = self.requires_python.or(next.requires_python);
         let use_dependencies = self.dependencies.is_none() && next.dependencies.is_some();
         let use_extras = self.extras.is_empty() && !next.extras.is_empty();
@@ -182,6 +192,13 @@ fn pyproject(files: &Files, dir: &str, file: &str, text: &str) -> Result<Option<
     }
     if let Some(sources) = get(&["tool", "uv", "sources"]).and_then(toml::Value::as_table) {
         out.uv_sources = sources.keys().map(|name| PackageName::new(name)).collect();
+        for (name, source) in sources {
+            let entries = source.as_array().map_or(std::slice::from_ref(source), Vec::as_slice);
+            let mut paths = entries.iter().filter_map(|entry| entry.get("path")?.as_str());
+            if let Some(path) = paths.find(|path| path.starts_with('/') && !std::path::Path::new(path).exists()) {
+                out.elsewhere.insert(PackageName::new(name), path.to_owned());
+            }
+        }
     }
 
     let mut roots: Vec<&str> = strings(get(&["tool", "setuptools", "packages", "find", "where"]));
@@ -201,6 +218,8 @@ fn pyproject(files: &Files, dir: &str, file: &str, text: &str) -> Result<Option<
         roots.extend(packages.iter().map(|p| p.get("from").and_then(toml::Value::as_str).unwrap_or("")));
     }
     out.states_build = get(&["build-system"]).is_some();
+    out.version = get(&["project", "version"]).and_then(toml::Value::as_str).map(str::to_owned);
+    out.build_requires = out.requirements(located(get(&["build-system", "requires"])));
     out.roots = roots.into_iter().filter_map(|root| join(dir, root)).collect();
     Ok(Some(out))
 }
@@ -313,6 +332,7 @@ fn setup_py(_files: &Files, dir: &str, file: &str, text: &str) -> Result<Option<
     let mut out = Metadata::default();
     out.name = keyword("name").and_then(|e| literals.text(e)).map(PackageName::new);
     out.requires_python = keyword("python_requires").and_then(|e| literals.text(e)).map(str::to_owned);
+    out.version = keyword("version").and_then(|e| literals.text(e)).map(str::to_owned);
     let mut texts = Vec::new();
     let hidden = call.arguments.keywords.iter().any(|k| k.arg.is_none());
     let literal = match keyword("install_requires") {
@@ -345,6 +365,10 @@ fn setup_py(_files: &Files, dir: &str, file: &str, text: &str) -> Result<Option<
         out.extras.insert(extra.to_owned(), list);
     }
 
+    let mut extensions = Extensions(Vec::new());
+    extensions.visit_body(body);
+    out.modules.extend(extensions.0.into_iter().filter_map(|name| name.split('.').next()).map(str::to_owned));
+
     let mut roots = Vec::new();
     for (module, folder) in keyword("package_dir").map(|e| literals.items(e)).unwrap_or_default() {
         match literals.text(folder) {
@@ -368,6 +392,23 @@ impl<'a> Visitor<'a> for SetupCall<'a> {
             && matches!(dotted(&call.func).as_deref(), Some("setup" | "setuptools.setup" | "distutils.core.setup" | "skbuild.setup"))
         {
             self.0.get_or_insert(call);
+        }
+        visitor::walk_expr(self, expr);
+    }
+}
+
+/// The names of the compiled modules: `Extension("a.b", ...)`, `CUDAExtension(name="a.b", ...)`.
+struct Extensions<'a>(Vec<&'a str>);
+
+impl<'a> Visitor<'a> for Extensions<'a> {
+    fn visit_expr(&mut self, expr: &'a Expr) {
+        if let Expr::Call(call) = expr
+            && dotted(&call.func).is_some_and(|name| name.ends_with("Extension"))
+        {
+            let name = call.arguments.find_keyword("name").map(|k| &k.value).or(call.arguments.args.first());
+            if let Some(Expr::StringLiteral(name)) = name {
+                self.0.push(name.value.to_str());
+            }
         }
         visitor::walk_expr(self, expr);
     }

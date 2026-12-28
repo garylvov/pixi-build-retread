@@ -1,0 +1,178 @@
+What retread read and decided for the environment holosoma. Generated, do not edit.
+
+CODE THAT WAS READ (3)
+  project holosoma
+      244 Python files, which provide holosoma
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma
+  project holosoma-inference
+      76 Python files, which provide holosoma_inference
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference
+  project holosoma-retargeting
+      28 Python files, which provide holosoma_retargeting
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_retargeting
+
+LISTED IN pixi.retread.toml, always wins (6)
+  holosoma 0.0.1
+      PyPI, any version
+      pixi.retread.toml:73
+  holosoma-inference 0.1.0
+      PyPI, any version
+      pixi.retread.toml:74
+  holosoma-retargeting 0.1.0
+      PyPI, any version
+      pixi.retread.toml:75
+  numpy 1.26.4
+      PyPI, ==1.26.4
+      pixi.retread.toml:72
+  python
+      conda, 3.11.*
+      pixi.retread.toml:38
+  torch 2.10.0+cu128
+      PyPI, ==2.10.0
+      pixi.retread.toml:71
+
+ADDED, because the code or a requirements file needs it (10)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  mujoco-warp 0.0.2
+      imported as `mujoco_warp`
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/mujoco/backends/warp_backend.py:184
+  pin 2.7.0
+      imported as `pinocchio`
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/policies/wbt_utils.py:6
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  prettytable 3.19.0
+      imported as `prettytable`
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/prim_utils.py:151
+  pyzmq 27.3.0
+      imported as `zmq`
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/utils/clock.py:11
+  torch from https://download.pytorch.org/whl/cu128 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  typing-extensions 4.16.0
+      imported as `typing_extensions`
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/config_types/experiment.py:11
+
+TAKEN FROM CONDA, because PyPI has only its source (1)
+  evdev 2.0.0
+      as the conda package evdev
+
+LIMITS OF PACKAGES THAT WERE DROPPED, because they contradict something else (1)
+  numpy
+      holosoma-retargeting 0.1.0 asks for ==2.3.5, and 1.26.4 is used
+      pixi.retread.toml line 72: numpy ==1.26.4
+
+IMPORTED, but no package provides it: needs your decision (18)
+  booster_robotics_sdk
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/booster/booster_sdk2py_bridge.py:2
+  booster_robotics_sdk
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/policies/base.py:109
+  carb
+      it is imported, but no package of the environment provides it
+      to fix it, write the one you want of isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/isaacsim.py:873
+  far_msgs
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/ros2/ros2_bridge.py:6
+  geometry_msgs
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/ros2/ros2_bridge.py:7
+  geometry_msgs
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/inputs/impl/ros2.py:65
+  human_body_prior
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_retargeting/holosoma_retargeting/data_utils/prep_amass_smplx_for_rt.py:10
+  isaaclab
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/agents/callbacks/payload.py:144
+  isaacsim.core
+      it is imported, but no package of the environment provides it. This source has src/holosoma/holosoma/simulator/isaacsim/isaacsim.py too, so it can also be that one
+      to fix it, write the one you want of isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/spawners/from_files.py:53
+  isaacsim.util
+      it is imported, but no package of the environment provides it. This source has src/holosoma/holosoma/simulator/isaacsim/isaacsim.py too, so it can also be that one
+      to fix it, write the one you want of isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/isaacsim.py:484
+  lafan1
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_retargeting/holosoma_retargeting/data_utils/extract_global_positions.py:11
+  omni
+      it is imported, but no package of the environment provides it
+      to fix it, write the one you want of isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/isaaclab_viewpoint_camera_controller.py:14
+  pxr
+      it is imported, but no package of the environment provides it
+      to fix it, write the one you want of usd-core, isaacsim, isaacsim-kernel under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacsim/isaaclab_viewpoint_camera_controller.py:191
+  rclpy
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/ros2/ros2_bridge.py:5
+  rclpy
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/inputs/impl/ros2.py:35
+  std_msgs
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/ros2/ros2_bridge.py:9
+  std_msgs
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/inputs/impl/ros2.py:66
+  unitree_interface
+      it is imported, but no package of the environment provides it. This source has src/holosoma_inference/holosoma_inference/sdk/unitree/unitree_interface.py too, so it can also be that one
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/bridge/unitree/unitree_sdk2py_bridge.py:2
+
+IMPORTED, and a file of the same source: nothing to install (4)
+  isaacgym
+      it is src/holosoma/holosoma/simulator/isaacgym/isaacgym.py
+      imported at https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/holosoma/simulator/isaacgym/isaacgym.py:9
+  mujoco_utils
+      it is src/holosoma_retargeting/holosoma_retargeting/src/mujoco_utils.py
+      imported at https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_retargeting/holosoma_retargeting/src/interaction_mesh_retargeter.py:26
+  utils
+      it is src/holosoma_retargeting/holosoma_retargeting/src/utils.py
+      imported at https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_retargeting/holosoma_retargeting/src/interaction_mesh_retargeter.py:29
+  viser_utils
+      it is src/holosoma_retargeting/holosoma_retargeting/src/viser_utils.py
+      imported at https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_retargeting/holosoma_retargeting/src/interaction_mesh_retargeter.py:37
+
+SEEN AND NOT ADDED (6)
+  extra `booster`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/setup.py:22
+  extra `booster`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/setup.py:45
+  extra `unitree`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma/setup.py:22
+  extra `unitree`
+      it is not a literal list, so only the build knows all of it
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/setup.py:45
+  requirements of open3d 0.19.0 for other platforms
+      its files differ in what they ask for; those of the file that is installed here are used
+      https://pypi.org/project/open3d/0.19.0/
+  unitree_interface
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/amazon-far/holosoma.git@c5c836c68f423ac4565f57801ff4ff47ea56e5ac/src/holosoma_inference/holosoma_inference/sdk/unitree/unitree_interface.py:22
+
+267 packages in total, all in ../lock/holosoma.toml.

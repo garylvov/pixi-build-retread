@@ -1,0 +1,246 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+CODE THAT WAS READ (4)
+  project bddl
+      43 Python files, which provide bddl
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3
+  project joylo
+      25 Python files, which provide gello
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/joylo
+  project nvidia-curobo
+      194 Python files, which provide curobo
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/
+  project omnigibson
+      400 Python files, which provide omnigibson
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson
+
+LISTED IN pixi.retread.toml, always wins (6)
+  isaacsim 6.2.0.0
+      PyPI, ==6.2.0.0
+      pixi.retread.toml:15
+  joylo 3.9.3
+      PyPI, any version
+      pixi.retread.toml:14
+  newton 1.9.0
+      PyPI, ==1.9.0
+      pixi.retread.toml:18
+  omnigibson 3.9.3
+      PyPI, any version
+      pixi.retread.toml:13
+  python
+      conda, 3.12.*
+      pixi.retread.toml:10
+  torch 2.7.0+cu128
+      PyPI, ==2.7.0
+      pixi.retread.toml:16
+
+ADDED, because the code or a requirements file needs it (26)
+  activation CUDA_HOME=$CONDA_PREFIX
+      the build of torch extensions looks for nvcc there
+  av 15.1.0
+      imported as `av`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/eval/utils/obs_utils.py:1
+  bddl 3.7.0
+      required by omnigibson and part of the same source
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/setup.py:38
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  coacd 1.0.7
+      imported as `coacd`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/utils/coacd_runner.py:6
+  cuda-nvcc_linux-64 12.8.*
+      the CUDA version of the chosen torch, for the projects that are compiled against it
+  ffmpeg >=4,<8
+      torchcodec loads the shared libraries of FFmpeg, which its wheels do not contain; every release so far works with 4 to 7
+  gxx_linux-64 12.*
+      GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both
+  libhidapi
+      hid loads libhidapi-hidraw.so and does not bring it; `retread test` found it in this conda package
+      .retread/libraries.json
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  nvidia-curobo 0
+      omnigibson asks for it, and its build needs packages of the environment
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/setup.py:82
+  packaging 25.0
+      imported as `packaging`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/physics_backends/newton_backend.py:6
+  pandas 2.3.3
+      imported as `pandas`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/eval/utils/score_utils.py:62
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  psutil 5.9.8
+      imported as `psutil`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/utils/profiling_utils.py:5
+  pyarrow 27.0.0
+      imported as `pyarrow`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/scripts/learning/update_lerobot_base_qvel.py:36
+  pyzmq 27.3.0
+      imported as `zmq`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/joylo/gello/utils/zmq_utils.py:4
+  requests 2.32.3
+      imported as `requests`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/eval/utils/network_utils.py:11
+  setuptools <82
+      setuptools 82 removed pkg_resources, which build scripts import
+  setuptools-scm 10.2.1
+      the build of nvidia-curobo needs it
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/setup.py
+  six 1.17.0
+      imported as `six`
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/utils/urdfpy_utils.py:13
+  torch from https://download.pytorch.org/whl/cu128 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchaudio from https://download.pytorch.org/whl/cu128 ==2.7.0
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
+  torchvision from https://download.pytorch.org/whl/cu128 ==0.22.0
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
+  wheel 0.48.0
+      the build of nvidia-curobo needs it
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/setup.py
+
+COMPILED when it is installed, because its build imports packages of the environment (1)
+  nvidia-curobo
+      its build imports torch
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/setup.py
+
+LIMITS OF PACKAGES THAT WERE DROPPED, because they contradict something else (11)
+  cryptography
+      isaacsim-core 6.2.0.0 asks for ==50.0.1, and 46.0.0 is used
+  mujoco
+      isaacsim-core 6.2.0.0 asks for ==3.12.0, and 4.1.0 is used
+      mujoco 3.12.0 overwrites files of mujoco-core 4.1.0
+      tried without cryptography==50.0.1 and mujoco>=3.12.0,<3.13 and mujoco-warp==3.12.0 and newton==1.6.1 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and warp-lang==1.12.0 and websockets>=12.0,<15: no solution
+  mujoco
+      mujoco-usd-converter 0.6.1 asks for >=3.12.0,<3.13, and 4.1.0 is used
+      mujoco 3.12.0 overwrites files of mujoco-core 4.1.0
+      tried without cryptography==50.0.1 and mujoco==3.12.0 and mujoco-warp==3.12.0 and newton==1.6.1 and numpy==2.3.1 and torch==2.11.0 and torchaudio==2.11.0 and torchvision==0.26.0 and warp-lang==1.12.0 and websockets>=12.0,<15: no solution
+  mujoco-warp
+      isaacsim-core 6.2.0.0 asks for ==3.12.0, and 4.1.0 is used
+  newton
+      isaacsim-core 6.2.0.0 asks for ==1.6.1, and 1.9.0 is used
+      pixi.retread.toml line 18: newton ==1.9.0
+  numpy
+      isaacsim-kernel 6.2.0.0 asks for ==2.3.1, and 2.2.6 is used
+  torch
+      isaacsim-core 6.2.0.0 asks for ==2.11.0, and 2.7.0+cu128 is used
+      pixi.retread.toml line 16: torch ==2.7.0
+  torchaudio
+      isaacsim-core 6.2.0.0 asks for ==2.11.0, and 2.7.0+cu128 is used
+      facts.toml: torchaudio ==2.7.0
+  torchvision
+      isaacsim-core 6.2.0.0 asks for ==0.26.0, and 0.22.0+cu128 is used
+      facts.toml: torchvision ==0.22.0
+  warp-lang
+      omnigibson 3.9.3 asks for ==1.12.0, and 1.20.1 is used
+  websockets
+      isaacsim-kernel 6.2.0.0 asks for >=12.0,<15, and 17.4 is used
+
+FOUND ONLY ON AN INDEX THAT A DEPENDENCY NAMES (1)
+  torchcodec 0.5
+      https://download.pytorch.org/whl/cpu
+
+LEFT OUT, because it cannot be installed (2)
+  opencv-python-headless
+      it and opencv-python are variants of one release with the same files, and opencv-python stays because it has all code of the other one
+      on linux-64
+      asked for by lerobot
+  opencv-python-headless-noffmpeg
+      it and opencv-python are variants with the same files, so opencv-python stands in for it; opencv-python has no release that fits ==4.14.0.94rc3
+      on linux-64
+      asked for by isaacsim-core
+
+IMPORTED, but no package provides it: needs your decision (3)
+  ompl
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/utils/motion_planning_utils.py:41
+  pyrender
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/utils/urdfpy_utils.py:3347
+  tm_submap_params
+      it is imported, but no package of the environment provides it. This source has bddl3/bddl/data_generation/tm_submap_params.py too, so it can also be that one
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/bddl/generated_data/transition_map/analysis.py:4
+
+IMPORTED, and a file of the same source: nothing to install (4)
+  constants
+      it is OmniGibson/scripts/sampling/constants.py
+      imported at https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/scripts/sampling/autogenerate_task_custom_list_template.py:11
+  floor_plan_visualization
+      it is OmniGibson/scripts/sampling/floor_plan_visualization.py
+      imported at https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/scripts/sampling/autogenerate_task_custom_list_template.py:12
+  postprocess_sampled_task
+      it is OmniGibson/scripts/sampling/postprocess_sampled_task.py
+      imported at https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/scripts/sampling/sample_b1k_tasks.py:25
+  utils
+      it is OmniGibson/scripts/sampling/utils.py
+      imported at https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/scripts/sampling/multiply_b1k_tasks.py:8
+
+SEEN AND NOT ADDED (20)
+  cached_property
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/bddl/knowledge_base/models.py:14
+  comparison of installed files
+      the index does not serve the list of files of isaacsim-extscache-kit
+      linux-64
+  flask
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/scripts/sampling/challenge_instance_qc_gui.py:1235
+  imports in OmniGibson/omnigibson/examples
+      this is not part of the installed project; add to pixi.retread.toml what you need of stable_baselines3, telemoma
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/examples
+  imports in OmniGibson/tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of _lib, cases, physics_utils, psutil, pytest_rerunfailures, telemoma, utils
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/tests
+  imports in bddl3/docs
+      this is not part of the installed project; add to pixi.retread.toml what you need of recommonmark, sphinx_rtd_theme
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/docs
+  imports in bddl3/notebooks/Scene Statistics.ipynb
+      this is not part of the installed project; add to pixi.retread.toml what you need of ipysankeywidget
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/notebooks/Scene Statistics.ipynb
+  imports in bddl3/notebooks/Task Statistics.ipynb
+      this is not part of the installed project; add to pixi.retread.toml what you need of kaleido, openai, plotly
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/notebooks/Task Statistics.ipynb
+  imports in benchmark
+      this is not part of the installed project; add to pixi.retread.toml what you need of geometrout, metrics, nvblox_torch, robometrics, tabulate
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/benchmark
+  imports in examples
+      this is not part of the installed project; add to pixi.retread.toml what you need of helper, mesh_dataset, nvblox_torch, pyrender
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/examples
+  imports in tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of nvblox_torch
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/tests
+  nvblox_torch
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/src/curobo/geom/sdf/world_blox.py:29
+  other requirements files
+      only requirements.txt is used in full, and what the code imports from bddl3/requirements-dev.txt; add to pixi.retread.toml what else you need
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/requirements-dev.txt
+  requirements of isaacsim-robot 6.2.0.0 for other platforms
+      its files differ in what they ask for; those of the file that is installed here are used
+      https://pypi.nvidia.com/isaacsim-robot/
+  robometrics
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/src/curobo/util/metrics.py:21
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/docs/conf.py:37
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/bddl3/docs/conf.py:38
+  telemoma
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/utils/teleop_utils.py:20
+  torch_cluster
+      it is an optional import; add its package to pixi.retread.toml if you need it
+      https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e898572319d23/OmniGibson/omnigibson/eval/utils/obs_utils.py:16
+  trajectory_smoothing
+      it belongs to the extra `smooth`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca614414/src/curobo/util/trajectory.py:266
+
+306 packages in total, all in ../lock/default.toml.

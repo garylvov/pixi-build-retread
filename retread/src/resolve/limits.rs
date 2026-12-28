@@ -292,7 +292,7 @@ pub(super) fn from_conda(spec: &str) -> Option<VersionSpecifiers> {
 }
 
 /// The one Python minor release a conda `python` spec allows.
-pub(super) fn python_minor(spec: &str) -> Option<(u64, u64)> {
+pub fn python_minor(spec: &str) -> Option<(u64, u64)> {
     let limits: Vec<_> = from_conda(spec)?.iter().cloned().collect();
     let mut found = (0..100).filter(|minor| {
         let mut all = limits.clone();

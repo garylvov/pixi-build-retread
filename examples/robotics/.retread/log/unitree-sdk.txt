@@ -1,0 +1,45 @@
+What retread read and decided for the environment unitree-sdk. Generated, do not edit.
+
+CODE THAT WAS READ (1)
+  project unitree-sdk2py
+      248 Python files, which provide unitree_sdk2py
+      https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/
+
+LISTED IN pixi.retread.toml, always wins (3)
+  cyclonedds
+      conda, ==0.10.5
+      pixi.retread.toml:99
+  python
+      conda, 3.11.*
+      pixi.retread.toml:38
+  unitree-sdk2py 1.0.1
+      PyPI, any version
+      pixi.retread.toml:101
+
+ADDED, because the code or a requirements file needs it (6)
+  activation CYCLONEDDS_HOME=$CONDA_PREFIX
+      the Python binding finds the CycloneDDS C library through it
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  pygame 2.6.1
+      imported as `pygame`
+      https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/unitree_sdk2py/utils/joystick.py:5
+
+SEEN AND NOT ADDED (3)
+  imports in example
+      this is not part of the installed project; add to pixi.retread.toml what you need of unitree_legged_const, user_data, wav
+      https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/example
+  imports in unitree_sdk2py/test
+      this is not part of the installed project; add to pixi.retread.toml what you need of helloworld, test_api, unitree_go2_const
+      https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87ae33f3401bebf1c49f527dff4abd/unitree_sdk2py/test
+  the test build of cyclonedds 0.10.2
+      it failed, and it stays because pixi.retread.toml names it or conda has a package for it: error: Failed to build `cyclonedds==0.10.2` cause: The build backend returned an error cause: Call to `setuptools.build_meta.get_requires_for_build_wheel` failed (exit status: 1) [stdout] Could not locate cyclonedds. Try to set CYCLONEDDS_HOME or CMAKE_PREFIX_PATH [stderr] <path> FutureWarning: The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command. warn( hint: Build failures usually indicate a problem with the package or the build environment
+      https://pypi.org/project/cyclonedds/0.10.2/
+
+12 packages in total, all in ../lock/unitree-sdk.toml.

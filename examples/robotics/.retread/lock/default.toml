@@ -1,0 +1,47 @@
+# Written by retread. Do not edit; commit this file.
+schema = 16
+environment = "default"
+input_key = "28d333343cc5c4a1b9c2f2b015fb0a6c773dc10fffccad2ece1102760d96588a"
+uv_version = "0.14.0"
+
+[additions]
+pypi = []
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[resolution]
+stand_in = []
+packages = []
+overrides = []
+conda_constraints = []
+conda = []
+decisions = []
+solves = 0

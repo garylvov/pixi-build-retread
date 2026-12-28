@@ -1,0 +1,110 @@
+[
+  {
+    "code": "build-failed",
+    "severity": "warning",
+    "environment": "default",
+    "package": "server",
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "pixi.retread.toml",
+      "line": 16
+    },
+    "message": "`server` is not installed, only its dependencies: its tool.uv.sources names a folder that is not here: /home/hongchix/codes/M2T2/pointnet2_ops",
+    "why": [],
+    "fix": "run its code from its own folder; to have `server` installed, its pyproject.toml needs a [build-system] and sources that work on this computer",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/m2t2/m2t2_agent.py",
+      "line": 19
+    },
+    "message": "`yarr`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_level_type_aug_render.py",
+      "line": 24
+    },
+    "message": "`bpy`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_level_type_aug_render.py",
+      "line": 25
+    },
+    "message": "`mathutils`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/renderer/opengl/opengl_utils.py",
+      "line": 28
+    },
+    "message": "`pycuda`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/scripts/parse_tutorials.py",
+      "line": 14
+    },
+    "message": "`nbconvert`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  }
+]

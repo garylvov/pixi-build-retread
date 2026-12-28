@@ -1,0 +1,197 @@
+What retread read and decided for the environment default. Generated, do not edit.
+
+CODE THAT WAS READ (2)
+  project dllogger
+      4 Python files, which provide dllogger
+      https://github.com/NVIDIA/dllogger.git@0478734ff7be75adde8d160e04872664d1c62e5f/
+  project openfold
+      136 Python files, which provide attn_core_inplace_cuda, openfold, scripts; environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/
+
+LISTED IN pixi.retread.toml, always wins (6)
+  hhsuite
+      conda, *
+      pixi.retread.toml:13
+  hmmer
+      conda, *
+      pixi.retread.toml:12
+  kalign2
+      conda, *
+      pixi.retread.toml:14
+  openfold 2.2.0
+      PyPI, any version
+      pixi.retread.toml:17
+  python
+      conda, 3.11.*
+      pixi.retread.toml:10
+  torch 2.7.0+cu128
+      PyPI, ==2.7.0
+      pixi.retread.toml:18
+
+ADDED, because the code or a requirements file needs it (38)
+  absl-py 2.5.1
+      imported as `absl`
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/openfold/data/tools/hmmbuild.py:21
+  activation CUDA_HOME=$CONDA_PREFIX
+      the build of torch extensions looks for nvcc there
+  aria2
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:28
+  awscli 1.46.3
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:26
+  biopython 1.89
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:16
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  cuda
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:8
+  cuda-nvcc_linux-64 12.8.*
+      the CUDA version of the chosen torch, for the projects that are compiled against it
+  deepspeed 0.14.5
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:37
+  dllogger 1.1.0
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:39
+  dm-tree 0.1.10
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:38
+  flash-attn 2.8.3+pt2.7.0cu128
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:40
+  flash-attn from https://miropsota.github.io/torch_packages_builder ==2.8.3+pt2.7.0cu128
+      it publishes no files on PyPI that fit one torch and CUDA version; these are built for each; this is the one for torch 2.7.0, cu128 and Python 3.11
+  gcc
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:9
+  git
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:30
+  gxx_linux-64 12.*
+      GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both
+  jax 0.10.2
+      imported as `jax`
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/experiments/test_templates_openfold.py:21
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  mkl
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:29
+  ml-collections 1.1.0
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:27
+  modelcif 0.7
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:25
+  numpy 2.4.6
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:17
+  openmm 8.6.1
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:13
+  pandas 3.1.2
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:18
+  pdbfixer 1.12.0
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:14
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  pytorch-lightning 2.6.6
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:15
+  pyyaml 6.0.5
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:19
+  requests 2.34.2
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:20
+  scipy 1.17.1
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:21
+  setuptools
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:11
+  setuptools <82
+      setuptools 82 removed pkg_resources, which build scripts import
+  torch from https://download.pytorch.org/whl/cu128 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  tqdm 4.70.2
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:22
+  typing-extensions
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:23
+  wandb 0.32.0
+      listed in environment.yml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:24
+  wheel 0.48.0
+      the build of openfold needs it
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/setup.py
+
+COMPILED when it is installed, because its build imports packages of the environment (1)
+  openfold
+      its build imports torch
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/setup.py
+
+LIMITS OF PACKAGES THAT WERE DROPPED, because they contradict something else (2)
+  dm-tree
+      detection (https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml line 38) asks for ==0.1.6, and 0.1.10 is used
+      dm-tree 0.1.6 has only source, and it does not build
+  setuptools
+      detection (https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml line 11) asks for ==59.5.0.*, and 81.0.0 is used
+      conda, as pixi selects it: setuptools ==81.0.0
+      tried without dm-tree==0.1.6: no solution
+
+IMPORTED, but no package provides it: needs your decision (4)
+  alphafold
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/scripts/generate_alphafold_feature_dict.py:5
+  cuequivariance_ops_torch
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/openfold/model/primitives.py:39
+  polygraphy
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/openfold/utils/tensorrt_lazy_compiler.py:31
+  tensorrt
+      it is imported, but no package of the environment provides it
+      to fix it, write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/openfold/utils/tensorrt_lazy_compiler.py:29
+
+IMPORTED, and a file of the same source: nothing to install (1)
+  utils
+      it is scripts/utils.py
+      imported at https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/scripts/precompute_alignments.py:17
+
+SEEN AND NOT ADDED (7)
+  comparison of installed files
+      the index does not serve the list of files of flash-attn
+      linux-64
+  cuequivariance_torch
+      it belongs to the extra `cuequivariance`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/openfold/model/primitives.py:42
+  imports in tests
+      this is not part of the installed project; add to pixi.retread.toml what you need of alphafold, haiku, jax
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/tests
+  notebooks/OpenFold.ipynb
+      the file cannot be parsed, so its imports are not known: Unexpected indentation
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/notebooks/OpenFold.ipynb
+  python =3.10
+      pixi.retread.toml states the Python version
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:10
+  pytorch-cuda =12.4
+      the packages of PyPI bring CUDA themselves
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/environment.yml:35
+  sys.path
+      the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name
+      https://github.com/aqlaboratory/openfold@be2ec1841f16c966c65ae0e7599ebbadc725757d/experiments/test_templates_openfold.py:54
+
+99 packages in total, all in ../lock/default.toml.

@@ -3,7 +3,7 @@ use super::*;
 use crate::types::CondaRequirement;
 
 fn at(line: usize) -> Location {
-    Location { file: "pixi.toml".into(), line: Some(line) }
+    Location { file: "pixi.retread.toml".into(), line: Some(line) }
 }
 
 fn path(name: &str, dir: &str) -> Requirement {
@@ -53,9 +53,38 @@ fn run_in(root: PathBuf, pypi: Vec<Requirement>, conda: &[(&str, &str)]) -> Resu
         extra_indexes: vec![],
         activation: Default::default(),
     };
-    let ws = Workspace { manifest: root.join("pixi.toml"), root, environments: vec![] };
+    let ws = Workspace { manifest: root.join("pixi.retread.toml"), root, environments: vec![] };
     let cache = tempfile::tempdir().unwrap();
-    detect_with(&ws, &env, &Store::at(cache.path()), &|folder, _| Ok(folder.ends_with("unbuildable").then(|| "two packages".into())))
+    let conda_names = |name: &str| {
+        Ok(match name {
+            "cmake" => Some(vec![]),
+            "hmmer" => None,
+            "pytorch" => Some(vec![PackageName::new("torch")]),
+            name => Some(vec![PackageName::new(name)]),
+        })
+    };
+    let build = |folder: &Path, _: &str| Ok(folder.ends_with("unbuildable").then(|| "two packages".into()));
+    detect_with(&ws, &env, &Store::at(cache.path()), &build, &conda_names, &[])
+}
+
+/// Seen with mmdetection3d, which needs mmcv below 2.2, and only 2.2.0 has builds for new versions of torch.
+#[test]
+fn the_newest_allowed_release_is_compiled() {
+    let wanted = |specifier: &str| Requirement {
+        name: PackageName::new("mmcv"),
+        extras: vec![],
+        specifier: specifier.into(),
+        marker: None,
+        source: Source::Git { url: "https://x.org/mmcv.git".into(), rev: None, subdirectory: None },
+        at: Location { file: "requirements/mminstall.txt".into(), line: Some(1) },
+    };
+    let tags = ["v2.0.0rc4", "v2.1.0", "v2.2.0", "v2.3.0rc1", "nightly"].map(str::to_owned);
+    let chosen = |specifier: &str| Release::choose(&wanted(specifier), &tags).map(|release| (release.version, release.requirement.source));
+    let (version, source) = chosen(">=2.0.0rc4,<2.2.0").unwrap();
+    assert_eq!(version, "2.1.0");
+    assert!(matches!(source, Source::Git { rev: Some(rev), .. } if rev == "v2.1.0"));
+    assert_eq!(chosen("").unwrap().0, "2.2.0", "a finished release goes first");
+    assert!(chosen(">=3").is_err());
 }
 
 /// Seen with FlashSAC, which is run from its folder.
@@ -71,6 +100,96 @@ fn a_project_without_a_build_system_that_does_not_build_is_not_installed() {
         let found = run_in(dir.path().into(), vec![path("flash", folder.to_str().unwrap())], &[PYTHON]).unwrap();
         assert_eq!(found.not_installed.len(), expected, "{}", folder.display());
     }
+}
+
+/// Seen with mmdetection3d, whose requirements/mminstall.txt no other file includes.
+#[test]
+fn an_import_takes_its_package_from_a_requirements_file_that_nothing_includes() {
+    let dir = tempfile::tempdir().unwrap();
+    for (name, text) in [
+        ("det/pyproject.toml", "[project]\nname = \"det\"\nversion = \"1\"\ndependencies = []\n"),
+        ("det/det/__init__.py", "import mmcv\nimport nowhere\n"),
+        ("det/requirements/mminstall.txt", "mmcv>=2.0.0rc4,<2.2.0\nmmdet>=3\n"),
+    ] {
+        let file = dir.path().join(name);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, text).unwrap();
+    }
+    let found = run_in(dir.path().into(), vec![path("det", "det")], &[PYTHON]).unwrap();
+    assert_eq!(added(&found), [("mmcv", ">=2.0.0rc4, <2.2.0")], "mmdet is not imported");
+    assert!(skipped(&found, "nowhere").is_some());
+}
+
+/// Seen with gaussian-splatting: no project files, an environment.yml, and projects in subfolders.
+#[test]
+fn a_folder_without_a_project_gets_what_its_environment_file_and_its_code_need() {
+    let dir = tempfile::tempdir().unwrap();
+    let environment = "dependencies:\n  - python=3.7\n  - pytorch=1.12.1\n  - cmake\n  - hmmer\n  - pip:\n    - ext/knn\n    - joblib\n";
+    for (name, text) in [
+        ("splat/.git", "gitdir: elsewhere\n"),
+        ("splat/environment.yml", environment),
+        ("splat/train.py", "import torch, scene, plyfile\n"),
+        ("splat/scene/__init__.py", ""),
+        ("splat/ext/knn/pyproject.toml", "[project]\nname = \"knn\"\nversion = \"1\"\n"),
+        ("export/.git", "gitdir: elsewhere\n"),
+        ("export/environment.yaml", "dependencies:\n  - zlib=1.2.13=h1_4\n  - plyfile=1.0=py_0\n"),
+        ("export/run.py", "import plyfile\n"),
+    ] {
+        let file = dir.path().join(name);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, text).unwrap();
+    }
+    let found = run_in(dir.path().into(), vec![path("splat", "splat")], &[PYTHON]).unwrap();
+    assert_eq!(found.code_only, [PackageName::new("splat")]);
+    let limits: BTreeMap<&str, &str> = added(&found).into_iter().collect();
+    assert_eq!(limits["torch"], "==1.12.1.*");
+    assert!(limits.contains_key("joblib") && limits.contains_key("knn"), "{limits:?}");
+    assert_eq!(found.conda.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), ["cmake"]);
+    assert!(found.decisions.iter().any(|d| matches!(d, Decision::Unavailable { package, .. } if package == "hmmer")));
+
+    let found = run_in(dir.path().into(), vec![path("export", "export")], &[PYTHON]).unwrap();
+    assert_eq!(added(&found), [("plyfile", "")]);
+    assert!(found.conda.is_empty());
+    let preferred: Vec<(&str, &str)> = found.preferred.iter().map(|p| (p.name.as_str(), p.version.as_str())).collect();
+    assert_eq!(preferred, [("plyfile", "1.0"), ("zlib", "1.2.13")]);
+}
+
+/// Seen with the submodules of gaussian-splatting, and with nvdiffrast, which guards the import.
+#[test]
+fn a_build_that_imports_torch_is_left_to_the_installation() {
+    let cuda = "from setuptools import setup\nfrom torch.utils.cpp_extension import CUDAExtension\nsetup(name='knn', version='1.5', ext_modules=[CUDAExtension('a', [])])\n";
+    let guarded = "import setuptools\ntry:\n    from torch.utils.cpp_extension import CppExtension\nexcept ImportError:\n    exit(1)\nsetuptools.setup(name='knn')\n";
+    // Seen with mmcv.
+    let computed = "import os\nfrom setuptools import setup\ntry:\n    import torch\nexcept ModuleNotFoundError:\n    pass\nflags = 'nvcc'\nsetup(name='knn' if os.getenv('OPS') else 'knn-lite')\n";
+    // Seen with curobo: uv would compile it with the newest torch.
+    let own_torch = "[build-system]\nrequires = ['setuptools', 'torch']\n[project]\nname = 'knn'\nversion = '1'\n";
+    for (setup, pyproject, expected) in [(cuda, "", ("1.5", true)), (guarded, "", ("0", false)), (computed, "", ("0", true)), (cuda, own_torch, ("1", true))] {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::create_dir(dir.path().join("knn")).unwrap();
+        std::fs::write(dir.path().join("knn/setup.py"), setup).unwrap();
+        if !pyproject.is_empty() {
+            std::fs::write(dir.path().join("knn/pyproject.toml"), pyproject).unwrap();
+        }
+        let found = run_in(dir.path().into(), vec![path("knn", "knn")], &[PYTHON]).unwrap();
+        let compiled: Vec<(&str, bool)> = found.compiled.iter().map(|c| (c.version.as_str(), c.cuda)).collect();
+        assert_eq!(compiled, [expected]);
+        assert!(added(&found).iter().any(|(name, _)| *name == "torch"));
+    }
+}
+
+/// Seen with mycuda of FoundationPose.
+#[test]
+fn a_build_for_an_older_system_is_told_where_things_are() {
+    let setup = "from setuptools import setup\nfrom torch.utils.cpp_extension import CUDAExtension\nflags = ['-O3', '-std=c++14']\n\
+                 setup(name='common', ext_modules=[CUDAExtension('common', [])], include_dirs=['/usr/local/include/eigen3', '/usr/include/eigen3/'])\n";
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::create_dir(dir.path().join("common")).unwrap();
+    std::fs::write(dir.path().join("common/setup.py"), setup).unwrap();
+    let found = run_in(dir.path().into(), vec![path("common", "common")], &[PYTHON]).unwrap();
+    assert_eq!(found.compiled[0].headers, ["eigen3"]);
+    assert!(found.compiled[0].newer_standard);
+    assert!(skipped(&found, "-std=c++14 of common").is_some());
+    assert!(found.compiled[0].optional.is_empty(), "pixi.retread.toml names it");
 }
 
 fn added(additions: &Additions) -> Vec<(&str, &str)> {
@@ -103,7 +222,7 @@ fn a_project_gets_its_undeclared_packages() {
 fn what_is_not_added_is_reported() {
     let found = run(vec![path("robot", "robot")], &[PYTHON]).unwrap();
     let (_, at) = skipped(&found, "mystery").unwrap();
-    assert!(found.decisions.iter().any(|d| matches!(d, Decision::Missing { module, fix, .. } if module == "mystery" && fix.contains("pixi.toml"))));
+    assert!(found.decisions.iter().any(|d| matches!(d, Decision::Missing { module, fix, .. } if module == "mystery" && fix.contains("pixi.retread.toml"))));
     assert_eq!((at.file.as_str(), at.line), ("robot/robot/__init__.py", Some(7)));
     assert!(skipped(&found, "rich").unwrap().0.contains("optional"));
     assert!(skipped(&found, "imports in tests").unwrap().0.contains("hypothesis"));

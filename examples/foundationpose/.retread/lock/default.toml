@@ -1,0 +1,1803 @@
+# Written by retread. Do not edit; commit this file.
+schema = 16
+environment = "default"
+input_key = "b71b7bda747fbabfcf979eb5b2a97ae16c63536756aea8359d5b91b7a8fcdf4c"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = ["foundationpose"]
+
+[[additions.conda]]
+name = "cmake"
+spec = "*"
+
+[additions.conda.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 12
+
+[[additions.conda]]
+name = "ninja"
+spec = "*"
+
+[additions.conda.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 13
+
+[[additions.conda]]
+name = "eigen"
+spec = "*"
+
+[additions.conda.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 14
+
+[[additions.conda]]
+name = "boost-cpp"
+spec = "*"
+
+[additions.conda.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 15
+
+[[additions.conda]]
+name = "cxx-compiler"
+spec = "*"
+
+[additions.conda.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 17
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "setuptools"
+spec = "<82"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "gxx_linux-64"
+spec = "12.*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "cuda-nvcc_linux-64"
+spec = "12.8.*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "common"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/FoundationPose"
+rev = "a1b694b83e633c2cb6115b9063d940a687759392"
+subdirectory = "bundlesdf/mycuda"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/mycuda/torch_ngp_grid_encoder/grid.py"
+line = 14
+
+[[additions.pypi]]
+name = "pybind11"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 16
+
+[[additions.pypi]]
+name = "scipy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 13
+
+[[additions.pypi]]
+name = "scikit-learn"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 14
+
+[[additions.pypi]]
+name = "h5py"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 15
+
+[[additions.pypi]]
+name = "joblib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 16
+
+[[additions.pypi]]
+name = "pyyaml"
+extras = []
+specifier = ">=6"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 19
+
+[[additions.pypi]]
+name = "ruamel-yaml"
+extras = []
+specifier = ">=0.18"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 20
+
+[[additions.pypi]]
+name = "opencv-python"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 23
+
+[[additions.pypi]]
+name = "imageio"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 24
+
+[[additions.pypi]]
+name = "open3d"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 25
+
+[[additions.pypi]]
+name = "trimesh"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 26
+
+[[additions.pypi]]
+name = "transformations"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 27
+
+[[additions.pypi]]
+name = "matplotlib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 28
+
+[[additions.pypi]]
+name = "pandas"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 29
+
+[[additions.pypi]]
+name = "pillow"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 30
+
+[[additions.pypi]]
+name = "pyrender"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 31
+
+[[additions.pypi]]
+name = "pyopengl"
+extras = []
+specifier = ">=3.1"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 32
+
+[[additions.pypi]]
+name = "pyopengl-accelerate"
+extras = []
+specifier = ">=3.1"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 33
+
+[[additions.pypi]]
+name = "kornia"
+extras = []
+specifier = ">=0.7"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 36
+
+[[additions.pypi]]
+name = "omegaconf"
+extras = []
+specifier = ">=2.3"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 37
+
+[[additions.pypi]]
+name = "psutil"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 38
+
+[[additions.pypi]]
+name = "tqdm"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 39
+
+[[additions.pypi]]
+name = "warp-lang"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 40
+
+[[additions.pypi]]
+name = "scikit-image"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 43
+
+[[additions.pypi]]
+name = "setuptools"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/mycuda/setup.py"
+line = 10
+
+[[additions.pypi]]
+name = "wheel"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py"
+
+[[additions.pypi]]
+name = "ninja"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py"
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchvision"
+extras = []
+specifier = "==0.25.0"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchaudio"
+extras = []
+specifier = "==2.10.0"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "pytorch3d"
+extras = []
+specifier = "==0.7.9+pt2.10.0cu128"
+
+[additions.pypi.source.registry]
+index = "https://miropsota.github.io/torch_packages_builder"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+CUDA_HOME = "$CONDA_PREFIX"
+
+[[additions.compiled]]
+name = "nvdiffrast"
+version = "0.4.0"
+dependencies = ["numpy"]
+needs = ["torch"]
+cuda = true
+headers = []
+newer_standard = false
+optional = []
+
+[additions.compiled.source.git]
+url = "https://github.com/NVlabs/nvdiffrast"
+rev = "253ac4fcea7de5f396371124af597e6cc957bfae"
+
+[additions.compiled.extras]
+
+[additions.compiled.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py"
+
+[[additions.compiled]]
+name = "common"
+version = "0"
+dependencies = []
+needs = ["torch"]
+cuda = true
+headers = ["eigen3"]
+newer_standard = true
+optional = [
+    "common",
+    "gridencoder",
+]
+
+[additions.compiled.source.git]
+url = "https://github.com/NVlabs/FoundationPose"
+rev = "a1b694b83e633c2cb6115b9063d940a687759392"
+subdirectory = "bundlesdf/mycuda"
+
+[additions.compiled.extras]
+
+[additions.compiled.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/mycuda/setup.py"
+
+[[additions.decisions]]
+kind = "not-installed"
+package = "foundationpose"
+reason = "it has no pyproject.toml, setup.cfg or setup.py; the projects in the same source are bundlesdf/mycuda"
+
+[additions.decisions.at]
+file = "pixi.retread.toml"
+line = 14
+
+[[additions.decisions]]
+kind = "detected"
+package = "common"
+reason = "`gridencoder` is imported by the code of the repository and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/mycuda/torch_ngp_grid_encoder/grid.py"
+line = 14
+
+[[additions.decisions]]
+kind = "read"
+subject = "project the code of the repository"
+what = "20 Python files; environment.yml, requirements.txt; also the files its code reaches through sys.path or beside its own: bundlesdf/mycuda/__init__.py, bundlesdf/mycuda/setup.py, bundlesdf/mycuda/torch_ngp_grid_encoder/grid.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project nvdiffrast"
+what = "9 Python files, which provide _nvdiffrast_c, nvdiffrast"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project common"
+what = "2 Python files, which provide common, gridencoder"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/mycuda"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/nerf_helpers.py"
+line = 15
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/nerf_runner.py"
+line = 26
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/nerf_runner.py"
+line = 27
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/run_nerf.py"
+line = 12
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/learning/datasets/h5_dataset.py"
+line = 13
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/learning/datasets/pose_dataset.py"
+line = 16
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/learning/models/network_modules.py"
+line = 19
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/learning/models/refine_network.py"
+line = 14
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/learning/models/score_network.py"
+line = 14
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/learning/training/predict_pose_refine.py"
+line = 14
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/learning/training/predict_score.py"
+line = 19
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/run_linemod.py"
+line = 21
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/run_ycb_video.py"
+line = 15
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "python =3.11"
+reason = "pixi.retread.toml states the Python version"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 10
+
+[[additions.decisions]]
+kind = "detected"
+package = "cmake"
+reason = "listed in environment.yml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 12
+
+[[additions.decisions]]
+kind = "detected"
+package = "ninja"
+reason = "listed in environment.yml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 13
+
+[[additions.decisions]]
+kind = "detected"
+package = "eigen"
+reason = "listed in environment.yml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 14
+
+[[additions.decisions]]
+kind = "detected"
+package = "boost-cpp"
+reason = "listed in environment.yml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 15
+
+[[additions.decisions]]
+kind = "detected"
+package = "cxx-compiler"
+reason = "listed in environment.yml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 17
+
+[[additions.decisions]]
+kind = "detected"
+package = "pybind11"
+reason = "listed in environment.yml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/environment.yml"
+line = 16
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "numpy>=2"
+reason = "the project metadata in https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/pyproject.toml declares `numpy`, which is used"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 12
+
+[[additions.decisions]]
+kind = "detected"
+package = "scipy"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 13
+
+[[additions.decisions]]
+kind = "detected"
+package = "scikit-learn"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 14
+
+[[additions.decisions]]
+kind = "detected"
+package = "h5py"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 15
+
+[[additions.decisions]]
+kind = "detected"
+package = "joblib"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 16
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyyaml"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 19
+
+[[additions.decisions]]
+kind = "detected"
+package = "ruamel-yaml"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 20
+
+[[additions.decisions]]
+kind = "detected"
+package = "opencv-python"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 23
+
+[[additions.decisions]]
+kind = "detected"
+package = "imageio"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 24
+
+[[additions.decisions]]
+kind = "detected"
+package = "open3d"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 25
+
+[[additions.decisions]]
+kind = "detected"
+package = "trimesh"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 26
+
+[[additions.decisions]]
+kind = "detected"
+package = "transformations"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 27
+
+[[additions.decisions]]
+kind = "detected"
+package = "matplotlib"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 28
+
+[[additions.decisions]]
+kind = "detected"
+package = "pandas"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 29
+
+[[additions.decisions]]
+kind = "detected"
+package = "pillow"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 30
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyrender"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 31
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyopengl"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 32
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyopengl-accelerate"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 33
+
+[[additions.decisions]]
+kind = "detected"
+package = "kornia"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 36
+
+[[additions.decisions]]
+kind = "detected"
+package = "omegaconf"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 37
+
+[[additions.decisions]]
+kind = "detected"
+package = "psutil"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 38
+
+[[additions.decisions]]
+kind = "detected"
+package = "tqdm"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 39
+
+[[additions.decisions]]
+kind = "detected"
+package = "warp-lang"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 40
+
+[[additions.decisions]]
+kind = "detected"
+package = "scikit-image"
+reason = "listed in requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 43
+
+[[additions.decisions]]
+kind = "local"
+module = "network_modules"
+file = "learning/models/network_modules.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/learning/models/refine_network.py"
+line = 21
+
+[[additions.decisions]]
+kind = "missing"
+module = "kaolin"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/Utils.py"
+line = 908
+
+[[additions.decisions]]
+kind = "missing"
+module = "mycpp"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/Utils.py"
+line = 48
+
+[[additions.decisions]]
+kind = "local"
+module = "mycuda"
+file = "bundlesdf/mycuda/__init__.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/Utils.py"
+line = 973
+
+[[additions.decisions]]
+kind = "local"
+module = "nerf_helpers"
+file = "bundlesdf/nerf_helpers.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/nerf_runner.py"
+line = 28
+
+[[additions.decisions]]
+kind = "local"
+module = "nerf_runner"
+file = "bundlesdf/nerf_runner.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/run_nerf.py"
+line = 10
+
+[[additions.decisions]]
+kind = "detected"
+package = "setuptools"
+reason = "imported as `setuptools`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/mycuda/setup.py"
+line = 10
+
+[[additions.decisions]]
+kind = "missing"
+module = "glfw"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/util.py"
+line = 70
+
+[[additions.decisions]]
+kind = "local"
+module = "util"
+file = "samples/torch/util.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/cube.py"
+line = 16
+
+[[additions.decisions]]
+kind = "detected"
+package = "wheel"
+reason = "the build of nvdiffrast needs it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py"
+
+[[additions.decisions]]
+kind = "detected"
+package = "ninja"
+reason = "the build of nvdiffrast needs it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py"
+
+[[additions.decisions]]
+kind = "compiled"
+package = "nvdiffrast"
+needs = ["torch"]
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py"
+
+[[additions.decisions]]
+kind = "compiled"
+package = "common"
+needs = ["torch"]
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/mycuda/setup.py"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "-std=c++14 of common"
+reason = "the headers of torch need C++17, so nvcc gets -std=c++17"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/bundlesdf/mycuda/setup.py"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu128 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchvision from https://download.pytorch.org/whl/cu128 ==0.25.0"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.25.0 is the version that pairs with torch 2.10.0"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchaudio from https://download.pytorch.org/whl/cu128 ==2.10.0"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==2.10.0 is the version that pairs with torch 2.10.0"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pytorch3d from https://miropsota.github.io/torch_packages_builder ==0.7.9+pt2.10.0cu128"
+reason = "it publishes no files on PyPI that fit one torch and CUDA version; these are built for each; this is the one for torch 2.10.0, cu128 and Python 3.12"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "setuptools <82"
+reason = "setuptools 82 removed pkg_resources, which build scripts import"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "gxx_linux-64 12.*"
+reason = "GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "cuda-nvcc_linux-64 12.8.*"
+reason = "the CUDA version of the chosen torch, for the projects that are compiled against it"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "activation CUDA_HOME=$CONDA_PREFIX"
+reason = "the build of torch extensions looks for nvcc there"
+
+[resolution]
+stand_in = []
+conda_constraints = []
+conda = []
+solves = 1
+
+[[resolution.packages]]
+name = "annotated-types"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "26.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "blinker"
+version = "1.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.5.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cloudpickle"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "comm"
+version = "0.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "common"
+version = "0"
+
+[[resolution.packages]]
+name = "configargparse"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-bindings"
+version = "12.9.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cuda-pathfinder"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dash"
+version = "4.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "2.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fastjsonschema"
+version = "2.22.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "4.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flask"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.69.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "freetype-py"
+version = "2.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2026.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h5py"
+version = "3.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.22"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.39.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-metadata"
+version = "10.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "iopath"
+version = "0.1.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "9.19.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython-pygments-lexers"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipywidgets"
+version = "8.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "itsdangerous"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "janus"
+version = "2.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "joblib"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema"
+version = "4.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema-specifications"
+version = "2025.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-core"
+version = "5.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab-widgets"
+version = "3.0.17"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kornia"
+version = "0.9.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kornia-rs"
+version = "0.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-importer"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-loader"
+version = "0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "3.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.11.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "narwhals"
+version = "2.31.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nbformat"
+version = "5.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ninja"
+version = "1.13.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "2.5.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvdiffrast"
+version = "0.4.0"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.8.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.10.2.21"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.3.3.83"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufile-cu12"
+version = "1.13.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.9.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.7.3.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.5.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cusparselt-cu12"
+version = "0.7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.27.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.8.93"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvshmem-cu12"
+version = "3.4.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.8.90"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "omegaconf"
+version = "2.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "open3d"
+version = "0.20.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opencv-python"
+version = "5.1.0.95"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandas"
+version = "3.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "13.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plotly"
+version = "7.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "portalocker"
+version = "4.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.53"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "7.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pybind11"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "2.14.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-core"
+version = "2.50.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyglet"
+version = "2.1.19"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyopengl"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyrender"
+version = "0.1.45"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytorch3d"
+version = "0.7.9+pt2.10.0cu128"
+index = "https://miropsota.github.io/torch_packages_builder"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "referencing"
+version = "0.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.34.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "retrying"
+version = "1.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rpds-py"
+version = "2026.12.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ruamel-yaml"
+version = "0.19.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-image"
+version = "0.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-learn"
+version = "1.10.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.18.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "threadpoolctl"
+version = "3.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tifffile"
+version = "2026.12.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.10.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "torchaudio"
+version = "2.10.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "torchvision"
+version = "0.25.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "transformations"
+version = "2026.12.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "5.2.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspection"
+version = "0.4.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tzdata"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "warp-lang"
+version = "1.20.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wheel"
+version = "0.48.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "widgetsnbextension"
+version = "4.0.16"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.overrides]]
+name = "pyopengl-accelerate"
+extras = []
+specifier = ">=3.1"
+marker = "python_version < '0'"
+
+[resolution.overrides.source.registry]
+
+[resolution.overrides.at]
+file = "https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt"
+line = 33
+
+[[resolution.decisions]]
+kind = "skipped"
+subject = "comparison of installed files"
+reason = "the index does not serve the list of files of pytorch3d"
+
+[resolution.decisions.at]
+file = "linux-64"
+
+[[resolution.decisions]]
+kind = "dropped"
+package = "pyopengl-accelerate"
+reason = "3.1.7 has only source, and it does not build: error: Failed to build `pyopengl-accelerate==3.1.7` cause: The build backend returned an error cause: Call to `setuptools.build_meta.build_wheel` failed (exit status: 1) [stdout] running bdist_wheel running build running build_py creating build/lib.linux-x86_64-cpython-312/OpenGL_accelerate copying OpenGL_accelerate/__init__.py -> build/lib.linux-x86_64-cpython-312/OpenGL_accelerate running build_ext Compiling src/wrapper.pyx because it changed. [1/1] Cythonizing src/wrapper.pyx"
+platforms = ["linux-64"]
+asked_by = ["detection (https://github.com/NVlabs/FoundationPose@a1b694b83e633c2cb6115b9063d940a687759392/requirements.txt line 33)"]
+
+[[resolution.decisions]]
+kind = "known-fact"
+entry = "pyopengl-accelerate 3.1.10 needs pyopengl==3.1.10"
+reason = "PyPI does not say so; conda-forge states it for pyopengl-accelerate 3.1.10"
+
+[[resolution.decisions]]
+kind = "known-fact"
+entry = "pyopengl-accelerate 3.1.9 needs pyopengl==3.1.9"
+reason = "PyPI does not say so; conda-forge states it for pyopengl-accelerate 3.1.9"

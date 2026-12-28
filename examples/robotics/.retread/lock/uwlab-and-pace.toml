@@ -1,0 +1,1700 @@
+# Written by retread. Do not edit; commit this file.
+schema = 16
+environment = "uwlab-and-pace"
+input_key = "5bf654606536e6ed5ca98a7351486c9d2e029e65e7c4bd6d5ccc459b9eccfe3b"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = []
+compiled = []
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "uwlab"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/UW-Lab/UWLab.git"
+rev = "36d98afe1166f546083fc6e3c5d5bee04b486d84"
+subdirectory = "source/uwlab"
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/locomotion/risky_terrains/config/anymal_c/agents/genome_cfg.py"
+line = 8
+
+[[additions.pypi]]
+name = "uwlab-assets"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/UW-Lab/UWLab.git"
+rev = "36d98afe1166f546083fc6e3c5d5bee04b486d84"
+subdirectory = "source/uwlab_assets"
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/factory_extension/factory_assets_cfg.py"
+line = 13
+
+[[additions.pypi]]
+name = "gymnasium"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/direct/cartpole/__init__.py"
+line = 10
+
+[[additions.pypi]]
+name = "numpy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/factory_extension/mdp/actions/task_space_actions_nist.py"
+line = 8
+
+[[additions.pypi]]
+name = "scipy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/events.py"
+line = 12
+
+[[additions.pypi]]
+name = "tensordict"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/classic/cartpole/mdp/symmetry.py"
+line = 11
+
+[[additions.pypi]]
+name = "toml"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/__init__.py"
+line = 9
+
+[[additions.pypi]]
+name = "trimesh"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/events.py"
+line = 14
+
+[[additions.pypi]]
+name = "warp-lang"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/collision_analyzer.py"
+line = 13
+
+[[additions.pypi]]
+name = "pyyaml"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/utils.py"
+line = 17
+
+[[additions.pypi]]
+name = "matplotlib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/ui/widgets/image_plot.py"
+line = 9
+
+[[additions.pypi]]
+name = "prettytable"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/assets/articulation/articulation.py"
+line = 13
+
+[[additions.pypi]]
+name = "requests"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/envs/mdp/actions/pca_actions.py"
+line = 13
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchvision"
+extras = []
+specifier = "==0.22.0"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchaudio"
+extras = []
+specifier = "==2.7.0"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu128"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "uwlab"
+reason = "`uwlab.assets` is imported, but its project in the same source cannot load here: it needs `isaacsim`, which pixi.retread.toml does not name for this environment"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/track_goal/config/xarm_leap/track_goal_xarm_leap_deployment.py"
+line = 20
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "uwlab"
+reason = "`uwlab.envs` is imported, but its project in the same source cannot load here: it needs `isaacsim`, which pixi.retread.toml does not name for this environment"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/locomotion/advance_skills/mdp/__init__.py"
+line = 10
+
+[[additions.decisions]]
+kind = "detected"
+package = "uwlab"
+reason = "`uwlab.genes` is imported by uwlab-tasks and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/locomotion/risky_terrains/config/anymal_c/agents/genome_cfg.py"
+line = 8
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "uwlab"
+reason = "`uwlab.scene` is imported, but its project in the same source cannot load here: it needs `isaacsim`, which pixi.retread.toml does not name for this environment"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/track_goal/config/xarm_leap/track_goal_xarm_leap_deployment.py"
+line = 23
+
+[[additions.decisions]]
+kind = "detected"
+package = "uwlab-assets"
+reason = "`uwlab_assets.UWLAB_CLOUD_ASSETS_DIR` is imported by uwlab-tasks and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/factory_extension/factory_assets_cfg.py"
+line = 13
+
+[[additions.decisions]]
+kind = "read"
+subject = "project uwlab-tasks"
+what = "179 Python files, which provide uwlab_tasks"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project uwlab-rl"
+what = "12 Python files, which provide uwlab_rl.rsl_rl, uwlab_rl.skrl, uwlab_rl.wrappers"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_rl"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project pace-sim2real"
+what = "17 Python files, which provide pace_sim2real"
+
+[additions.decisions.at]
+file = "https://github.com/leggedrobotics/pace-sim2real.git@9de8094bf50942516c89b66f48555058a7d3b632/source/pace_sim2real"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project uwlab"
+what = "109 Python files, which provide uwlab.actuators, uwlab.assets, uwlab.controllers, uwlab.devices, uwlab.envs, uwlab.genes, uwlab.managers, uwlab.scene, uwlab.sim, uwlab.terrains, uwlab.ui, uwlab.utils"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project uwlab-assets"
+what = "57 Python files, which provide uwlab_assets"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "install_requires"
+reason = "it is not a literal list, so only the build knows all of it; an import it covers can be added again"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/setup.py"
+line = 64
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `all`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_rl/setup.py"
+line = 40
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `all`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_rl/setup.py"
+line = 40
+
+[[additions.decisions]]
+kind = "detected"
+package = "gymnasium"
+reason = "imported as `gymnasium`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/direct/cartpole/__init__.py"
+line = 10
+
+[[additions.decisions]]
+kind = "detected"
+package = "numpy"
+reason = "imported as `numpy`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/factory_extension/mdp/actions/task_space_actions_nist.py"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "scipy"
+reason = "imported as `scipy`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/events.py"
+line = 12
+
+[[additions.decisions]]
+kind = "detected"
+package = "tensordict"
+reason = "imported as `tensordict`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/classic/cartpole/mdp/symmetry.py"
+line = 11
+
+[[additions.decisions]]
+kind = "detected"
+package = "toml"
+reason = "imported as `toml`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/__init__.py"
+line = 9
+
+[[additions.decisions]]
+kind = "detected"
+package = "trimesh"
+reason = "imported as `trimesh`. This source has source/uwlab/uwlab/terrains/trimesh/__init__.py too, so it can also be that one"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/events.py"
+line = 14
+
+[[additions.decisions]]
+kind = "detected"
+package = "warp-lang"
+reason = "imported as `warp`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/collision_analyzer.py"
+line = 13
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyyaml"
+reason = "imported as `yaml`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/utils.py"
+line = 17
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "hydra"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/utils/hydra.py"
+line = 10
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "omegaconf"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/utils/hydra.py"
+line = 14
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in source/uwlab_tasks/test"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of carb, env_test_utils, gymnasium, hydra, isaacsim, omni, pytest"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/test"
+
+[[additions.decisions]]
+kind = "missing"
+module = "lz4"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/devices/rokoko_glove.py"
+line = 62
+
+[[additions.decisions]]
+kind = "detected"
+package = "matplotlib"
+reason = "imported as `matplotlib`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/ui/widgets/image_plot.py"
+line = 9
+
+[[additions.decisions]]
+kind = "detected"
+package = "prettytable"
+reason = "imported as `prettytable`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/assets/articulation/articulation.py"
+line = 13
+
+[[additions.decisions]]
+kind = "missing"
+module = "pyrealsense2"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/devices/realsense_t265.py"
+line = 36
+
+[[additions.decisions]]
+kind = "detected"
+package = "requests"
+reason = "imported as `requests`"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/envs/mdp/actions/pca_actions.py"
+line = 13
+
+[[additions.decisions]]
+kind = "missing"
+module = "dynamixel_sdk"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/leap/articulation_drive/dynamixel_client.py"
+line = 98
+
+[[additions.decisions]]
+kind = "missing"
+module = "pymodbus"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/ur5/articulation_drive/ur_driver.py"
+line = 12
+
+[[additions.decisions]]
+kind = "missing"
+module = "urx"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/ur5/articulation_drive/ur_driver.py"
+line = 13
+
+[[additions.decisions]]
+kind = "missing"
+module = "xarm"
+reason = "it is imported, but no package of the environment provides it. This source has source/uwlab_assets/uwlab_assets/robots/xarm/__init__.py too, so it can also be that one"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/uwlab_assets/robots/xarm/articulation_drive/xarm_driver.py"
+line = 102
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in source/uwlab_assets/test"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of pytest"
+
+[additions.decisions.at]
+file = "https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_assets/test"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu128 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchvision from https://download.pytorch.org/whl/cu128 ==0.22.0"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchaudio from https://download.pytorch.org/whl/cu128 ==2.7.0"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there"
+
+[resolution]
+stand_in = []
+overrides = []
+conda_constraints = []
+solves = 2
+
+[[resolution.packages]]
+name = "absl-py"
+version = "2.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aioboto3"
+version = "15.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiobotocore"
+version = "2.24.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiodns"
+version = "3.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiofiles"
+version = "23.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiohappyeyeballs"
+version = "2.4.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiohttp"
+version = "3.11.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aioitertools"
+version = "0.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "aiosignal"
+version = "1.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-doc"
+version = "0.0.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-types"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "anyio"
+version = "4.14.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asciitree"
+version = "1.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asteval"
+version = "1.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "async-timeout"
+version = "5.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "25.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "awscrt"
+version = "0.23.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "azure-core"
+version = "1.28.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "azure-identity"
+version = "1.13.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "azure-storage-blob"
+version = "12.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "boto3"
+version = "1.39.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "botocore"
+version = "1.39.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cffi"
+version = "2.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.1.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cloudpickle"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cmaes"
+version = "0.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "coverage"
+version = "7.4.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cryptography"
+version = "44.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "decorator"
+version = "5.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "einops"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "farama-notifications"
+version = "0.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fastapi"
+version = "0.115.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fasteners"
+version = "0.20"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "3.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flaky"
+version = "3.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flatdict"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.55.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "frozenlist"
+version = "1.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2024.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitdb"
+version = "4.0.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitpython"
+version = "3.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "grpcio"
+version = "1.86.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gunicorn"
+version = "23.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gymnasium"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h11"
+version = "0.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h5py"
+version = "3.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hf-xet"
+version = "1.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hidapi"
+version = "0.14.0.post2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore"
+version = "1.0.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httptools"
+version = "0.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx"
+version = "0.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "huggingface-hub"
+version = "1.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hydra-core"
+version = "1.3.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna-ssl"
+version = "1.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio-ffmpeg"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-metadata"
+version = "10.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "iniconfig"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "iopath"
+version = "0.1.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "isaaclab"
+version = "2.3.2.post1"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-app"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-asset"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-benchmark"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-code-editor"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-core"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-cortex"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-example"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-kit"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-kit-sdk"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-physics"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-gui"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-kernel"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-replicator"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-rl"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot-motion"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot-setup"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-ros1"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-ros2"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-sensor"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-storage"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-template"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-test"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-utils"
+version = "5.1.0.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isodate"
+version = "0.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jmespath"
+version = "1.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "junitparser"
+version = "5.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.4.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-importer"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "llvmlite"
+version = "0.42.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown"
+version = "3.11.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "2.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.10.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ml-dtypes"
+version = "0.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "moviepy"
+version = "2.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "msal"
+version = "1.27.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "msal-extensions"
+version = "1.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "multidict"
+version = "6.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.5.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numba"
+version = "0.59.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numcodecs"
+version = "0.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "1.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.8.3.14"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.8.57"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.8.61"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.8.57"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.7.1.26"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.3.3.41"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cufile-cu12"
+version = "1.13.0.11"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.9.55"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.7.2.55"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.5.7.53"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusparselt-cu12"
+version = "0.6.3"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.26.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.8.61"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.8.55"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "oauthlib"
+version = "3.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "omegaconf"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnx"
+version = "1.24.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnx-ir"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "onnxscript"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opencv-python-headless"
+version = "4.11.0.86"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "orjson"
+version = "3.13.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "osqp"
+version = "0.6.7.post3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pace-sim2real"
+version = "0.1.2"
+
+[[resolution.packages]]
+name = "packaging"
+version = "23.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandas"
+version = "3.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "11.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pint"
+version = "0.20.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pluggy"
+version = "1.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "portalocker"
+version = "2.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prettytable"
+version = "3.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "proglog"
+version = "0.1.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "propcache"
+version = "0.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "protobuf"
+version = "7.37.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "5.9.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pybullet"
+version = "3.2.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycares"
+version = "4.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycparser"
+version = "3.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "2.11.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-core"
+version = "2.33.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyglet"
+version = "1.5.31"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyjwt"
+version = "2.15.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.0.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pypng"
+version = "0.20220715.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytest"
+version = "9.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytest-mock"
+version = "3.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "2.9.0.post0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dotenv"
+version = "1.2.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-multipart"
+version = "0.0.20"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytorch3d"
+version = "0.7.8+pt2.7.0cu128"
+
+[[resolution.packages]]
+name = "pytz"
+version = "2024.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyvers"
+version = "0.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "qdldl"
+version = "0.1.7.post5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "qrcode"
+version = "7.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "regex"
+version = "2026.12.28"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.32.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests-oauthlib"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "15.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rsl-rl-lib"
+version = "3.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rtree"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "s3transfer"
+version = "0.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "safetensors"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.15.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sentry-sdk"
+version = "2.29.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools"
+version = "84.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shellingham"
+version = "1.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "skrl"
+version = "2.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "smmap"
+version = "5.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stable-baselines3"
+version = "2.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "starlette"
+version = "0.45.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.13.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard"
+version = "2.22.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard-data-server"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensordict"
+version = "0.14.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tokenizers"
+version = "0.23.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "toml"
+version = "0.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.7.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "torchaudio"
+version = "2.7.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "torchvision"
+version = "0.22.0+cu128"
+index = "https://download.pytorch.org/whl/cu128"
+
+[[resolution.packages]]
+name = "tornado"
+version = "6.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "transformers"
+version = "5.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "4.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typer"
+version = "0.30.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.12.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspection"
+version = "0.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "usd-core"
+version = "26.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "uvicorn"
+version = "0.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "uwlab"
+version = "0.8.6"
+
+[[resolution.packages]]
+name = "uwlab-assets"
+version = "0.5.2"
+
+[[resolution.packages]]
+name = "uwlab-rl"
+version = "0.1.3"
+
+[[resolution.packages]]
+name = "uwlab-tasks"
+version = "0.13.8"
+
+[[resolution.packages]]
+name = "wandb"
+version = "0.26.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "warp-lang"
+version = "1.20.1"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "watchdog"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "websockets"
+version = "12.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wrapt"
+version = "1.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "yarl"
+version = "1.18.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zarr"
+version = "2.18.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.conda]]
+name = "antlr-python-runtime"
+spec = "==4.9.3"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/antlr4-python3-runtime/4.9.3/"
+
+[[resolution.conda]]
+name = "pyperclip"
+spec = "==1.8.0"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/pyperclip/1.8.0/"
+
+[[resolution.decisions]]
+kind = "skipped"
+subject = "requirements of isaacsim-core 5.1.0.0 for other platforms"
+reason = "its files differ in what they ask for; those of the file that is installed here are used"
+
+[resolution.decisions.at]
+file = "https://pypi.nvidia.com/isaacsim-core/"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "antlr4-python3-runtime"
+version = "4.9.3"
+conda_name = "antlr-python-runtime"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "pyperclip"
+version = "1.8.0"
+conda_name = "pyperclip"

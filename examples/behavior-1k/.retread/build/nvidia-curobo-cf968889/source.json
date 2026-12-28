@@ -1,0 +1,14 @@
+{
+  "name": "nvidia-curobo",
+  "version": "0",
+  "git": "https://github.com/StanfordVL/curobo",
+  "rev": "78612f45cef52c3fa0298de243a54cd7ca614414",
+  "subdirectory": "",
+  "cuda": true,
+  "headers": [],
+  "newer_standard": false,
+  "optional": [],
+  "needs": [
+    "torch"
+  ]
+}

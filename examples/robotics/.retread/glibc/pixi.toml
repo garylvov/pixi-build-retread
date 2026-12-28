@@ -1,0 +1,11 @@
+# Written by retread: a newer C library for machines whose own is older than pixi.retread.toml declares.
+[workspace]
+name = "glibc"
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "99" }]
+
+[dependencies]
+patchelf = "*"
+
+[target.linux-64.dependencies]
+sysroot_linux-64 = "<9999"

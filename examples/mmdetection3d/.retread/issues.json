@@ -1,0 +1,147 @@
+[
+  {
+    "code": "no-file-for-platform",
+    "severity": "warning",
+    "environment": "default",
+    "package": "waymo-open-dataset-tf-2-6-0",
+    "platforms": [
+      "linux-64"
+    ],
+    "asked_by": [
+      "detection (https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/requirements/optional.txt line 3)"
+    ],
+    "asked": null,
+    "using": null,
+    "at": null,
+    "message": "waymo-open-dataset-tf-2-6-0 is left out for linux-64: it has no file there",
+    "why": [],
+    "fix": "nothing if it is not needed there; to require it, name `waymo-open-dataset-tf-2-6-0` in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/info.py",
+      "line": 5
+    },
+    "message": "`parrots`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a284dc88/mmcv/ops/masked_conv.py",
+      "line": 49
+    },
+    "message": "`torch_npu`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py",
+      "line": 26
+    },
+    "message": "`spconv`: it is imported, but no package of the environment provides it. This source has mmdet3d/models/layers/spconv/__init__.py too, so it can also be that one",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py",
+      "line": 31
+    },
+    "message": "`torchsparse`: it is imported, but no package of the environment provides it. This source has mmdet3d/models/layers/torchsparse/__init__.py too, so it can also be that one",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/mmdet3d/models/backbones/minkunet_backbone.py",
+      "line": 34
+    },
+    "message": "`MinkowskiEngine`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/dataset_converters/waymo_converter.py",
+      "line": 25
+    },
+    "message": "`waymo_open_dataset`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  },
+  {
+    "code": "import-missing",
+    "severity": "warning",
+    "environment": "default",
+    "package": null,
+    "platforms": [],
+    "asked_by": [],
+    "asked": null,
+    "using": null,
+    "at": {
+      "file": "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894580d83c4387b/tools/deployment/mmdet3d_handler.py",
+      "line": 7
+    },
+    "message": "`ts`: it is imported, but no package of the environment provides it",
+    "why": [],
+    "fix": "write `<the package that provides it> = \"*\"` under [pypi-dependencies] in pixi.retread.toml",
+    "output": []
+  }
+]

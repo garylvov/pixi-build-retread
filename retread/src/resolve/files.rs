@@ -37,6 +37,29 @@ pub(super) fn code(list: &[u8]) -> Option<Files> {
     Some(out)
 }
 
+/// Where the first file whose name begins with `name` lies in the archive, from its header on, and its packed length.
+pub(super) fn member(list: &[u8], name: &str) -> Option<(u64, u64)> {
+    let mut at = 0;
+    while list.get(at..at + 4) == Some(&ENTRY[..]) {
+        let length = |offset: usize| number(list, at + offset, 2).and_then(|n| usize::try_from(n).ok());
+        let (own, extra, comment) = (length(28)?, length(30)?, length(32)?);
+        if list.get(at + 46..at + 46 + own)?.starts_with(name.as_bytes()) {
+            return Some((number(list, at + 42, 4)?, number(list, at + 20, 4)?));
+        }
+        at += 46 + own + extra + comment;
+    }
+    None
+}
+
+/// Room for the header of a file in an archive: 30 bytes, its name, and an extra field.
+pub(super) const HEADER: u64 = 1 << 10;
+
+/// The packed content of a file, from the bytes at its place.
+pub(super) fn content(bytes: &[u8], size: u64) -> Option<&[u8]> {
+    let start = usize::try_from(30 + number(bytes, 26, 2)? + number(bytes, 28, 2)?).ok()?;
+    bytes.get(start..start.checked_add(usize::try_from(size).ok()?)?)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -56,5 +79,8 @@ mod tests {
         assert_eq!(files.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>(), ["a/__init__.py", "a/lib.so.3.8"]);
         assert_ne!(files[0].1, files[1].1);
         assert_eq!(place(b"<html>"), None);
+        let (at, size) = member(list, "a/data").unwrap();
+        assert_eq!(content(&bytes[usize::try_from(at).unwrap()..], size).map(<[u8]>::len), usize::try_from(size).ok());
+        assert_eq!(member(list, "b"), None);
     }
 }

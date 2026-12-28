@@ -1,7 +1,7 @@
 //! The committed lock, `.retread/lock/<environment>.toml`, and the key that says whether it is current.
 use crate::{
     detect::{SourceTree, conda_path, normalize, source_key, source_tree},
-    resolve::MAX_SOLVES,
+    libraries,
     store::Store,
     types::{
         Code, CondaRequirement, Environment, EnvironmentLock, Location, Platform, Problem, Requirement,
@@ -19,7 +19,7 @@ use std::{
 };
 
 /// Raised when the format changes or the same input resolves differently. A lock with a lower number is written again.
-pub const SCHEMA: u32 = 5;
+pub const SCHEMA: u32 = 16;
 /// What decides how a conda path source is built, besides the files that detection reads.
 const RECIPE_FILES: [&str; 5] =
     ["pixi.toml", "recipe.yaml", "recipe.yml", "recipe/recipe.yaml", "recipe/recipe.yml"];
@@ -35,7 +35,10 @@ pub fn state(ws: &Workspace, env: &Environment, store: &Store) -> Result<LockSta
     let Some(lock) = read(ws, env)? else {
         return Ok(LockState::Missing);
     };
-    Ok(if lock.input_key == input_key(ws, env, store)? {
+    // Only the environments with that package are concerned by a library that was found, so it is not part of the key.
+    let libraries = libraries::read(ws)?;
+    let complete = libraries::lacking(&libraries, env, &lock.additions, &lock.resolution.packages).is_empty();
+    Ok(if complete && lock.input_key == input_key(ws, env, store)? {
         LockState::Valid(lock)
     } else {
         LockState::Stale(lock)
@@ -142,7 +145,7 @@ fn json(value: &impl Serialize) -> Result<String> {
             Code::ManifestInvalid,
             "cannot compute the input key".into(),
             vec![e.to_string()],
-            "use only UTF-8 paths in pixi.toml".into(),
+            "use only UTF-8 paths in pixi.retread.toml".into(),
         )
     })
 }
@@ -188,7 +191,7 @@ fn lock_path(ws: &Workspace, environment: &str) -> Result<PathBuf> {
             Code::ManifestInvalid,
             format!("`{environment}` cannot be used as a lock file name"),
             Vec::new(),
-            "rename the environment in pixi.toml".into(),
+            "rename the environment in pixi.retread.toml".into(),
         ));
     }
     Ok(ws
@@ -238,9 +241,6 @@ pub fn read(ws: &Workspace, env: &Environment) -> Result<Option<EnvironmentLock>
     }
     if lock.input_key.len() != 64 || !lock.input_key.bytes().all(|b| b.is_ascii_hexdigit()) {
         return Err(broken("its input_key is not a sha256".into()));
-    }
-    if lock.resolution.solves > MAX_SOLVES {
-        return Err(broken(format!("it records more than {MAX_SOLVES} solves")));
     }
     // One name may appear once per version when platforms differ.
     let mut seen = BTreeSet::new();
@@ -310,7 +310,7 @@ mod tests {
                     editable: true,
                 },
                 at: Location {
-                    file: "pixi.toml".into(),
+                    file: "pixi.retread.toml".into(),
                     line: Some(line),
                 },
             }],
@@ -319,7 +319,7 @@ mod tests {
         };
         let ws = Workspace {
             root: root.to_path_buf(),
-            manifest: root.join("pixi.toml"),
+            manifest: root.join("pixi.retread.toml"),
             environments: vec![env.clone()],
         };
         (ws, env)

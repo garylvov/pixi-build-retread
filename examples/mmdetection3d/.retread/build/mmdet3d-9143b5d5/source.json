@@ -1,0 +1,14 @@
+{
+  "name": "mmdet3d",
+  "version": "0",
+  "git": "https://github.com/open-mmlab/mmdetection3d",
+  "rev": "fe25f7a51d36e3702f961e198894580d83c4387b",
+  "subdirectory": "",
+  "cuda": true,
+  "headers": [],
+  "newer_standard": false,
+  "optional": [],
+  "needs": [
+    "torch"
+  ]
+}

@@ -1,0 +1,25 @@
+# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# A research repository without a pyproject.toml. retread takes what it needs from its environment.yml, requirements.txt and imports.
+# nvdiffrast is CUDA code that is compiled against torch when it is installed. retread adds the compilers.
+# The repository's own C++ and CUDA code (mycpp, mycuda) is built by its script build_all_conda.sh.
+
+[workspace]
+channels = ["conda-forge"]
+platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+foundationpose = { git = "https://github.com/NVlabs/FoundationPose", rev = "a1b694b83e633c2cb6115b9063d940a687759392" }
+torch = "==2.10.0"
+torchvision = "*"
+torchaudio = "*"
+# Its files name these two only in comments.
+pytorch3d = "*"
+nvdiffrast = { git = "https://github.com/NVlabs/nvdiffrast", rev = "253ac4fcea7de5f396371124af597e6cc957bfae" }
+
+[tasks]
+smoke = "python -c 'import torch, nvdiffrast.torch, _nvdiffrast_c, pytorch3d.ops, open3d, warp'"
+# Draws a triangle with the compiled CUDA code.
+smoke-gpu = "python draw_triangle.py"

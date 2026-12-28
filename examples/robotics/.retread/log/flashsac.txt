@@ -1,0 +1,70 @@
+What retread read and decided for the environment flashsac. Generated, do not edit.
+
+CODE THAT WAS READ (1)
+  project flashrl
+      46 Python files, which provide flash_rl
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/
+
+LISTED IN pixi.retread.toml, always wins (2)
+  flashrl 0.1.0
+      PyPI, any version
+      pixi.retread.toml:68
+  python
+      conda, 3.11.*
+      pixi.retread.toml:38
+
+ADDED, because the code or a requirements file needs it (6)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  pandas <3
+      arch 7 does not load with pandas 3; this is for arch 7.2.0
+  pillow 11.3.0
+      imported as `PIL`
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/common/logger.py:71
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+
+TAKEN FROM CONDA, because PyPI has only its source (1)
+  antlr4-python3-runtime 4.9.3
+      as the conda package antlr-python-runtime
+
+IMPORTED, but no package provides it: needs your decision (1)
+  brax
+      it is imported, but no package of the environment provides it
+      to fix it, write the one you want of brax under [pypi-dependencies] in pixi.retread.toml
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/mujoco_playground.py:7
+
+SEEN AND NOT ADDED (9)
+  d4rl
+      it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/d4rl.py:3
+  genesis
+      it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/genesis_envs/go2_backflip.py:1
+  humanoid_bench
+      it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/humanoid_bench.py:8
+  isaaclab
+      it belongs to the extra `isaaclab`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/isaaclab.py:68
+  isaaclab_tasks
+      it belongs to the extra `isaaclab`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/isaaclab.py:73
+  mani_skill
+      it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/maniskill.py:9
+  metaworld
+      it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/metaworld.py:6
+  mujoco_playground
+      it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/mujoco_playground.py:10
+  myosuite
+      it belongs to the extra `all`, which is not requested; request it in pixi.retread.toml if you need it
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/envs/myosuite.py:55
+
+157 packages in total, all in ../lock/flashsac.toml.

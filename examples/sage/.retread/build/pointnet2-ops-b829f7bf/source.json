@@ -1,0 +1,16 @@
+{
+  "name": "pointnet2-ops",
+  "version": "0",
+  "git": "https://github.com/NVlabs/sage",
+  "rev": "45bdd2575aba591e75a4f92e55b3b5c15c6c976d",
+  "subdirectory": "M2T2/pointnet2_ops",
+  "cuda": true,
+  "headers": [],
+  "newer_standard": false,
+  "optional": [
+    "pointnet2_ops"
+  ],
+  "needs": [
+    "torch"
+  ]
+}

@@ -1,0 +1,17 @@
+# Written by retread. Do not edit; commit this folder.
+[project]
+name = "mmdet3d"
+version = "0"
+dependencies = []
+
+[project.optional-dependencies]
+all = []
+build = []
+mim = []
+optional = []
+tests = []
+
+[build-system]
+requires = []
+build-backend = "compile_project"
+backend-path = ["."]

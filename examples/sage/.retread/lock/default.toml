@@ -1,0 +1,3820 @@
+# Written by retread. Do not edit; commit this file.
+schema = 16
+environment = "default"
+input_key = "7e4ebadc7cd6d5d7c5e176064094f4891804c901bf4d7c93215bf85ebfa9d6c7"
+uv_version = "0.14.0"
+
+[additions]
+extra_indexes = []
+not_installed = []
+code_only = ["server"]
+
+[[additions.conda]]
+name = "certifi"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "ca-certificates"
+spec = ">=2026.10.19"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "libstdcxx"
+spec = "*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "setuptools"
+spec = "<82"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "gxx_linux-64"
+spec = "12.*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.conda]]
+name = "cuda-nvcc_linux-64"
+spec = "12.4.*"
+
+[additions.conda.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "nvdiffrast"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/nvdiffrast.git"
+rev = "253ac4fcea7de5f396371124af597e6cc957bfae"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 36
+
+[[additions.pypi]]
+name = "pytorch3d"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/facebookresearch/pytorch3d.git"
+rev = "75ebeeaea0908c5527e7b1e305fbc7681382db47"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 38
+
+[[additions.pypi]]
+name = "pointnet2-ops"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/sage"
+rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d"
+subdirectory = "M2T2/pointnet2_ops"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 59
+
+[[additions.pypi]]
+name = "m2t2"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/sage"
+rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d"
+subdirectory = "M2T2"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 60
+
+[[additions.pypi]]
+name = "omni-isaac-lab"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/sage"
+rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d"
+subdirectory = "IsaacLab/source/extensions/omni.isaac.lab"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 61
+
+[[additions.pypi]]
+name = "omni-isaac-lab-assets"
+extras = []
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/sage"
+rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d"
+subdirectory = "IsaacLab/source/extensions/omni.isaac.lab_assets"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 62
+
+[[additions.pypi]]
+name = "omni-isaac-lab-tasks"
+extras = ["all"]
+specifier = ""
+
+[additions.pypi.source.git]
+url = "https://github.com/NVlabs/sage"
+rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d"
+subdirectory = "IsaacLab/source/extensions/omni.isaac.lab_tasks"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 63
+
+[[additions.pypi]]
+name = "httpx"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 8
+
+[[additions.pypi]]
+name = "mcp"
+extras = ["cli"]
+specifier = ">=1.9.4, <2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 9
+
+[[additions.pypi]]
+name = "matplotlib"
+extras = []
+specifier = ">=3.10.3"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 10
+
+[[additions.pypi]]
+name = "anthropic"
+extras = []
+specifier = ">=2.20, <3"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 12
+
+[[additions.pypi]]
+name = "python-dotenv"
+extras = []
+specifier = ">=1.1.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 13
+
+[[additions.pypi]]
+name = "torchaudio"
+extras = []
+specifier = "==2.5.1"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu124"
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 16
+
+[[additions.pypi]]
+name = "isaacsim"
+extras = []
+specifier = "==4.2.0.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 17
+
+[[additions.pypi]]
+name = "isaacsim-extscache-physics"
+extras = []
+specifier = "==4.2.0.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 18
+
+[[additions.pypi]]
+name = "isaacsim-extscache-kit"
+extras = []
+specifier = "==4.2.0.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 19
+
+[[additions.pypi]]
+name = "isaacsim-extscache-kit-sdk"
+extras = []
+specifier = "==4.2.0.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 20
+
+[[additions.pypi]]
+name = "compress-pickle"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 21
+
+[[additions.pypi]]
+name = "compress-json"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 22
+
+[[additions.pypi]]
+name = "open-clip-torch"
+extras = []
+specifier = "==2.32.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 24
+
+[[additions.pypi]]
+name = "sentence-transformers"
+extras = []
+specifier = "==4.1.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 25
+
+[[additions.pypi]]
+name = "open3d"
+extras = []
+specifier = "==0.19.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 26
+
+[[additions.pypi]]
+name = "rtree"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 28
+
+[[additions.pypi]]
+name = "shapely"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 29
+
+[[additions.pypi]]
+name = "editdistance"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 30
+
+[[additions.pypi]]
+name = "plyfile"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 31
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 32
+
+[[additions.pypi]]
+name = "pillow"
+extras = []
+specifier = "==9.3.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 33
+
+[[additions.pypi]]
+name = "manifold3d"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 34
+
+[[additions.pypi]]
+name = "xatlas"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 35
+
+[[additions.pypi]]
+name = "ninja"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 37
+
+[[additions.pypi]]
+name = "imageio"
+extras = ["ffmpeg"]
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 39
+
+[[additions.pypi]]
+name = "pygltflib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 40
+
+[[additions.pypi]]
+name = "embreex"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 41
+
+[[additions.pypi]]
+name = "openai"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 42
+
+[[additions.pypi]]
+name = "mujoco"
+extras = []
+specifier = "==3.3.4"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 43
+
+[[additions.pypi]]
+name = "meshcat"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 46
+
+[[additions.pypi]]
+name = "torchmetrics"
+extras = []
+specifier = "==0.6.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 47
+
+[[additions.pypi]]
+name = "accelerate"
+extras = []
+specifier = "==0.23.0"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 48
+
+[[additions.pypi]]
+name = "robosuite"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 50
+
+[[additions.pypi]]
+name = "diffusers"
+extras = []
+specifier = "==0.35.1"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 52
+
+[[additions.pypi]]
+name = "loguru"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 53
+
+[[additions.pypi]]
+name = "sapien"
+extras = []
+specifier = ">=3.0.0b1"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 55
+
+[[additions.pypi]]
+name = "umap-learn"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 56
+
+[[additions.pypi]]
+name = "seaborn"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 57
+
+[[additions.pypi]]
+name = "scikit-learn"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 58
+
+[[additions.pypi]]
+name = "s3fs"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 65
+
+[[additions.pypi]]
+name = "coacd"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/physics_critics/mujoco_critic.py"
+line = 88
+
+[[additions.pypi]]
+name = "opencv-python"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/window_material.py"
+line = 19
+
+[[additions.pypi]]
+name = "libigl"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py"
+line = 55
+
+[[additions.pypi]]
+name = "omegaconf"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/m2t2_utils/infer.py"
+line = 37
+
+[[additions.pypi]]
+name = "requests"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/flux_generator.py"
+line = 20
+
+[[additions.pypi]]
+name = "sympy"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/curobo_arm/curobo_ik_planner.py"
+line = 15
+
+[[additions.pypi]]
+name = "lxml"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/cuda_robot_model/urdf_kinematics_parser.py"
+line = 22
+
+[[additions.pypi]]
+name = "packaging"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/rollout/dynamics_model/integration_utils.py"
+line = 16
+
+[[additions.pypi]]
+name = "pyopengl"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/util.py"
+line = 69
+
+[[additions.pypi]]
+name = "beautifulsoup4"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/scripts/parse_tutorials.py"
+line = 13
+
+[[additions.pypi]]
+name = "pandas"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/dataset/sql_dataset.py"
+line = 27
+
+[[additions.pypi]]
+name = "plotly"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/vis/plotly_vis.py"
+line = 12
+
+[[additions.pypi]]
+name = "tabulate"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/datasets/r2n2/r2n2.py"
+line = 21
+
+[[additions.pypi]]
+name = "rsl-rl-lib"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/vecenv_wrapper.py"
+line = 22
+
+[[additions.pypi]]
+name = "setuptools-scm"
+extras = []
+specifier = ">=6.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py"
+
+[[additions.pypi]]
+name = "wheel"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py"
+
+[[additions.pypi]]
+name = "pip"
+extras = []
+specifier = ">=26.2.2"
+
+[additions.pypi.source.registry]
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torch"
+extras = []
+specifier = ""
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu124"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[[additions.pypi]]
+name = "torchvision"
+extras = []
+specifier = "==0.20.1"
+
+[additions.pypi.source.registry]
+index = "https://download.pytorch.org/whl/cu124"
+
+[additions.pypi.at]
+file = "facts.toml"
+
+[additions.activation]
+CUDA_HOME = "$CONDA_PREFIX"
+
+[[additions.compiled]]
+name = "nvidia-curobo"
+version = "0"
+dependencies = [
+    "pybind11",
+    "networkx",
+    "numpy",
+    "numpy-quaternion",
+    "pyyaml",
+    "setuptools-scm>=6.2",
+    "torch>=1.10",
+    "trimesh",
+    "yourdfpy>=0.0.53",
+    "warp-lang>=0.9.0",
+    "scipy>=1.7.0",
+    "tqdm",
+    "wheel",
+    "importlib-resources",
+    "scikit-image",
+]
+needs = ["torch"]
+cuda = true
+headers = []
+newer_standard = false
+optional = []
+
+[additions.compiled.source.git]
+url = "https://github.com/NVlabs/curobo"
+rev = "d64c4b005459db10c5dd867d8b30a87d5bda9bdb"
+
+[additions.compiled.extras]
+ci = [
+    "anybadge",
+    "black",
+    "build",
+    "flake8",
+    "flake8-docstrings",
+    "flake8-isort",
+    "pytest>6.2.5",
+    "pytest-cov",
+    "twine",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "graphviz>=0.20.1",
+    "furo",
+    "sphinx-copybutton",
+]
+dev = [
+    "ipdb",
+    "ipython",
+    "black",
+    "flake8",
+    "flake8-docstrings",
+    "flake8-isort",
+    "pytest>6.2.5",
+    "pytest-cov",
+]
+doc = [
+    "sphinx",
+    "sphinx-rtd-theme",
+    "graphviz>=0.20.1",
+    "furo",
+    "sphinx-copybutton",
+]
+isaacsim = [
+    "tomli",
+    "wheel",
+    "ninja",
+]
+smooth = ["trajectory-smoothing @ https://github.com/balakumar-s/trajectory_smoothing/raw/main/dist/trajectory_smoothing-0.3-cp38-cp38-linux_x86_64.whl"]
+usd = ["usd-core"]
+
+[additions.compiled.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py"
+
+[[additions.compiled]]
+name = "nvdiffrast"
+version = "0.4.0"
+dependencies = ["numpy"]
+needs = ["torch"]
+cuda = true
+headers = []
+newer_standard = false
+optional = [
+    "_nvdiffrast_c",
+    "nvdiffrast",
+]
+
+[additions.compiled.source.git]
+url = "https://github.com/NVlabs/nvdiffrast.git"
+rev = "253ac4fcea7de5f396371124af597e6cc957bfae"
+
+[additions.compiled.extras]
+
+[additions.compiled.at]
+file = "https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py"
+
+[[additions.compiled]]
+name = "pytorch3d"
+version = "0"
+dependencies = ["iopath"]
+needs = ["torch"]
+cuda = true
+headers = []
+newer_standard = false
+optional = [
+    "projects",
+    "pytorch3d",
+]
+
+[additions.compiled.source.git]
+url = "https://github.com/facebookresearch/pytorch3d.git"
+rev = "75ebeeaea0908c5527e7b1e305fbc7681382db47"
+
+[additions.compiled.extras]
+all = [
+    "matplotlib",
+    "tqdm>4.29.0",
+    "imageio",
+    "ipywidgets",
+]
+dev = [
+    "flake8",
+    "usort",
+]
+implicitron = [
+    "hydra-core>=1.1",
+    "visdom",
+    "lpips",
+    "tqdm>4.29.0",
+    "matplotlib",
+    "accelerate",
+    "sqlalchemy>=2.0",
+]
+
+[additions.compiled.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/setup.py"
+
+[[additions.compiled]]
+name = "pointnet2-ops"
+version = "0"
+dependencies = ["torch>=1.4"]
+needs = ["torch"]
+cuda = true
+headers = []
+newer_standard = false
+optional = ["pointnet2_ops"]
+
+[additions.compiled.source.git]
+url = "https://github.com/NVlabs/sage"
+rev = "45bdd2575aba591e75a4f92e55b3b5c15c6c976d"
+subdirectory = "M2T2/pointnet2_ops"
+
+[additions.compiled.extras]
+
+[additions.compiled.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/pointnet2_ops/setup.py"
+
+[[additions.decisions]]
+kind = "not-installed"
+package = "server"
+reason = "its tool.uv.sources names a folder that is not here: /home/hongchix/codes/M2T2/pointnet2_ops"
+
+[additions.decisions.at]
+file = "pixi.retread.toml"
+line = 16
+
+[[additions.decisions]]
+kind = "detected"
+package = "nvdiffrast"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 36
+
+[[additions.decisions]]
+kind = "detected"
+package = "pytorch3d"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 38
+
+[[additions.decisions]]
+kind = "detected"
+package = "pointnet2-ops"
+reason = "required by server and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 59
+
+[[additions.decisions]]
+kind = "detected"
+package = "m2t2"
+reason = "required by server and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 60
+
+[[additions.decisions]]
+kind = "detected"
+package = "omni-isaac-lab"
+reason = "required by server and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 61
+
+[[additions.decisions]]
+kind = "detected"
+package = "omni-isaac-lab-assets"
+reason = "required by server and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 62
+
+[[additions.decisions]]
+kind = "detected"
+package = "omni-isaac-lab-tasks"
+reason = "required by server and part of the same source"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 63
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "other projects in the same source"
+reason = "nothing that is installed needs them; add to pixi.retread.toml what you want of client, robomimic"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project server"
+what = "94 Python files; also the files its code reaches through sys.path or beside its own: sage_llm/__init__.py, sage_llm/cli.py, sage_llm/config.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project nvidia-curobo"
+what = "194 Python files, which provide curobo"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project nvdiffrast"
+what = "9 Python files, which provide _nvdiffrast_c, nvdiffrast"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project pytorch3d"
+what = "422 Python files, which provide projects, pytorch3d"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project pointnet2-ops"
+what = "4 Python files, which provide pointnet2_ops"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/pointnet2_ops"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project m2t2"
+what = "20 Python files, which provide m2t2; M2T2/requirements.txt"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project omni-isaac-lab"
+what = "316 Python files"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project omni-isaac-lab-assets"
+what = "20 Python files"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_assets"
+
+[[additions.decisions]]
+kind = "read"
+subject = "project omni-isaac-lab-tasks"
+what = "270 Python files"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_aug_mapping_task.py"
+line = 23
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_franka_pick_place.py"
+line = 54
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_franka_pick_place.py"
+line = 55
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py"
+line = 65
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py"
+line = 66
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/extension.py"
+line = 138
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/scene/utils.py"
+line = 31
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/objects/object_generation.py"
+line = 40
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/objects/object_mobile_manipulation_utils.py"
+line = 40
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/objects/object_mobile_manipulation_utils.py"
+line = 41
+
+[[additions.decisions]]
+kind = "detected"
+package = "httpx"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 8
+
+[[additions.decisions]]
+kind = "detected"
+package = "mcp"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 9
+
+[[additions.decisions]]
+kind = "detected"
+package = "matplotlib"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 10
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "numpy>=1.24.0"
+reason = "the project metadata in https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.cfg declares `numpy`, which is used"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 11
+
+[[additions.decisions]]
+kind = "detected"
+package = "anthropic"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 12
+
+[[additions.decisions]]
+kind = "detected"
+package = "python-dotenv"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 13
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "torchvision==0.20.1"
+reason = "the project metadata in https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py declares `torchvision>=0.14.1`, which is used"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 15
+
+[[additions.decisions]]
+kind = "detected"
+package = "torchaudio"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 16
+
+[[additions.decisions]]
+kind = "detected"
+package = "isaacsim"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 17
+
+[[additions.decisions]]
+kind = "detected"
+package = "isaacsim-extscache-physics"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 18
+
+[[additions.decisions]]
+kind = "detected"
+package = "isaacsim-extscache-kit"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 19
+
+[[additions.decisions]]
+kind = "detected"
+package = "isaacsim-extscache-kit-sdk"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 20
+
+[[additions.decisions]]
+kind = "detected"
+package = "compress-pickle"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 21
+
+[[additions.decisions]]
+kind = "detected"
+package = "compress-json"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 22
+
+[[additions.decisions]]
+kind = "detected"
+package = "open-clip-torch"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 24
+
+[[additions.decisions]]
+kind = "detected"
+package = "sentence-transformers"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 25
+
+[[additions.decisions]]
+kind = "detected"
+package = "open3d"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 26
+
+[[additions.decisions]]
+kind = "detected"
+package = "rtree"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 28
+
+[[additions.decisions]]
+kind = "detected"
+package = "shapely"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 29
+
+[[additions.decisions]]
+kind = "detected"
+package = "editdistance"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 30
+
+[[additions.decisions]]
+kind = "detected"
+package = "plyfile"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 31
+
+[[additions.decisions]]
+kind = "detected"
+package = "pip"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 32
+
+[[additions.decisions]]
+kind = "detected"
+package = "pillow"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 33
+
+[[additions.decisions]]
+kind = "detected"
+package = "manifold3d"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 34
+
+[[additions.decisions]]
+kind = "detected"
+package = "xatlas"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 35
+
+[[additions.decisions]]
+kind = "detected"
+package = "ninja"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 37
+
+[[additions.decisions]]
+kind = "detected"
+package = "imageio"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 39
+
+[[additions.decisions]]
+kind = "detected"
+package = "pygltflib"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 40
+
+[[additions.decisions]]
+kind = "detected"
+package = "embreex"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 41
+
+[[additions.decisions]]
+kind = "detected"
+package = "openai"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 42
+
+[[additions.decisions]]
+kind = "detected"
+package = "mujoco"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 43
+
+[[additions.decisions]]
+kind = "detected"
+package = "meshcat"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 46
+
+[[additions.decisions]]
+kind = "detected"
+package = "torchmetrics"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 47
+
+[[additions.decisions]]
+kind = "detected"
+package = "accelerate"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 48
+
+[[additions.decisions]]
+kind = "detected"
+package = "robosuite"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 50
+
+[[additions.decisions]]
+kind = "detected"
+package = "diffusers"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 52
+
+[[additions.decisions]]
+kind = "detected"
+package = "loguru"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 53
+
+[[additions.decisions]]
+kind = "detected"
+package = "sapien"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 55
+
+[[additions.decisions]]
+kind = "detected"
+package = "umap-learn"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 56
+
+[[additions.decisions]]
+kind = "detected"
+package = "seaborn"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 57
+
+[[additions.decisions]]
+kind = "detected"
+package = "scikit-learn"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 58
+
+[[additions.decisions]]
+kind = "detected"
+package = "s3fs"
+reason = "listed in pyproject.toml"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml"
+line = 65
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/conf.py"
+line = 54
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/conf.py"
+line = 55
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sys.path"
+reason = "the added folder is not a literal path in this source; a module from there is found when only one place in the source has its name"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/conf.py"
+line = 56
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/bundle_adjustment.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/bundle_adjustment.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/camera_position_optimization_with_differentiable_rendering.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/camera_position_optimization_with_differentiable_rendering.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/dataloaders_ShapeNetCore_R2N2.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/dataloaders_ShapeNetCore_R2N2.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/deform_source_mesh_to_target_mesh.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/deform_source_mesh_to_target_mesh.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/fit_simple_neural_radiance_field.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/fit_simple_neural_radiance_field.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/fit_textured_mesh.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/fit_textured_mesh.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/fit_textured_volume.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/fit_textured_volume.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/implicitron_config_system.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/implicitron_config_system.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/implicitron_volumes.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/implicitron_volumes.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/render_colored_points.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/render_colored_points.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/render_densepose.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/render_densepose.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "docs/tutorials/render_textured_meshes.ipynb"
+reason = "the file cannot be parsed, so its imports are not known: Expected an expression"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs/tutorials/render_textured_meshes.ipynb"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "install_requires"
+reason = "it is not a literal list, so only the build knows all of it; an import it covers can be added again"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/setup.py"
+line = 3
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "projects inside this one"
+reason = "they have project files of their own, so they count only where something needs them: M2T2/pointnet2_ops"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/pointnet2_ops"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `rl_games`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py"
+line = 64
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `rsl_rl`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py"
+line = 64
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `all`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py"
+line = 64
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "extra `all`"
+reason = "it is not a literal list, so only the build knows all of it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/setup.py"
+line = 64
+
+[[additions.decisions]]
+kind = "local"
+module = "physics_profiles"
+file = "server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/physics_profiles.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/physics/sanity_checks.py"
+line = 54
+
+[[additions.decisions]]
+kind = "local"
+module = "physics_sim"
+file = "server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/physics_sim.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/physics/sanity_checks.py"
+line = 55
+
+[[additions.decisions]]
+kind = "local"
+module = "render_room_video"
+file = "server/eval/render_room_video.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_level_pose_aug_compose.py"
+line = 48
+
+[[additions.decisions]]
+kind = "local"
+module = "sage_llm"
+file = "sage_llm/__init__.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/eval_appearance.py"
+line = 82
+
+[[additions.decisions]]
+kind = "missing"
+module = "bpy"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_level_type_aug_render.py"
+line = 24
+
+[[additions.decisions]]
+kind = "detected"
+package = "coacd"
+reason = "imported as `coacd`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/physics_critics/mujoco_critic.py"
+line = 88
+
+[[additions.decisions]]
+kind = "detected"
+package = "opencv-python"
+reason = "imported as `cv2`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/window_material.py"
+line = 19
+
+[[additions.decisions]]
+kind = "detected"
+package = "libigl"
+reason = "imported as `igl`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py"
+line = 55
+
+[[additions.decisions]]
+kind = "local"
+module = "isaac_sim_mcp_extension"
+file = "server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/__init__.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/physics/eval_stability.py"
+line = 42
+
+[[additions.decisions]]
+kind = "missing"
+module = "mathutils"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/augment/scene_level_type_aug_render.py"
+line = 25
+
+[[additions.decisions]]
+kind = "detected"
+package = "omegaconf"
+reason = "imported as `omegaconf`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/m2t2_utils/infer.py"
+line = 37
+
+[[additions.decisions]]
+kind = "local"
+module = "physics_profiles"
+file = "server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/physics_profiles.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaacsim/isaac.sim.mcp_extension/isaac_sim_mcp_extension/physics_sim.py"
+line = 23
+
+[[additions.decisions]]
+kind = "local"
+module = "render_stability"
+file = "server/eval/physics/render_stability.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/eval/physics/eval_stability.py"
+line = 190
+
+[[additions.decisions]]
+kind = "detected"
+package = "requests"
+reason = "imported as `requests`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/flux_generator.py"
+line = 20
+
+[[additions.decisions]]
+kind = "detected"
+package = "sympy"
+reason = "imported as `sympy`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/curobo_arm/curobo_ik_planner.py"
+line = 15
+
+[[additions.decisions]]
+kind = "detected"
+package = "lxml"
+reason = "imported as `lxml`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/cuda_robot_model/urdf_kinematics_parser.py"
+line = 22
+
+[[additions.decisions]]
+kind = "detected"
+package = "packaging"
+reason = "imported as `packaging`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/rollout/dynamics_model/integration_utils.py"
+line = 16
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "trajectory_smoothing"
+reason = "it belongs to the extra `smooth`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/util/trajectory.py"
+line = 266
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "nvblox_torch"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/geom/sdf/world_blox.py"
+line = 29
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "robometrics"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/util/metrics.py"
+line = 21
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in benchmark"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of geometrout, metrics, nvblox_torch, pandas, robometrics, tabulate"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/benchmark"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in examples"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of helper, mesh_dataset, nvblox_torch, pyrender, transforms3d"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/examples"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of nvblox_torch, pytest"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/tests"
+
+[[additions.decisions]]
+kind = "detected"
+package = "pyopengl"
+reason = "imported as `OpenGL`"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/util.py"
+line = 69
+
+[[additions.decisions]]
+kind = "local"
+module = "util"
+file = "samples/torch/util.py"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/cube.py"
+line = 16
+
+[[additions.decisions]]
+kind = "local"
+module = "common_testing"
+file = "tests/common_testing.py"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/tests/benchmarks/bm_symeig3x3.py"
+line = 12
+
+[[additions.decisions]]
+kind = "detected"
+package = "beautifulsoup4"
+reason = "imported as `bs4`"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/scripts/parse_tutorials.py"
+line = 13
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "lpips"
+reason = "it belongs to the extra `implicitron`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/eval_demo.py"
+line = 15
+
+[[additions.decisions]]
+kind = "missing"
+module = "nbconvert"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/scripts/parse_tutorials.py"
+line = 14
+
+[[additions.decisions]]
+kind = "local"
+module = "nerf"
+file = "projects/nerf/nerf/__init__.py"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/projects/nerf/test_nerf.py"
+line = 14
+
+[[additions.decisions]]
+kind = "detected"
+package = "pandas"
+reason = "imported as `pandas`"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/dataset/sql_dataset.py"
+line = 27
+
+[[additions.decisions]]
+kind = "detected"
+package = "plotly"
+reason = "imported as `plotly`"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/vis/plotly_vis.py"
+line = 12
+
+[[additions.decisions]]
+kind = "missing"
+module = "pycuda"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/renderer/opengl/opengl_utils.py"
+line = 28
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "sqlalchemy"
+reason = "it belongs to the extra `implicitron`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/dataset/orm_types.py"
+line = 24
+
+[[additions.decisions]]
+kind = "detected"
+package = "tabulate"
+reason = "imported as `tabulate`"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/datasets/r2n2/r2n2.py"
+line = 21
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "visdom"
+reason = "it belongs to the extra `implicitron`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/projects/nerf/nerf/nerf_renderer.py"
+line = 14
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "submitit"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/projects/implicitron_trainer/experiment.py"
+line = 242
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in docs"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of recommonmark, sphinx"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/docs"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in projects/nerf/tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of nerf"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/projects/nerf/tests"
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "imports in tests"
+reason = "this is not part of the installed project; add to pixi.retread.toml what you need of fvcore, libfb, lpips, pandas, pkg_resources, pycuda, sqlalchemy, visdom"
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/tests"
+
+[[additions.decisions]]
+kind = "missing"
+module = "yarr"
+reason = "it is imported, but no package of the environment provides it"
+fix = 'write `<the package that provides it> = "*"` under [pypi-dependencies] in pixi.retread.toml'
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/m2t2/m2t2_agent.py"
+line = 19
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "Semantics"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab/omni/isaac/lab/sim/utils.py"
+line = 24
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "gym"
+reason = "it belongs to the extra `rl-games`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rl_games.py"
+line = 37
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "rl_games"
+reason = "it belongs to the extra `rl-games`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rl_games.py"
+line = 41
+
+[[additions.decisions]]
+kind = "detected"
+package = "rsl-rl-lib"
+reason = "imported as `rsl_rl`. This source has IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/__init__.py too, so it can also be that one"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/vecenv_wrapper.py"
+line = 22
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "skrl"
+reason = "it belongs to the extra `skrl`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/skrl.py"
+line = 77
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "stable_baselines3"
+reason = "it belongs to the extra `sb3`, which is not requested; request it in pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/sb3.py"
+line = 27
+
+[[additions.decisions]]
+kind = "skipped"
+subject = "Semantics"
+reason = "it is an optional import; add its package to pixi.retread.toml if you need it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/direct/shadow_hand/shadow_hand_vision_env.py"
+line = 15
+
+[[additions.decisions]]
+kind = "detected"
+package = "setuptools-scm"
+reason = "the build of nvidia-curobo needs it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py"
+
+[[additions.decisions]]
+kind = "detected"
+package = "wheel"
+reason = "the build of nvidia-curobo needs it"
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py"
+
+[[additions.decisions]]
+kind = "compiled"
+package = "nvidia-curobo"
+needs = ["torch"]
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py"
+
+[[additions.decisions]]
+kind = "compiled"
+package = "nvdiffrast"
+needs = ["torch"]
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/setup.py"
+
+[[additions.decisions]]
+kind = "compiled"
+package = "pytorch3d"
+needs = ["torch"]
+
+[additions.decisions.at]
+file = "https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/setup.py"
+
+[[additions.decisions]]
+kind = "compiled"
+package = "pointnet2-ops"
+needs = ["torch"]
+
+[additions.decisions.at]
+file = "https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/M2T2/pointnet2_ops/setup.py"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "pip >=26.2.2"
+reason = "security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "certifi >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "ca-certificates >=2026.10.19"
+reason = "security floor"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "libstdcxx"
+reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torch from https://download.pytorch.org/whl/cu124 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchaudio from https://download.pytorch.org/whl/cu124 "
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "setuptools <82"
+reason = "setuptools 82 removed pkg_resources, which build scripts import"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "gxx_linux-64 12.*"
+reason = "GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "cuda-nvcc_linux-64 12.4.*"
+reason = "the CUDA version of the chosen torch, for the projects that are compiled against it"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "activation CUDA_HOME=$CONDA_PREFIX"
+reason = "the build of torch extensions looks for nvcc there"
+
+[[additions.decisions]]
+kind = "known-fact"
+entry = "torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1"
+reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there"
+
+[resolution]
+stand_in = []
+overrides = []
+conda_constraints = []
+solves = 2
+
+[[resolution.packages]]
+name = "absl-py"
+version = "2.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "accelerate"
+version = "0.23.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "addict"
+version = "2.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-doc"
+version = "0.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "annotated-types"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "anthropic"
+version = "2.25.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "anyio"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "asttokens"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "attrs"
+version = "26.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "beautifulsoup4"
+version = "4.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "blinker"
+version = "1.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "boto3"
+version = "1.45.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "botocore"
+version = "1.45.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cffi"
+version = "2.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "charset-normalizer"
+version = "3.5.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "click"
+version = "8.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cloudpickle"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "coacd"
+version = "1.0.14"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "colorlog"
+version = "6.12.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "comm"
+version = "0.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "compress-json"
+version = "1.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "compress-pickle"
+version = "2.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "configargparse"
+version = "1.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "contourpy"
+version = "1.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cryptography"
+version = "51.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "cycler"
+version = "0.12.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dash"
+version = "4.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "dataclasses-json"
+version = "0.6.7"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "decorator"
+version = "5.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "deprecated"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "diffusers"
+version = "0.35.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "docker-pycreds"
+version = "0.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "docstring-parser"
+version = "0.18.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "editdistance"
+version = "0.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "einops"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "embreex"
+version = "4.4.0.post1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "etils"
+version = "1.13.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "exceptiongroup"
+version = "1.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "executing"
+version = "2.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "farama-notifications"
+version = "0.0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fastjsonschema"
+version = "2.22.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "filelock"
+version = "4.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "flask"
+version = "3.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fonttools"
+version = "4.65.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "fsspec"
+version = "2026.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ftfy"
+version = "6.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitdb"
+version = "4.0.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gitpython"
+version = "3.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "glfw"
+version = "2.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "grpcio"
+version = "1.86.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gym"
+version = "0.23.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gym-notices"
+version = "0.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "gymnasium"
+version = "1.2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h11"
+version = "0.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "h5py"
+version = "3.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hf-xet"
+version = "1.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hidapi"
+version = "0.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore"
+version = "1.0.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpcore2"
+version = "2.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx"
+version = "0.29.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx-sse"
+version = "0.4.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "httpx2"
+version = "2.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "huggingface-hub"
+version = "0.36.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "hydra-core"
+version = "1.3.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "idna"
+version = "3.22"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio"
+version = "2.38.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "imageio-ffmpeg"
+version = "0.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-metadata"
+version = "9.0.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "importlib-resources"
+version = "7.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "iniconfig"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "iopath"
+version = "0.1.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipython"
+version = "8.39.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ipywidgets"
+version = "8.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "isaacsim"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-app"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-asset"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-benchmark"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-code-editor"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-core"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-cortex"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-example"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-kit"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-kit-sdk"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-extscache-physics"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-gui"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-kernel"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-replicator"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-rl"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot-motion"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-robot-setup"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-ros1"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-ros2"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-sensor"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-storage"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-template"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-test"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "isaacsim-utils"
+version = "4.2.0.2"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "itsdangerous"
+version = "2.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "janus"
+version = "2.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jedi"
+version = "0.20.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jinja2"
+version = "3.1.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jiter"
+version = "0.18.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jmespath"
+version = "1.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "joblib"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema"
+version = "4.26.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jsonschema-specifications"
+version = "2025.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyter-core"
+version = "5.9.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "jupyterlab-widgets"
+version = "3.0.17"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "kiwisolver"
+version = "1.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lazy-loader"
+version = "0.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "libigl"
+version = "2.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "llvmlite"
+version = "0.50.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "loguru"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "lxml"
+version = "6.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "m2t2"
+version = "1.0.0"
+
+[[resolution.packages]]
+name = "manifold3d"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mapbox-earcut"
+version = "2.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown"
+version = "3.10.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markdown-it-py"
+version = "4.4.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "markupsafe"
+version = "3.0.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "marshmallow"
+version = "3.26.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib"
+version = "3.10.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "matplotlib-inline"
+version = "0.2.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mcp"
+version = "1.30.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mdurl"
+version = "0.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "meshcat"
+version = "0.3.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mink"
+version = "0.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "moviepy"
+version = "2.2.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mpmath"
+version = "1.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mujoco"
+version = "3.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "mypy-extensions"
+version = "1.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "narwhals"
+version = "2.30.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nbformat"
+version = "5.11.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nest-asyncio"
+version = "1.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "networkx"
+version = "3.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ninja"
+version = "1.13.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numba"
+version = "0.68.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy"
+version = "1.26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "numpy-quaternion"
+version = "2024.0.14"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvdiffrast"
+version = "0.4.0"
+
+[[resolution.packages]]
+name = "nvidia-cublas-cu12"
+version = "12.4.5.8"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-cupti-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-nvrtc-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cuda-runtime-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cudnn-cu12"
+version = "9.1.0.70"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "nvidia-cufft-cu12"
+version = "11.2.1.3"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-curand-cu12"
+version = "10.3.5.147"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-curobo"
+version = "0"
+
+[[resolution.packages]]
+name = "nvidia-cusolver-cu12"
+version = "11.6.1.9"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-cusparse-cu12"
+version = "12.3.1.170"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nccl-cu12"
+version = "2.21.5"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "nvidia-nvtx-cu12"
+version = "12.4.127"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "omegaconf"
+version = "2.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "omni-isaac-lab"
+version = "0.30.7"
+
+[[resolution.packages]]
+name = "omni-isaac-lab-assets"
+version = "0.1.4"
+
+[[resolution.packages]]
+name = "omni-isaac-lab-tasks"
+version = "0.10.18"
+
+[[resolution.packages]]
+name = "omniverse-kit"
+version = "106.1.0.140981"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "onnx"
+version = "1.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "open-clip-torch"
+version = "2.32.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "open3d"
+version = "0.19.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "openai"
+version = "3.76.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opencv-python"
+version = "4.11.0.86"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "opentelemetry-api"
+version = "1.46.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "osqp"
+version = "0.6.7.post3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "packaging"
+version = "26.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pandas"
+version = "2.3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "parso"
+version = "0.8.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pexpect"
+version = "4.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pillow"
+version = "9.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pip"
+version = "26.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "platformdirs"
+version = "4.12.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plotly"
+version = "7.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pluggy"
+version = "1.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "plyfile"
+version = "1.1.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pointnet2-ops"
+version = "0"
+
+[[resolution.packages]]
+name = "portalocker"
+version = "4.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prettytable"
+version = "3.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "proglog"
+version = "0.1.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "promise"
+version = "2.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "prompt-toolkit"
+version = "3.0.53"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "protobuf"
+version = "3.20.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "psutil"
+version = "5.9.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "ptyprocess"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pure-eval"
+version = "0.2.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pybind11"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycollada"
+version = "0.9.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pycparser"
+version = "3.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic"
+version = "2.14.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-core"
+version = "2.50.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pydantic-settings"
+version = "2.15.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygame"
+version = "2.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyglet"
+version = "1.5.31"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygltflib"
+version = "1.16.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pygments"
+version = "2.21.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyjwt"
+version = "2.15.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyngrok"
+version = "9.1.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pynndescent"
+version = "0.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pynput"
+version = "1.8.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyopengl"
+version = "4.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyparsing"
+version = "3.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyperclip"
+version = "1.11.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyquaternion"
+version = "0.9.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytest"
+version = "9.2.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dateutil"
+version = "3.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-dotenv"
+version = "1.2.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-multipart"
+version = "0.0.32"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "python-xlib"
+version = "0.33"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pytorch3d"
+version = "0"
+
+[[resolution.packages]]
+name = "pytz"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyyaml"
+version = "6.0.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "pyzmq"
+version = "27.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "qdldl"
+version = "0.1.9.post1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "qpsolvers"
+version = "4.14.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "quadprog"
+version = "0.1.13"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "referencing"
+version = "0.37.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "regex"
+version = "2026.9.29"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "requests"
+version = "2.34.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "retrying"
+version = "1.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rich"
+version = "15.0.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rl-games"
+version = "1.6.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "robosuite"
+version = "1.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rpds-py"
+version = "0.30.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rsl-rl"
+version = "2.0.2"
+
+[[resolution.packages]]
+name = "rsl-rl-lib"
+version = "2.3.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "rtree"
+version = "1.4.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "s3fs"
+version = "0.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "s3transfer"
+version = "0.19.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "safetensors"
+version = "0.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sapien"
+version = "3.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-image"
+version = "0.24.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scikit-learn"
+version = "1.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "scipy"
+version = "1.15.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "seaborn"
+version = "0.13.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sentence-transformers"
+version = "4.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sentry-sdk"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setproctitle"
+version = "1.3.8"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "setuptools-scm"
+version = "10.3.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shapely"
+version = "2.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shellingham"
+version = "1.5.4"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "shortuuid"
+version = "1.0.13"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "six"
+version = "1.17.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "skrl"
+version = "2.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "smmap"
+version = "5.0.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sniffio"
+version = "1.3.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "soupsieve"
+version = "2.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sse-starlette"
+version = "3.5.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stable-baselines3"
+version = "2.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "stack-data"
+version = "0.6.3"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "starlette"
+version = "1.7.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "svg-path"
+version = "7.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "sympy"
+version = "1.13.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tabulate"
+version = "0.10.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard"
+version = "2.20.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboard-data-server"
+version = "0.7.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tensorboardx"
+version = "2.6.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "termcolor"
+version = "3.3.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "threadpoolctl"
+version = "3.8.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tifffile"
+version = "2025.5.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "timm"
+version = "1.0.32"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tokenizers"
+version = "0.22.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "toml"
+version = "0.10.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tomli"
+version = "2.5.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torch"
+version = "2.5.1+cu124"
+index = "https://download.pytorch.org/whl/cu124"
+
+[[resolution.packages]]
+name = "torchaudio"
+version = "2.5.1+cu124"
+index = "https://download.pytorch.org/whl/cu124"
+
+[[resolution.packages]]
+name = "torchmetrics"
+version = "0.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "torchvision"
+version = "0.20.1+cu124"
+index = "https://download.pytorch.org/whl/cu124"
+
+[[resolution.packages]]
+name = "tornado"
+version = "6.5.10"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tqdm"
+version = "4.70.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "traitlets"
+version = "5.16.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "transformers"
+version = "4.57.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "transforms3d"
+version = "0.4.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "trimesh"
+version = "5.2.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "triton"
+version = "3.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "truststore"
+version = "0.10.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typer"
+version = "0.29.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-extensions"
+version = "4.16.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspect"
+version = "0.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "typing-inspection"
+version = "0.4.5"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "tzdata"
+version = "2026.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "u-msgpack-python"
+version = "2.9.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "umap-learn"
+version = "0.5.12"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "urllib3"
+version = "2.8.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "uvicorn"
+version = "0.54.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "vcs-versioning"
+version = "2.6.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "vhacdx"
+version = "0.1.1"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wandb"
+version = "0.12.21"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "warp-lang"
+version = "1.19.0"
+index = "https://pypi.nvidia.com/"
+
+[[resolution.packages]]
+name = "wcwidth"
+version = "0.9.6"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "werkzeug"
+version = "3.1.9"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wheel"
+version = "0.48.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "widgetsnbextension"
+version = "4.0.16"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "wrapt"
+version = "2.5.2"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "xatlas"
+version = "0.0.11"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "xxhash"
+version = "4.1.0"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "yourdfpy"
+version = "0.0.60"
+index = "https://pypi.org/simple"
+
+[[resolution.packages]]
+name = "zipp"
+version = "4.1.2"
+index = "https://pypi.org/simple"
+
+[[resolution.conda]]
+name = "antlr-python-runtime"
+spec = "==4.9.3"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/antlr4-python3-runtime/4.9.3/"
+
+[[resolution.conda]]
+name = "evdev"
+spec = "==1.9.3"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/evdev/1.9.3/"
+
+[[resolution.conda]]
+name = "pathtools"
+spec = "==0.1.2"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/pathtools/0.1.2/"
+
+[[resolution.decisions]]
+kind = "skipped"
+subject = "requirements of open3d 0.19.0 for other platforms"
+reason = "its files differ in what they ask for; those of the file that is installed here are used"
+
+[resolution.decisions.at]
+file = "https://pypi.org/project/open3d/0.19.0/"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "antlr4-python3-runtime"
+version = "4.9.3"
+conda_name = "antlr-python-runtime"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "evdev"
+version = "1.9.3"
+conda_name = "evdev"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "pathtools"
+version = "0.1.2"
+conda_name = "pathtools"

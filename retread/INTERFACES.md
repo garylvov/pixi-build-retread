@@ -4,14 +4,15 @@
 
 | File | Function | Does |
 |---|---|---|
-| `intent.rs` | `load(manifest: &Path) -> Result<Workspace>` | reads pixi.toml, merges features per environment, keeps line numbers |
+| `intent.rs` | `load(manifest: &Path) -> Result<Workspace>` | reads pixi.retread.toml, merges features per environment, keeps line numbers |
 | `detect.rs`, `detect/*` | `detect(ws: &Workspace, env: &Environment, store: &Store) -> Result<Additions>` | imports, requirements files, subpackages of every path and git dependency |
-| `facts.rs`, `facts.toml` | `apply(env: &Environment, found: &Additions) -> Result<Additions>` | known-facts table and minimum versions |
+| `facts.rs`, `facts.toml` | `apply(env: &Environment, found: &Additions, files: &dyn Fn(&str) -> Result<Vec<String>>) -> Result<Additions>` | known-facts table and minimum versions |
 | `resolve.rs`, `resolve/*` | `resolve(ws: &Workspace, env: &Environment, add: &Additions, held: &[LockedPackage], uv: &Tool, store: &Store) -> Result<Resolution>` | at most `MAX_SOLVES` uv solves, each started from the versions in `held` |
 | `lockfile.rs` | `input_key(ws, env, store) -> Result<String>`, `read(ws, env) -> Result<Option<EnvironmentLock>>`, `write(ws, &EnvironmentLock) -> Result<()>` | committed lock |
 | `store.rs`, `store/*` | `Store::open(ws_root: &Path) -> Result<Store>`, `store.checkout(url, rev) -> Result<Checkout>`, `store.cached(kind, key, build) -> Result<PathBuf>`, `store.scratch() -> Result<TempDir>`, `store.describe() -> Vec<String>` | content store, storage detection, budget |
 | `tools.rs` | `uv() -> Result<Tool>`, `pixi() -> Result<Tool>`; `Tool { path, version }` | finds a tool and checks its minimum version |
 | `emit.rs` | `write(ws: &Workspace, locks: &[EnvironmentLock]) -> Result<PathBuf>` | generated full manifest `.retread/pixi.toml` |
+| `compile.rs`, `compile_project.py` | `requirement(&Compiled, Option<&Requirement>) -> Requirement`, `write(retread: &Path, all) -> Result<()>` | projects in `.retread/build/` that compile the real ones once torch is installed |
 | `issues.rs` | `collect(&[EnvironmentReport], &[Box<Problem>]) -> Vec<Issue>`, `of_decision(&Decision) -> Option<Issue>`, `json(&[Issue]) -> String`, `text(&[Issue]) -> String` | one record per warning or error, for `.retread/issues.json` and the terminal |
 | `conda.rs` | `locked(text) -> BTreeMap<String, Vec<Package>>` | the conda packages of each environment in a pixi.lock, with the hashes of their files |
 | `report.rs` | `text(storage, reports, issues, not_generated) -> String`, `json(..)` with the same arguments, `log(environment, report) -> String`, `explain(ws, locks, package) -> String` | the terminal and `.retread/log/<environment>.txt` |
@@ -42,14 +43,17 @@
   Each lock is saved as soon as its environment needs no further solve, so an interrupted run keeps what it has.
 - A project of the same source that only an import asks for is left out when it cannot load in the environment (importing it
   needs a module such as isaaclab that only the user chooses), or when it has native code and does not build.
+- Compiled packages that state no requirements at all on PyPI can still have some: pyarrow 26 refuses numpy 1 when it is loaded.
+  `add_unstated` takes the limits on selected packages from the same release on conda-forge. If conda-forge does not have the
+  release yet, only the lower limits of the one before it count. They can be relaxed like any other limit.
 - `clashes` compares the code files of all selected wheels by the list at the end of each archive, read with range requests
-  (`resolve/files.rs`). `settle_clashes` settles what pixi.toml leaves open: of two variants of
-  one release the one that pixi.toml names stays, else the one that has all code of the other, and for different releases older ones are tried that need only one of the
+  (`resolve/files.rs`). `settle_clashes` settles what pixi.retread.toml leaves open: of two variants of
+  one release the one that pixi.retread.toml names stays, else the one that has all code of the other, and for different releases older ones are tried that need only one of the
   packages. No limit is given up for it. What stays is the warning `files-clash`.
 - Every test build goes through `Store::run_build`, which bounds the compilers of all builds together by the workers.
 - A release with source only is test-built (`leave_unbuilt`), because its metadata does not say that a C library is missing.
-  What does not build is left out with a warning, unless pixi.toml names it or conda brings a package of that name.
-- A project of pixi.toml that states no build system (no `[build-system]`, setup.cfg or setup.py) and does not build is not
+  What does not build is left out with a warning, unless pixi.retread.toml names it or conda brings a package of that name.
+- A project of pixi.retread.toml that states no build system (no `[build-system]`, setup.cfg or setup.py) and does not build is not
   installed, as in uv. Its direct dependencies stand in for it (`Additions::not_installed`, `Resolution::stand_in`), with a
   warning. The solver still sees the project, so its limits can be relaxed like those of any other.
 - The log names every module that a folder on `sys.path` provides, and the projects inside a project, whose files are not read.
@@ -58,7 +62,7 @@
 - Compare every selected package's wheels with the declared glibc of the platform. No match is a `Problem` that names the
   glibc needed and the platform line to change. (Isaac Sim 5.1 needs 2.35; with 2.34 pixi silently read Windows metadata.)
 - pixi solves conda first and does not tell it the PyPI limits. So an environment with a conda package that has Python code
-  gets `constraints` with the limits of the PyPI entries of pixi.toml. They only hold for packages conda needs anyway. The
+  gets `constraints` with the limits of the PyPI entries of pixi.retread.toml. They only hold for packages conda needs anyway. The
   exact versions of uv would be too strict: conda-forge's cloudpickle 3.1.3 needs Python 3.11, that of PyPI does not.
 - Source-only on PyPI and the same version on conda-forge: take it from conda (`TakenFromConda`), unless the conda package
   depends on a package that the environment has from PyPI. Example: flatdict 4.0.1 is taken; sentence-transformers 2.2.2 is

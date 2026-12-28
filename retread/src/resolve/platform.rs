@@ -104,6 +104,10 @@ impl Target {
         })
     }
 
+    pub(super) fn subdir_name(&self) -> &'static str {
+        self.subdir.name
+    }
+
     /// The `tool.uv.environments` entry.
     pub(super) fn uv_environment(&self) -> String {
         format!("sys_platform == '{}' and platform_machine == '{}'", self.subdir.sys_platform, self.subdir.machine)

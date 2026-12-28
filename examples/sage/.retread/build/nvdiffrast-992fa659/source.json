@@ -1,0 +1,17 @@
+{
+  "name": "nvdiffrast",
+  "version": "0.4.0",
+  "git": "https://github.com/NVlabs/nvdiffrast.git",
+  "rev": "253ac4fcea7de5f396371124af597e6cc957bfae",
+  "subdirectory": "",
+  "cuda": true,
+  "headers": [],
+  "newer_standard": false,
+  "optional": [
+    "_nvdiffrast_c",
+    "nvdiffrast"
+  ],
+  "needs": [
+    "torch"
+  ]
+}
