@@ -15,6 +15,6 @@
     "environment": "default",
     "driver": "615.71.10",
     "lock": "d14a8376e70540e9ca19f08332382be8aa62bf728c9e067686752d9f336cf052",
-    "failure": "task smoke-gpu: signal: 11 (SIGSEGV)"
+    "failure": "task smoke-gpu: crashed in native code (SIGSEGV), in librtx.scenedb.plugin.so"
   }
 ]

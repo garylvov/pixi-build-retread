@@ -108,7 +108,7 @@ fn advice(all: &[Tested], name: &str, driver: &str, lock: &str) -> Option<String
     match (here.map(|t| &t.failure), working.is_empty()) {
         (Some(None), _) | (None, true) => None,
         (Some(Some(failure)), true) => {
-            Some(format!("`{name}` fails with NVIDIA driver {driver}: {failure}. No other driver was tested with this lock"))
+            Some(format!("`{name}` fails with NVIDIA driver {driver}: {failure}. No other driver was tested with this lock: `retread test --env {name}` on a computer with another one shows whether the driver is the cause"))
         }
         (Some(Some(failure)), false) => Some(format!(
             "`{name}` fails with NVIDIA driver {driver}: {failure}. The same lock works with {}, so look at the driver or the card first",

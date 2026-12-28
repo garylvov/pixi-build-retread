@@ -10,9 +10,9 @@
 
 use std::{
     collections::BTreeSet,
-    os::unix::process::CommandExt,
+    os::unix::process::{CommandExt, ExitStatusExt},
     path::{Path, PathBuf},
-    process::Command,
+    process::{Command, ExitStatus},
 };
 
 use crate::{
@@ -291,7 +291,7 @@ fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result
         return Ok(None);
     }
     let text = String::from_utf8_lossy(&std::fs::read(&log).map_err(|e| io("read", &log, &e))?).into_owned();
-    let crash = crash(status.code(), &text);
+    let crash = crash(exit_code(status), &text);
     if let Some(crash) = &crash {
         println!("    {crash}");
     }
@@ -302,11 +302,16 @@ fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result
     Ok(Some(crash.unwrap_or_else(|| status.to_string())))
 }
 
+/// As a shell reports it: 128 more than the signal when one ended the program.
+fn exit_code(status: ExitStatus) -> i32 {
+    status.code().or_else(|| status.signal().map(|signal| 128 + signal)).unwrap_or(1)
+}
+
 /// Says that a program crashed instead of failing with an error: the signal, the library at the top of the crash report that is
 /// not one of the system's, and the line of Python that ran. A shell reports signal N as exit code 128 + N.
-fn crash(code: Option<i32>, log: &str) -> Option<String> {
+fn crash(code: i32, log: &str) -> Option<String> {
     const SYSTEM: [&str; 7] = ["libc.", "libpthread", "ld-linux", "libstdc++", "libgcc_s", "libm.", "libdl"];
-    let signal = match code? - 128 {
+    let signal = match code - 128 {
         4 => "SIGILL, an instruction that this CPU does not have",
         6 => "SIGABRT, it stopped itself",
         7 => "SIGBUS",
@@ -491,12 +496,15 @@ mod tests {
     #[test]
     fn a_crash_is_explained_by_its_own_report() {
         let kit = "[Fatal] 000: libc.so.6!__sigaction+0x50 (??:?)\n[Fatal] 001: librtx.scenedb.plugin.so!void std::vector<int>\n";
-        assert_eq!(crash(Some(139), kit).unwrap(), "crashed in native code (SIGSEGV), in librtx.scenedb.plugin.so");
+        assert_eq!(crash(139, kit).unwrap(), "crashed in native code (SIGSEGV), in librtx.scenedb.plugin.so");
         let python = "cannot open libx.so: no such file\nFatal Python error: Segmentation fault\n\nCurrent thread 0x1 (most recent call first):\n  \
                       File \"<frozen importlib._bootstrap>\", line 241 in _call\n  File \"/a/b.py\", line 3 in run\n";
-        assert_eq!(crash(Some(139), python).unwrap(), "crashed in native code (SIGSEGV), while Python ran File \"/a/b.py\", line 3 in run");
-        assert_eq!(crash(Some(1), kit), None);
-        assert_eq!(crash(Some(124), kit), None);
+        assert_eq!(crash(139, python).unwrap(), "crashed in native code (SIGSEGV), while Python ran File \"/a/b.py\", line 3 in run");
+        // `timeout` ends itself with the signal that ended the task, and a shell returns 128 more than the signal.
+        assert_eq!(exit_code(ExitStatus::from_raw(11)), 139);
+        assert_eq!(exit_code(ExitStatus::from_raw(139 << 8)), 139);
+        assert_eq!(crash(1, kit), None);
+        assert_eq!(crash(124, kit), None);
     }
 
     #[test]
