@@ -1,4 +1,4 @@
-# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# For retread, not for pixi: https://github.com/garylvov/retread
 # The smallest Isaac Sim. `retread test` starts it on a computer with a GPU, and remembers which NVIDIA drivers it works with.
 # To run Isaac Sim you have to accept NVIDIA's licence yourself: OMNI_KIT_ACCEPT_EULA=YES.
 

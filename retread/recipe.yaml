@@ -1,0 +1,58 @@
+# The conda package. Versions come from the files that already state them.
+# Build it with: rattler-build build --experimental --recipe retread/recipe.yaml --output-dir output
+schema_version: 1
+
+context:
+  # conda has no `-` in versions: 5.0.0-alpha.1 is 5.0.0a1.
+  version: ${{ load_from_file("Cargo.toml").package.version | replace("-alpha.", "a") | replace("-beta.", "b") | replace("-rc.", "rc") }}
+  rust: ${{ load_from_file("rust-toolchain.toml").toolchain.channel }}
+  uv: ${{ load_from_file("src/facts.toml").minimum.uv.version }}
+  pixi: ${{ load_from_file("src/facts.toml").minimum.pixi.version }}
+
+package:
+  name: retread
+  version: ${{ version }}
+
+source:
+  - path: .
+  - path: ../LICENSE
+
+build:
+  number: 0
+  skip:
+    - not linux
+  script:
+    - cargo test --locked
+    - cargo install --locked --no-track --path . --root $PREFIX
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - rust_${{ target_platform }} ==${{ rust }}
+    # The program then runs on computers with this glibc or a newer one.
+    - sysroot_${{ target_platform }} ==2.17
+    # The unit tests run them.
+    - uv >=${{ uv }}
+    - pixi >=${{ pixi }}
+    - git
+  run:
+    - uv >=${{ uv }}
+    - pixi >=${{ pixi }}
+    - git
+  run_constraints:
+    - __glibc >=2.17
+
+tests:
+  - script:
+      - retread --version
+      - retread --help
+  - package_contents:
+      bin:
+        - retread
+
+about:
+  homepage: https://github.com/garylvov/retread
+  repository: https://github.com/garylvov/retread
+  summary: One lock for conda and PyPI from a short pixi.retread.toml. Finds your dependencies, solves with uv, installs with pixi.
+  license: BSD-3-Clause
+  license_file: LICENSE

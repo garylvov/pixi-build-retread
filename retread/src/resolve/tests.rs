@@ -771,6 +771,7 @@ fn uv_is_asked_about_a_package_with_the_index_it_came_from() {
 
 /// Seen with cyclonedds 0.10.2, whose build needs a C library that its metadata does not mention.
 #[test]
+#[cfg_attr(not(target_arch = "x86_64"), ignore = "its environment is for x86, and a build can only be tried on the same CPU type")]
 fn a_release_that_does_not_build_is_left_out_unless_someone_wants_it() {
     let cyclonedds = package("cyclonedds", "0.10.2", &[]).replace("wheels = [{", "sdist = { url = \"https://files.pythonhosted.org/c.tar.gz\" }\nunused = [{");
     let with = || locked(&(root(&["sdk"]) + &package("sdk", "1", &["cyclonedds"]) + &cyclonedds));
@@ -791,6 +792,7 @@ fn a_release_that_does_not_build_is_left_out_unless_someone_wants_it() {
 
 /// Seen with openfold, which pins dm-tree 0.1.6. That has only source, and later releases have wheels.
 #[test]
+#[cfg_attr(not(target_arch = "x86_64"), ignore = "its environment is for x86, and a build can only be tried on the same CPU type")]
 fn a_pin_on_a_release_that_does_not_build_is_dropped_before_the_package() {
     let source = package("dm-tree", "0.1.6", &[]).replace("wheels = [{", "sdist = { url = \"https://files.pythonhosted.org/d.tar.gz\" }\nunused = [{");
     let pinned = || locked(&(root(&["a", "dm-tree"]) + &package("a", "1", &[]) + &source));

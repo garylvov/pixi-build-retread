@@ -1,4 +1,4 @@
-# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# For retread, not for pixi: https://github.com/garylvov/retread
 # Isaac Sim 6, a newer Newton than Isaac Sim pins, a fork of curobo that is compiled with torch, and projects from one repository.
 # To run Isaac Sim you have to accept NVIDIA's licence yourself: OMNI_KIT_ACCEPT_EULA=YES.
 

@@ -1,4 +1,4 @@
-# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# For retread, not for pixi: https://github.com/garylvov/retread
 # Only what a person decides. numpy and tqdm are not listed: retread finds them in the code.
 [workspace]
 name = "my-project"

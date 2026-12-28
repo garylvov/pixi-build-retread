@@ -1,4 +1,4 @@
-# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# For retread, not for pixi: https://github.com/garylvov/retread
 # Compiles its GPU kernels with Warp when it runs.
 
 [workspace]

@@ -1,4 +1,4 @@
-# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# For retread, not for pixi: https://github.com/garylvov/retread
 # A research repository without a pyproject.toml. Its environment.yml names three CUDA projects in submodules, which are compiled against
 # torch when they are installed. It asks for Python 3.7 and torch 1.12; what is written here wins.
 

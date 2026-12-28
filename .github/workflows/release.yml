@@ -1,0 +1,67 @@
+# Builds, tests and tries the conda package on x86 and ARM. A tag `v` + the version of retread/Cargo.toml also publishes it, and only if
+# both builds pass. Started by hand, it never publishes.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RATTLER_BUILD: rattler-build ==0.82.0
+
+jobs:
+  build:
+    name: build (${{ matrix.platform }})
+    if: github.repository == 'garylvov/retread'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-64, runner: ubuntu-24.04 }
+          - { platform: linux-aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
+        with:
+          run-install: false
+      - name: The tag is the version
+        if: github.event_name == 'push'
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" retread/Cargo.toml
+      - name: Build and test
+        run: pixi exec --spec "$RATTLER_BUILD" rattler-build build --experimental --recipe retread/recipe.yaml --output-dir "$RUNNER_TEMP/channel"
+      # The committed solution of the example is for x86.
+      - name: Install the package and test an example with it
+        if: matrix.platform == 'linux-64'
+        working-directory: examples/small
+        run: |
+          pixi global install --channel "file://$RUNNER_TEMP/channel" --channel conda-forge retread
+          export PATH="$HOME/.pixi/bin:$PATH"
+          retread check
+          retread test --env default
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ matrix.platform }}
+          path: ${{ runner.temp }}/channel/${{ matrix.platform }}/*.conda
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
+        with:
+          run-install: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: package-*
+          merge-multiple: true
+      - name: Publish to https://prefix.dev/garylvov
+        env:
+          PREFIX_API_KEY: ${{ secrets.PREFIX_API_KEY }}
+        run: pixi exec --spec "$RATTLER_BUILD" rattler-build upload prefix --channel garylvov retread-*.conda

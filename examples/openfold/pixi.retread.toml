@@ -1,4 +1,4 @@
-# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# For retread, not for pixi: https://github.com/garylvov/retread
 # Its setup.py imports torch and compiles CUDA code. Its environment.yml mixes conda-forge, bioconda, PyPI, a git repository and
 # flash-attn, which PyPI has only as source. It asks for torch 2.5; what is written here wins.
 

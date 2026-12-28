@@ -1,4 +1,4 @@
-# For retread, not for pixi: https://github.com/garylvov/pixi-build-retread
+# For retread, not for pixi: https://github.com/garylvov/retread
 # Its setup.py imports torch. Its requirements files ask for mmcv below 2.2, which nobody built for this torch: retread compiles
 # release 2.1.0 of it, with CUDA. They also name a package without files for this Python.
 

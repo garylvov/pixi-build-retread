@@ -44,6 +44,7 @@ const USAGE: &str = "usage:
   retread test --env NAME... [--manifest PATH]
   retread check [--json]
   retread explain PACKAGE
+  retread --version | --help
 The manifest is ./pixi.retread.toml unless --manifest names another.";
 
 const MANIFEST: &str = "pixi.retread.toml";
@@ -105,11 +106,18 @@ enum Action {
     Explain {
         package: String,
     },
+    Version,
+    Help,
 }
 
 fn parse(arguments: &[String]) -> std::result::Result<Action, String> {
     let (command, rest) = arguments.split_first().ok_or("no command")?;
     let unknown = |argument: &str| format!("unknown argument `{argument}`");
+    match (command.as_str(), rest) {
+        ("--version", []) => return Ok(Action::Version),
+        ("--help", []) => return Ok(Action::Help),
+        _ => {}
+    }
     match command.as_str() {
         "lock" => {
             let (mut environments, mut json, mut manifest) = (Vec::new(), false, None);
@@ -192,6 +200,14 @@ fn parse(arguments: &[String]) -> std::result::Result<Action, String> {
 fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     match parse(&arguments) {
+        Ok(Action::Version) => {
+            println!("retread {}", env!("CARGO_PKG_VERSION"));
+            ExitCode::SUCCESS
+        }
+        Ok(Action::Help) => {
+            println!("{USAGE}");
+            ExitCode::SUCCESS
+        }
         Ok(Action::Lock {
             environments,
             upgrade,
