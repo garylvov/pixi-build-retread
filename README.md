@@ -3,9 +3,9 @@
 One lock for conda and PyPI, from a short `pixi.retread.toml`. retread finds what your code imports, solves every environment with uv,
 loosens limits only where nothing else fits, and tells you what it did. Your `pixi.retread.toml` always wins.
 
-Linux, uv 0.13.10 or newer, pixi 0.86.0 or newer.
+Linux, x86 or ARM. The package brings uv, and a pixi of its own:
 
-    cargo install --path retread    # in a clone of this repository
+    pixi global install --channel https://prefix.dev/garylvov --channel conda-forge retread
 
 ```toml
 # pixi.retread.toml, in the syntax of pixi.toml
