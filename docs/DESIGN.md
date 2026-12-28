@@ -57,6 +57,9 @@ Everything here is a warning in `.retread/issues.json` and in the log of the env
 | A project of pixi.retread.toml states no build system and does not build | its dependencies are installed, not the project |
 | A package that pixi.retread.toml names cannot be installed | error |
 
+Whether a release builds can only be tried on the same CPU type. An ARM computer that locks for x86 does not try it, so such a failure shows at
+installation.
+
 Not seen by any solver: a library that needs another version than its metadata says. The import check after an install
 (`retread test`) finds those. The remedy is a limit in pixi.retread.toml, because the metadata is wrong at its source.
 

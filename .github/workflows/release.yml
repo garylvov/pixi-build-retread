@@ -18,6 +18,7 @@ jobs:
     name: build (${{ matrix.platform }})
     if: github.repository == 'garylvov/retread'
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { platform: linux-64, runner: ubuntu-24.04 }
