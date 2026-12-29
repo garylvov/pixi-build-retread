@@ -28,6 +28,20 @@ An index that only a dependency names, in its own `tool.uv.sources`, is not used
 If they have no fitting release, it is used with a warning. Name the index in `pixi.retread.toml` to choose it yourself. The
 repositories and paths that a dependency names are always followed.
 
+## What it prints while it works
+
+Every line on stderr starts with the time since the start. In a log file, a step that takes longer than 5 seconds is named, and
+whatever still runs is named again after 30 seconds of silence, with how far it is: which run of uv and what for, how many packages
+are in place, how many files are compiled, how many modules are imported, or the last line that uv, pixi or a smoke task printed. On a terminal the same is
+in one line at the bottom that is updated.
+
+Warnings do not wait for the end: `retread lock` counts them by kind when an environment is saved, `retread install` and `retread test` name the kinds that
+the lock has and show what pixi warns about, and a test names the modules that do not load while it runs. The whole text is in the table of `retread lock` and
+`retread check`, and in `.retread/issues.json`.
+
+pixi shows nothing of a compilation that succeeds. retread says when one starts, ends, or is tried again because the memory ran out, and keeps all that the
+compilers print in `.retread/output/ENVIRONMENT/compile-PACKAGE.log`, which git ignores.
+
 ## Testing an environment
 
 A lock says that versions fit according to their metadata. `retread test` finds what metadata does not say, on the machine it

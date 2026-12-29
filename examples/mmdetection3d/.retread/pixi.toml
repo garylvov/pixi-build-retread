@@ -63,9 +63,9 @@ kwarray = "*"
 lmdb = "*"
 lyft-dataset-sdk = "*"
 matplotlib = "*"
-mmcv = { path = "build/mmcv-e306e532" }
+mmcv = { path = "build/mmcv-427b8592" }
 mmdet = ">=3.0.0, <3.3.0"
-mmdet3d = { path = "build/mmdet3d-9143b5d5" }
+mmdet3d = { path = "build/mmdet3d-17d63ada" }
 mmengine = ">=0.3.0"
 networkx = ">=2.5"
 ninja = "*"
@@ -348,8 +348,8 @@ no-build-isolation = ["mmcv", "mmdet3d"]
 
 [feature.retread-default.pypi-options.dependency-overrides]
 waymo-open-dataset-tf-2-6-0 = { version = "*", env-markers = "python_version < '0'" }
-mmdet3d = { path = "build/mmdet3d-9143b5d5" }
-mmcv = { path = "build/mmcv-e306e532" }
+mmdet3d = { path = "build/mmdet3d-17d63ada" }
+mmcv = { path = "build/mmcv-427b8592" }
 
 [feature.retread-default.activation.env]
 CUDA_HOME = "$CONDA_PREFIX"

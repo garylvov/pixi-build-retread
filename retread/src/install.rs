@@ -9,7 +9,7 @@
 //! first one that is loaded serves all: `GLIBCXX_3.4.30 not found` is a package that came after such a one.
 
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     os::unix::process::{CommandExt, ExitStatusExt},
     path::{Path, PathBuf},
     process::{Command, ExitStatus},
@@ -17,9 +17,9 @@ use std::{
 
 use crate::{
     compile::NOT_COMPILED,
-    declared_system,
+    declared_system, issues,
     lockfile::{self, LockState},
-    run_pixi,
+    pixi_error, progress, run_pixi,
     store::{Store, added_git_environment},
     tested,
     tools,
@@ -38,6 +38,8 @@ const ANY_GLIBC: &str = "99";
 /// Tasks of pixi.retread.toml that `retread test` runs: what a user's packages have to be able to do. The second only with a GPU.
 const SMOKE_TASKS: [&str; 2] = ["smoke", "smoke-gpu"];
 const SMOKE_LIMIT_S: &str = "900";
+/// Tells `compile_project.py` the folder for what the compilers print.
+const OUTPUT_VARIABLE: &str = "RETREAD_OUTPUT";
 /// How many lines with an error of a failed task are shown.
 const SMOKE_ERRORS: usize = 8;
 const LOAD_CPP: &str = "import ctypes, os, sys; _cpp = os.path.join(sys.base_prefix, 'lib', 'libstdc++.so.6'); os.path.exists(_cpp) and ctypes.CDLL(_cpp)\n";
@@ -96,7 +98,7 @@ pub fn lock_glibc(workspace: &Workspace, store: &Store, command: Option<&[String
     }
     std::fs::create_dir_all(&folder).map_err(|e| io("create", &folder, &e))?;
     std::fs::write(&path, text).map_err(|e| io("write", &path, &e))?;
-    run_pixi(workspace, store, &path, command.unwrap_or(&["lock".to_string()]))
+    run_pixi(workspace, store, &path, command.unwrap_or(&["lock".to_string()]), "pixi locks the C library")
 }
 
 /// Installs one environment from its lock and gives it a newer C library where the machine needs one.
@@ -110,8 +112,19 @@ pub fn install(workspace: &Workspace, store: &Store, name: &str) -> Result<()> {
         }
     };
     let manifest = generated(workspace);
-    pixi_install(pixi(workspace, store)?, &manifest, name)?;
     let installed = prefix(&manifest, name)?;
+    // Only for an installation that takes long enough to be shown, because reading a large pixi.lock takes seconds.
+    let mut all = None;
+    let mut from_pypi = BTreeMap::new();
+    let mut look = || {
+        let all = all.get_or_insert_with(|| own_subdir().and_then(|subdir| tested::count(workspace, name, subdir)));
+        let (conda_now, pypi_now) = count_installed(&installed, &mut from_pypi);
+        Some(match *all {
+            Some((conda, pypi)) => format!("{} of {conda} conda and {} of {pypi} PyPI packages are in place", conda_now.min(conda), pypi_now.min(pypi)),
+            None => format!("{conda_now} conda and {pypi_now} PyPI packages are in place"),
+        })
+    };
+    pixi_install(pixi(workspace, store)?, &manifest, name, &format!("installs `{name}`"), Some(&output_folder(workspace, name)), &mut look)?;
     load_cpp_first(&installed)?;
     if lock.additions.compiled.iter().any(|compiled| !compiled.optional.is_empty()) {
         tell_not_compiled(&installed, name);
@@ -132,7 +145,7 @@ pub fn install(workspace: &Workspace, store: &Store, name: &str) -> Result<()> {
     }
     let mut any = pixi(workspace, store)?;
     any.env("CONDA_OVERRIDE_GLIBC", ANY_GLIBC);
-    pixi_install(any, &own, "default")?;
+    pixi_install(any, &own, "default", "installs the C library", None, &mut || None)?;
     let library = prefix(&own, "default")?;
     let version = give(&python, &library)?;
     if version_parts(&version) < version_parts(&declared) {
@@ -144,7 +157,7 @@ pub fn install(workspace: &Workspace, store: &Store, name: &str) -> Result<()> {
         ));
     }
     let machine = machine.unwrap_or_else(|| "none".into());
-    eprintln!("glibc: this machine has {machine} and pixi.retread.toml declares {declared}, so the Python of `{name}` uses {version} from conda-forge");
+    progress::say(&format!("glibc: this machine has {machine} and pixi.retread.toml declares {declared}, so the Python of `{name}` uses {version} from conda-forge"));
     Ok(())
 }
 
@@ -152,6 +165,31 @@ pub fn install(workspace: &Workspace, store: &Store, name: &str) -> Result<()> {
 fn site_packages(prefix: &Path) -> BTreeSet<PathBuf> {
     let versions = std::fs::read_dir(prefix.join("lib")).into_iter().flatten().flatten();
     versions.filter_map(|entry| entry.path().join("site-packages").canonicalize().ok()).collect()
+}
+
+/// The conda and PyPI packages that are installed. `known` keeps which of the folders that describe a package are from PyPI,
+/// because conda packages have such folders too.
+fn count_installed(prefix: &Path, known: &mut BTreeMap<PathBuf, bool>) -> (usize, usize) {
+    let conda = std::fs::read_dir(prefix.join("conda-meta")).into_iter().flatten().flatten();
+    let conda = conda.filter(|entry| entry.path().extension().is_some_and(|end| end == "json")).count();
+    let mut pypi = 0;
+    for entry in site_packages(prefix).iter().flat_map(std::fs::read_dir).flatten().flatten() {
+        let path = entry.path();
+        if path.extension().is_some_and(|end| end == "dist-info") {
+            // The file is among the last ones that are written, so without it the package is not there yet.
+            let from_pypi = known.get(&path).copied().or_else(|| {
+                let installer = std::fs::read_to_string(path.join("INSTALLER")).ok()?;
+                Some(*known.entry(path).or_insert(installer.trim() != "conda"))
+            });
+            pypi += usize::from(from_pypi == Some(true));
+        }
+    }
+    (conda, pypi)
+}
+
+/// Where the output of compilations is kept. git ignores it.
+fn output_folder(workspace: &Workspace, name: &str) -> PathBuf {
+    workspace.root.join(".retread").join("output").join(name)
 }
 
 /// Python runs this line when it starts.
@@ -172,7 +210,7 @@ fn load_cpp_first(prefix: &Path) -> Result<()> {
 fn tell_not_compiled(prefix: &Path, name: &str) {
     let packages = site_packages(prefix).into_iter().flat_map(|folder| std::fs::read_dir(folder).into_iter().flatten().flatten().map(|entry| entry.path()));
     for reason in packages.filter_map(|package| std::fs::read_to_string(package.join(NOT_COMPILED)).ok()) {
-        eprintln!("warning  not-compiled  [{name}]\n    {}", reason.trim_end().replace('\n', "\n    "));
+        progress::say(&format!("warning  not-compiled  [{name}]\n    {}", reason.trim_end().replace('\n', "\n    ")));
     }
 }
 
@@ -198,6 +236,7 @@ pub fn test_result(workspace: &Workspace, name: &str) -> PathBuf {
 /// Installs if needed, then tests the environment on this machine. Returns whether it works.
 pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
     install(workspace, store, name)?;
+    tell_warnings(workspace, name)?;
     // The results are about this machine, so git ignores them.
     let folder = workspace.root.join(".retread").join("test");
     let script = folder.join("test_environment.py");
@@ -210,16 +249,17 @@ pub fn test(workspace: &Workspace, store: &Store, name: &str) -> Result<bool> {
     if result.exists() {
         std::fs::remove_file(&result).map_err(|e| io("remove", &result, &e))?;
     }
-    let status = pixi(workspace, store)?
+    let mut command = pixi(workspace, store)?;
+    command
         .args(["run", "--frozen", "-e", name, "--manifest-path"])
         .arg(generated(workspace))
         .arg("python")
         .arg(&script)
         .arg(&workspace.root)
         .arg(name)
-        .arg(&result)
-        .status();
-    let status = status.map_err(|e| problem(Code::ToolMissing, "pixi could not be run".into(), vec![e.to_string()], "check the pixi installation"))?;
+        .arg(&result);
+    let (status, printed) = watched(&mut command, &format!("tests `{name}`"), &mut || None)?;
+    print!("{printed}");
     let mut failures = Vec::new();
     if !status.success() {
         failures.push("the test of imports and drivers failed".to_string());
@@ -270,8 +310,9 @@ fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result
     let err = out.try_clone().map_err(|e| io("write", &log, &e))?;
     let pixi = tools::pixi()?.path;
     let started = std::time::Instant::now();
+    let step = progress::step(format!("task {task} of `{name}`"));
     // `timeout` also ends what the task has started.
-    let status = Command::new("timeout")
+    let mut child = Command::new("timeout")
         .args(["--kill-after=10", SMOKE_LIMIT_S])
         .arg(pixi)
         .envs(declared_system(workspace))
@@ -283,8 +324,11 @@ fn smoke(workspace: &Workspace, name: &str, task: &str, folder: &Path) -> Result
         .stdin(std::process::Stdio::null())
         .stdout(out)
         .stderr(err)
-        .status()
+        .spawn()
         .map_err(|e| problem(Code::ToolMissing, "`timeout` could not be run".into(), vec![e.to_string()], "install coreutils"))?;
+    let status = progress::follow(&mut child, &step, None, &mut || progress::last_line(&log).map(|line| format!("last printed: {line}")))
+        .map_err(|e| io("follow", &log, &e))?;
+    drop(step);
     let result = if status.success() { "works".to_string() } else { format!("FAILED, {status}") };
     println!("  task {task}: {result}, {:.0}s, all it printed: {}", started.elapsed().as_secs_f64(), log.display());
     if status.success() {
@@ -354,15 +398,51 @@ fn pixi(workspace: &Workspace, store: &Store) -> Result<Command> {
     Ok(command)
 }
 
-fn pixi_install(mut pixi: Command, manifest: &Path, name: &str) -> Result<()> {
+/// Runs a program and says how far it is. Returns all that it printed.
+fn watched(command: &mut Command, what: &str, look: &mut dyn FnMut() -> Option<String>) -> Result<(ExitStatus, String)> {
+    let step = progress::step(what);
+    let (status, printed) = progress::output(command, &step, &mut |_| look()).map_err(|e| {
+        let what = format!("`{}` could not be run", command_name(command));
+        problem(Code::ToolMissing, what, vec![e.to_string()], "check the installation of that program, and the space in the temporary folder")
+    })?;
+    step.done(if status.success() { "done" } else { "failed" });
+    Ok((status, printed))
+}
+
+/// Names the kinds of warnings that the lock of an environment has.
+pub fn tell_warnings(workspace: &Workspace, name: &str) -> Result<()> {
+    let lock = lockfile::read(workspace, environment(workspace, name)?)?;
+    if let Some(warnings) = lock.and_then(|lock| issues::count(&lock.decisions())) {
+        progress::say(&format!("`{name}` is locked with {warnings}; `retread check` shows them"));
+    }
+    Ok(())
+}
+
+/// `what` says it to the user. With `output`, the projects that pixi compiles keep there what their compilers print.
+fn pixi_install(
+    mut pixi: Command,
+    manifest: &Path,
+    name: &str,
+    what: &str,
+    output: Option<&Path>,
+    look: &mut dyn FnMut() -> Option<String>,
+) -> Result<()> {
     // As when it was locked: uv leaves the files of Git LFS as pointers, so a missing git-lfs must not stop it.
     pixi.envs(added_git_environment());
-    let status = pixi.args(["install", "--frozen", "-e", name, "--manifest-path"]).arg(manifest).status();
-    match status {
-        Ok(status) if status.success() => Ok(()),
-        Ok(status) => Err(problem(Code::PixiRefused, format!("pixi cannot install `{name}`"), vec![format!("{status}, from {}", manifest.display())], "see what pixi printed above")),
-        Err(e) => Err(problem(Code::ToolMissing, "pixi could not be run".into(), vec![e.to_string()], "check the pixi installation")),
+    if let Some(folder) = output {
+        pixi.env(OUTPUT_VARIABLE, folder);
     }
+    let (status, printed) = watched(pixi.args(["install", "--frozen", "-e", name, "--manifest-path"]).arg(manifest), what, look)?;
+    if !status.success() {
+        return Err(problem(Code::PixiRefused, format!("pixi cannot install `{name}`"), vec![format!("{status}, from {}", manifest.display())], "see what pixi printed")
+            .printed(pixi_error(&printed)));
+    }
+    // Its warnings. That the environment is installed is no news.
+    let news: Vec<&str> = printed.lines().filter(|line| !line.trim().is_empty() && !line.contains("environment has been installed")).collect();
+    if !news.is_empty() {
+        progress::say(&news.join("\n         "));
+    }
+    Ok(())
 }
 
 /// Where pixi keeps an environment. It can be told to keep them elsewhere, so it is asked.
@@ -390,13 +470,18 @@ fn command_name(command: &Command) -> String {
     words.map(|word| word.to_string_lossy()).collect::<Vec<_>>().join(" ")
 }
 
+/// What conda calls this kind of machine.
+fn own_subdir() -> Option<&'static str> {
+    match std::env::consts::ARCH {
+        "x86_64" => Some("linux-64"),
+        "aarch64" => Some("linux-aarch64"),
+        _ => None,
+    }
+}
+
 /// The glibc that pixi.retread.toml declares for this kind of machine.
 fn declared_glibc(environment: &Environment) -> Option<String> {
-    let subdir = match std::env::consts::ARCH {
-        "x86_64" => "linux-64",
-        "aarch64" => "linux-aarch64",
-        _ => return None,
-    };
+    let subdir = own_subdir()?;
     let declared = environment.platforms.iter().filter(|p| p.subdir == subdir).filter_map(|p| p.virtual_packages.get("glibc"));
     declared.max_by_key(|version| version_parts(version)).cloned()
 }

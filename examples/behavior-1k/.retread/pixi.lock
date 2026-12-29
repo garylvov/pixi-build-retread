@@ -191,7 +191,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/sysroot_linux-64-2.34-h087de78_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wayland-protocols-1.50-hd8ed1ab_0.conda
-      - pypi: ./build/nvidia-curobo-cf968889
+      - pypi: ./build/nvidia-curobo-7afc3e31
       - pypi: git+https://github.com/StanfordVL/BEHAVIOR-1K?subdirectory=OmniGibson&rev=e94a72b8f128c70aded4f8473a0e898572319d23#e94a72b8f128c70aded4f8473a0e898572319d23
       - pypi: git+https://github.com/StanfordVL/BEHAVIOR-1K?subdirectory=bddl3&rev=e94a72b8f128c70aded4f8473a0e898572319d23#e94a72b8f128c70aded4f8473a0e898572319d23
       - pypi: git+https://github.com/StanfordVL/BEHAVIOR-1K?subdirectory=joylo&rev=e94a72b8f128c70aded4f8473a0e898572319d23#e94a72b8f128c70aded4f8473a0e898572319d23
@@ -3155,7 +3155,7 @@ packages:
   run_exports: {}
   size: 150127
   timestamp: 1793370832491
-- pypi: ./build/nvidia-curobo-cf968889
+- pypi: ./build/nvidia-curobo-7afc3e31
   name: nvidia-curobo
   requires_dist:
   - pybind11

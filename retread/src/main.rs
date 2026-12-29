@@ -8,6 +8,7 @@ mod intent;
 mod issues;
 mod libraries;
 mod lockfile;
+mod progress;
 mod report;
 mod resolve;
 mod store;
@@ -20,7 +21,10 @@ use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
     path::{Path, PathBuf},
     process::{Command, ExitCode},
-    sync::{Condvar, Mutex, OnceLock, PoisonError},
+    sync::{
+        Condvar, Mutex, OnceLock, PoisonError,
+        atomic::{AtomicUsize, Ordering},
+    },
     time::Instant,
 };
 
@@ -198,6 +202,7 @@ fn parse(arguments: &[String]) -> std::result::Result<Action, String> {
 }
 
 fn main() -> ExitCode {
+    progress::begin();
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     match parse(&arguments) {
         Ok(Action::Version) => {
@@ -219,6 +224,7 @@ fn main() -> ExitCode {
                 let (workspace, store) = open(&manifest)?;
                 environments.iter().try_for_each(|name| -> Result<()> {
                     install::install(&workspace, &store, name)?;
+                    install::tell_warnings(&workspace, name)?;
                     tested::tell(&workspace, name);
                     Ok(())
                 })
@@ -357,6 +363,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
     // The versions of the last lock that uv starts from. None without a lock.
     let mut held: Vec<Option<Vec<LockedPackage>>> = vec![None; selected.len()];
     let mut concerned = *upgrade == Upgrade::Nothing;
+    let comparing = progress::step("compares the locks with pixi.retread.toml and the code");
     for (index, environment) in selected.iter().enumerate() {
         let started = Instant::now();
         let state = lockfile::state(&workspace, environment, &store);
@@ -379,6 +386,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
             Err(problem) => Some(entry(&environment.name, state_seconds[index], Outcome::Failed { problem })),
         });
     }
+    drop(comparing);
     if let (Upgrade::Packages(list), false) = (upgrade, concerned) {
         let list: Vec<&str> = list.iter().map(PackageName::as_str).collect();
         return usage(&format!("no lock of the chosen environments has {}", list.join(", ")));
@@ -409,8 +417,11 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
         results[leader_of[&index]].get().cloned().unwrap_or_default()
     };
 
-    let begun = Instant::now();
-    let step = |what: &str| eprintln!("step done at {:.1}s: {what}", begun.elapsed().as_secs_f64());
+    let pending: Vec<usize> = groups.values().flatten().copied().collect();
+    if !pending.is_empty() {
+        let names: Vec<&str> = pending.iter().map(|index| selected[*index].name.as_str()).collect();
+        progress::say(&format!("to solve: {}; {} unchanged", names.join(", "), reports.iter().flatten().filter(|r| matches!(r.outcome, Outcome::Unchanged { .. })).count()));
+    }
     // First what conda brings, then uv around it: that is the order in which pixi selects.
     let uv: OnceLock<Result<Tool>> = OnceLock::new();
     let workers = store.workers();
@@ -418,8 +429,10 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
     let mut fail = |index: usize, seconds: f64, problem: Box<Problem>| {
         reports[index] = Some(entry(&selected[index].name, state_seconds[index] + seconds, Outcome::Failed { problem }));
     };
-    let pending: Vec<usize> = groups.values().flatten().copied().collect();
-    for (index, (seconds, prepared)) in alone(&pending, workers, |index| prepare(&workspace, selected[index], &store, &uv)) {
+    for (index, (seconds, prepared)) in alone(&pending, workers, |index| {
+        let _step = progress::step(format!("{}: finds what its code needs", selected[index].name));
+        prepare(&workspace, selected[index], &store, &uv)
+    }) {
         match prepared {
             Ok(lock) => {
                 open.insert(index, Open { lock, given: Vec::new(), seconds });
@@ -428,8 +441,9 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
         }
     }
     if !pending.is_empty() {
-        step("sources downloaded and read");
+        progress::say("sources downloaded and read");
     }
+    let saved = AtomicUsize::new(0);
     let mut to_solve: BTreeSet<usize> = open.keys().copied().collect();
     let mut rounds = 0;
     while !to_solve.is_empty() {
@@ -448,7 +462,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
             }
             break;
         }
-        step(&format!("conda packages chosen, round {rounds}"));
+        progress::say(&format!("conda packages chosen, round {rounds}"));
         let order: Vec<Vec<usize>> = groups.values().map(|group| group.iter().copied().filter(|index| to_solve.contains(index)).collect()).collect();
         let solved = leaders_first(order, workers, |index| {
             let started = Instant::now();
@@ -482,12 +496,14 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
                 let mut lock = one.lock.clone();
                 lock.resolution = one.with_earlier(resolution.clone());
                 if save(&workspace, selected[index], &mut lock, &one.given).is_ok() {
-                    eprintln!("{} is saved", selected[index].name);
+                    let number = saved.fetch_add(1, Ordering::Relaxed) + 1;
+                    let warnings = issues::count(&lock.decisions()).map(|warnings| format!(", {warnings}")).unwrap_or_default();
+                    progress::say(&format!("{} is saved, {number} of {}: {} packages{warnings}", selected[index].name, pending.len(), lock.resolution.packages.len()));
                 }
             }
             (started.elapsed().as_secs_f64(), resolution)
         });
-        step(&format!("PyPI packages solved, round {rounds}"));
+        progress::say(&format!("PyPI packages solved, round {rounds}"));
         to_solve.clear();
         for (index, (seconds, resolution)) in solved {
             let Some(one) = open.get_mut(&index) else { continue };
@@ -544,7 +560,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
         problems.extend(generated.err());
         problems.extend(glibc.err());
         if changed {
-            step("pixi.lock written and accepted by pixi");
+            progress::say("pixi.lock written and accepted by pixi");
         }
     }
     problems.extend(write_records(&workspace, &store, &reports, &problems).err());
@@ -743,7 +759,7 @@ fn take_from_conda(
         let wished = prefer && open.values().any(|one| !one.lock.additions.preferred.is_empty() && !one.lock.resolution.conda_constraints.is_empty());
         let by_conda = match asked {
             Err(_) if wished => {
-                eprintln!("conda cannot bring all versions of the exported environment.yml, so it chooses itself");
+                progress::say("conda cannot bring all versions of the exported environment.yml, so it chooses itself");
                 prefer = false;
                 open.values_mut().for_each(|one| one.lock.resolution.conda_constraints.clear());
                 continue;
@@ -795,7 +811,7 @@ fn ask_conda(workspace: &Workspace, store: &Store, locks: &[&EnvironmentLock], c
     if lock_file.is_file() {
         std::fs::copy(&lock_file, folder.path().join("pixi.lock")).map_err(|e| io("copy pixi.lock", e))?;
     }
-    run_pixi(workspace, store, &manifest, command)?;
+    run_pixi(workspace, store, &manifest, command, "pixi chooses the conda packages")?;
     let text = std::fs::read_to_string(folder.path().join("pixi.lock")).map_err(|e| io("read what pixi wrote", e))?;
     Ok(conda::locked(&text))
 }
@@ -836,30 +852,32 @@ fn pixi_builds(log: &str) -> BTreeSet<String> {
         .collect()
 }
 
-fn run_pixi(workspace: &Workspace, store: &Store, manifest: &Path, command: &[String]) -> Result<()> {
+/// `what` says to the user what it is for.
+fn run_pixi(workspace: &Workspace, store: &Store, manifest: &Path, command: &[String], what: &str) -> Result<()> {
     // `pixi update` refuses to start without a lock, and then there is nothing to give up either.
     let first = ["lock".to_string()];
     let command: &[String] = if manifest.with_file_name("pixi.lock").is_file() { command } else { &first };
     let pixi = tools::pixi()?;
-    let output = Command::new(&pixi.path)
-        .args(command)
+    let step = progress::step(what);
+    let mut run = Command::new(&pixi.path);
+    run.args(command)
         .arg("--manifest-path")
         .arg(manifest)
         .env_clear()
         .envs(store.child_environment())
         .envs(store.pixi_cache())
         .envs(declared_system(workspace))
-        .env("RUST_LOG", PIXI_BUILDS)
-        .output()
+        .env("RUST_LOG", PIXI_BUILDS);
+    let (status, printed) = progress::output(&mut run, &step, &mut progress::last_line)
         .map_err(|e| pixi_problem(Code::ToolMissing, "pixi could not be run", vec![e.to_string()], "check the pixi installation"))?;
-    for line in pixi_builds(&String::from_utf8_lossy(&output.stderr)) {
-        eprintln!("{line}");
+    for line in pixi_builds(&printed) {
+        progress::say(&line);
     }
-    if output.status.success() {
+    if status.success() {
         return Ok(());
     }
     // It said nothing wrong with the manifest.
-    if let Some(signal) = output.status.signal() {
+    if let Some(signal) = status.signal() {
         let memory = if signal == 9 { ", which is what happens when the memory runs out" } else { "" };
         return Err(pixi_problem(
             Code::PixiRefused,
@@ -874,7 +892,7 @@ fn run_pixi(workspace: &Workspace, store: &Store, manifest: &Path, command: &[St
         Vec::new(),
         "change the entry pixi names in pixi.retread.toml; if retread added it, report a retread bug",
     )
-    .printed(pixi_error(&String::from_utf8_lossy(&output.stderr))))
+    .printed(pixi_error(&printed)))
 }
 
 /// Writes `.retread/pixi.toml` and lets pixi lock it with `command`, unless nothing changed since pixi last accepted it.
@@ -896,7 +914,7 @@ fn generate(
     let without = workspace.environments.iter().map(|e| e.name.as_str()).filter(|name| locks.iter().all(|lock| lock.environment != *name));
     let without: Vec<&str> = without.collect();
     if !without.is_empty() {
-        eprintln!("not in .retread/pixi.toml, because they have no valid lock: {}; `retread lock` makes one", without.join(", "));
+        progress::say(&format!("not in .retread/pixi.toml, because they have no valid lock: {}; `retread lock` makes one", without.join(", ")));
     }
     let manifest = emit::write(workspace, &locks)?;
     let lock_file = manifest.with_file_name("pixi.lock");
@@ -912,7 +930,7 @@ fn generate(
     if !changed && digest().is_some_and(|d| std::fs::read_to_string(&accepted).ok() == Some(d)) {
         return Ok(());
     }
-    run_pixi(workspace, store, &manifest, command)?;
+    run_pixi(workspace, store, &manifest, command, "pixi writes .retread/pixi.lock")?;
     let digest = digest().ok_or_else(|| {
         pixi_problem(Code::PixiRefused, "pixi wrote no lock file", Vec::new(), "check .retread/pixi.toml")
     })?;

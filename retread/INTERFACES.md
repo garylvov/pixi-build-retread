@@ -17,6 +17,7 @@
 | `conda.rs` | `locked(text) -> BTreeMap<String, Vec<Package>>` | the conda packages of each environment in a pixi.lock, with the hashes of their files |
 | `report.rs` | `text(storage, reports, issues, not_generated) -> String`, `json(..)` with the same arguments, `log(environment, report) -> String`, `explain(ws, locks, package) -> String` | the terminal and `.retread/log/<environment>.txt` |
 | `install.rs` | `lock_glibc(ws, store, newer) -> Result<()>`, `install(ws, store, name) -> Result<()>`, `run(ws, store, name, command)`, `test(ws, store, name) -> Result<bool>` with `test_environment.py` | installs from the lock, and gives the environment's Python a newer glibc where the machine's is older than declared |
+| `progress.rs` | `say(text)`, `step(what) -> Step`, `output(command, step, look) -> (ExitStatus, String)`, `follow(child, step, file, look) -> ExitStatus` | every message while something runs; `compile_project.py` and `test_environment.py` report through the file in `RETREAD_PROGRESS` |
 | `tested.rs` | `remember(ws, name, failure)`, `tell(ws, name)` | keeps in `.retread/tested.json` which NVIDIA drivers an environment's lock worked or failed with, and warns |
 | `main.rs` | `retread lock`, `install`, `run`, `check`, `explain`; arguments in `USAGE` | runs environments in parallel |
 

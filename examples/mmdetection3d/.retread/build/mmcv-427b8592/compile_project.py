@@ -4,16 +4,27 @@ pixi reads the dependencies of a project before torch is installed, so a setup.p
 pyproject.toml beside this file states them. The project itself is compiled at the end of the installation. Its wheel is kept, because a
 compilation takes minutes.
 """
-import base64, csv, hashlib, io, json, os, pathlib, platform, re, shutil, subprocess, sys, sysconfig, tempfile, zipfile
+import base64, csv, hashlib, io, json, os, pathlib, platform, re, shutil, subprocess, sys, sysconfig, tempfile, time, zipfile
 from importlib import metadata
 
 HERE = pathlib.Path(__file__).resolve().parent
 # What nvcc takes for a large file of a torch extension. 16 at once did not fit into 64 GB with Sage and BEHAVIOR-1K.
 MEMORY_OF_A_COMPILER = 6 << 30
+# How often retread hears how far a compilation is, and how much of the end of its output is read for that.
+LOOK_S = 5
+LAST_OUTPUT = 1 << 18
 
 
 def say(text):
     print(f"retread: {text}", file=sys.stderr, flush=True)
+    progress("", text)
+
+
+def progress(name, text):
+    """Tell retread, which waits for pixi, because pixi shows nothing of a build until it fails. Without a name the text is shown as it is."""
+    if file := os.environ.get("RETREAD_PROGRESS"):
+        with open(file, "a") as out:
+            out.write(f"{name}\t{text}\n")
 
 
 def git(folder, *arguments):
@@ -186,28 +197,69 @@ def killed_for_memory():
     return 0
 
 
-def compile_wheel(source, folder):
+def output_file(source, folder):
+    """Where all that the compilation prints goes: .retread/output/ENVIRONMENT, or the temporary folder without retread."""
+    if kept := os.environ.get("RETREAD_OUTPUT"):
+        try:
+            os.makedirs(kept, exist_ok=True)
+            pathlib.Path(kept, ".gitignore").write_text("*\n")
+            return pathlib.Path(kept, f"compile-{source['name']}.log")
+        except OSError as error:
+            say(f"cannot keep the output of the compilation: {error}")
+    return folder / "output.log"
+
+
+def how_far(output, project):
+    """What ninja or make says last, or else the number of compiled files."""
+    with open(output, "rb") as read:
+        read.seek(max(0, output.stat().st_size - LAST_OUTPUT))
+        last = read.read().decode(errors="replace")
+    if steps := re.findall(r"^\[(\d+)/(\d+)\]", last, re.M):
+        return f"{steps[-1][0]} of {steps[-1][1]} files"
+    if percent := re.findall(r"^\[ *(\d+%)\]", last, re.M):
+        return percent[-1]
+    return f"{sum(1 for _ in project.rglob('*.o'))} files compiled"
+
+
+def compile_wheel(source, variables, folder):
+    begun = time.monotonic()
+    progress(source["name"], "downloads the source" if "git" in source else "starts")
     if "git" in source:
         fetch(source, folder / "source")
     project = folder / "source" / source["subdirectory"]
     (folder / "wheel").mkdir()
     build = "import sys; sys.path.insert(0, '.'); from setuptools import build_meta; build_meta.build_wheel(sys.argv[1])"
+    output = output_file(source, folder)
+    say(f"compiles {source['name']} with {', '.join(source['needs'])} of the environment, all it prints: {output}")
+
     def run(**more):
         before = killed_for_memory()
-        done = subprocess.run([sys.executable, "-c", build, str(folder / "wheel")], cwd=project, env={**os.environ, **more}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
-        return done, done.returncode != 0 and killed_for_memory() > before
+        with open(output, "ab") as out:
+            started = subprocess.Popen([sys.executable, "-c", build, str(folder / "wheel")], cwd=project, env={**os.environ, **more}, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT)
+            while True:
+                progress(source["name"], how_far(output, project))
+                try:
+                    code = started.wait(timeout=LOOK_S)
+                    break
+                except subprocess.TimeoutExpired:
+                    continue
+        return code, code != 0 and killed_for_memory() > before
 
-    done, no_memory = run()
+    output.write_text(f"{variables}\n")
+    code, no_memory = run()
     if no_memory:
         # The compiler that was killed prints nothing.
         say(f"the memory ran out while {source['name']} compiled, so it is tried again with one file at a time")
-        done, no_memory = run(MAX_JOBS="1", NVCC_APPEND_FLAGS=f"{os.environ.get('NVCC_APPEND_FLAGS', '')} --threads=1".strip())
-    if done.returncode:
+        code, no_memory = run(MAX_JOBS="1", NVCC_APPEND_FLAGS=f"{os.environ.get('NVCC_APPEND_FLAGS', '')} --threads=1".strip())
+    if code:
+        text = output.read_text(errors="replace")
         if no_memory:
-            done.stdout += "\nError: the memory ran out, also with one file at a time; install on a computer with more memory\n"
+            text += "\nError: the memory ran out, also with one file at a time; install on a computer with more memory\n"
         # pixi shows this only when the build fails as a whole.
-        print(done.stdout, file=sys.stderr, flush=True)
-        raise DoesNotCompile(done.stdout)
+        print(text, file=sys.stderr, flush=True)
+        raise DoesNotCompile(text)
+    warnings = len(re.findall(r"\bwarning\b[^:\n]{0,20}:", output.read_text(errors="replace")))
+    say(f"{source['name']} is compiled, {(time.monotonic() - begun) / 60:.1f} min, {warnings} warnings of the compilers")
     [wheel] = (folder / "wheel").glob("*.whl")
     return as_locked(wheel, source, folder)
 
@@ -227,21 +279,25 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
         cache = home / "retread" / "compiled" / key(source, variables)
         kept = next(iter(cache.glob("*.whl")), None)
         if kept is None:
-            say(f"compiles {source['name']} with {', '.join(source['needs'])} of the environment, {variables}")
             try:
-                wheel = compile_wheel(source, pathlib.Path(directory))
+                wheel = compile_wheel(source, variables, pathlib.Path(directory))
             except DoesNotCompile as failure:
+                say(f"{source['name']} does not compile")
                 if not source["optional"]:
                     raise SystemExit(f"{source['name']} does not compile, see above") from None
                 # Not kept in the cache: another machine or a later try can do better.
                 wheel = stand_in(source, str(failure), pathlib.Path(directory))
                 shutil.copyfile(wheel, pathlib.Path(wheel_directory, wheel.name))
                 return wheel.name
+            finally:
+                progress(source["name"], "")
             cache.mkdir(parents=True, exist_ok=True)
             # In two steps, because another installation can compile the same.
             partial = cache / f"{wheel.name}.{os.getpid()}"
             shutil.copyfile(wheel, partial)
             kept = cache / wheel.name
             partial.replace(kept)
+        else:
+            say(f"{source['name']} was compiled before with the same packages, so that is used")
         shutil.copyfile(kept, pathlib.Path(wheel_directory, kept.name))
     return kept.name

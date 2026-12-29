@@ -65,7 +65,7 @@ impl Script {
 }
 
 impl Outside for Script {
-    fn lock(&self, pyproject: &str, held: Option<&str>, _: (u64, u64)) -> Result<Run> {
+    fn lock(&self, pyproject: &str, held: Option<&str>, _: (u64, u64), _: &crate::progress::Step) -> Result<Run> {
         self.held.borrow_mut().push(held.map(str::to_string));
         self.projects.borrow_mut().push(toml::from_str(pyproject).unwrap());
         assert!(!self.answers.borrow().is_empty(), "one uv run more than expected");

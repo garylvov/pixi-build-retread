@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-use crate::types::Workspace;
+use crate::{progress, types::Workspace};
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Tested {
@@ -82,8 +82,29 @@ pub fn remember(workspace: &Workspace, name: &str, failure: Option<String>) {
     match written {
         Ok(all) if now.failure.is_some() => println!("  {}", advice(&all, name, &now.driver, &now.lock).unwrap_or_default()),
         Ok(_) => {}
-        Err(why) => eprintln!("warning: the result is not remembered: {why}"),
+        Err(why) => progress::say(&format!("warning: the result is not remembered: {why}")),
     }
+}
+
+/// How many conda and PyPI packages pixi installs in an environment on this kind of machine. None if that depends on more, such as
+/// on a GPU.
+pub fn count(workspace: &Workspace, name: &str, subdir: &str) -> Option<(usize, usize)> {
+    count_in(&std::fs::read_to_string(workspace.root.join(".retread").join("pixi.lock")).ok()?, name, subdir)
+}
+
+fn count_in(pixi_lock: &str, name: &str, subdir: &str) -> Option<(usize, usize)> {
+    let lock: serde_yaml::Value = serde_yaml::from_str(pixi_lock).ok()?;
+    let text = |value: &serde_yaml::Value, key: &str| value.get(key).and_then(|v| v.as_str()).map(str::to_string);
+    // pixi.retread.toml can give platforms names of their own.
+    let ours: Vec<String> = lock.get("platforms")?.as_sequence()?.iter().filter(|p| text(p, "subdir").as_deref() == Some(subdir)).filter_map(|p| text(p, "name")).collect();
+    let platforms = lock.get("environments")?.get(name)?.get("packages")?.as_mapping()?;
+    let mut fitting = platforms.iter().filter(|(platform, _)| platform.as_str().is_some_and(|platform| platform == subdir || ours.iter().any(|name| name == platform)));
+    let packages = fitting.next()?.1.as_sequence()?;
+    if fitting.next().is_some() {
+        return None;
+    }
+    let of = |kind: &str| packages.iter().filter(|package| package.get(kind).is_some()).count();
+    Some((of("conda"), of("pypi")))
 }
 
 /// Tells what is known about an environment with the driver of this computer.
@@ -94,10 +115,10 @@ pub fn tell(workspace: &Workspace, name: &str) {
             // pixi.lock can be large, so it is only read when there is a result to compare with.
             let lock = all.iter().any(|t| t.environment == name).then(|| lock(workspace, name)).flatten();
             if let Some(advice) = lock.and_then(|lock| advice(&all, name, &driver, &lock)) {
-                eprintln!("warning: {advice}");
+                progress::say(&format!("warning: {advice}"));
             }
         }
-        Err(why) => eprintln!("warning: {why}"),
+        Err(why) => progress::say(&format!("warning: {why}")),
     }
 }
 
@@ -142,6 +163,14 @@ mod tests {
         let lock = "version: 6\nenvironments:\n  sim:\n    channels: []\n    packages:\n      linux-64:\n      - pypi: https://b.whl\n      - conda: https://a.conda\npackages: []\n";
         assert_eq!(packages_in(lock, "sim").as_deref(), Some("linux-64 conda https://a.conda\nlinux-64 pypi https://b.whl\n"));
         assert_eq!(packages_in(lock, "other"), None);
+    }
+
+    #[test]
+    fn packages_are_counted_for_a_platform_with_a_name_of_its_own() {
+        let lock = "version: 7\nplatforms:\n- name: cpu\n  subdir: linux-64\n- name: cuda\n  subdir: linux-64\nenvironments:\n  one:\n    packages:\n      cpu:\n      - conda: https://a.conda\n      - pypi: https://b.whl\n      - pypi: https://c.whl\n  two:\n    packages:\n      cpu:\n      - conda: https://a.conda\n      cuda:\n      - conda: https://a.conda\n";
+        assert_eq!(count_in(lock, "one", "linux-64"), Some((1, 2)));
+        assert_eq!(count_in(lock, "one", "linux-aarch64"), None);
+        assert_eq!(count_in(lock, "two", "linux-64"), None);
     }
 
     #[test]

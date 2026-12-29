@@ -216,7 +216,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - pypi: ./build/openfold-e51a2ebd
+      - pypi: ./build/openfold-e34a7307
       - pypi: git+https://github.com/NVIDIA/dllogger.git?rev=0478734ff7be75adde8d160e04872664d1c62e5f#0478734ff7be75adde8d160e04872664d1c62e5f
       - pypi: https://download-r2.pytorch.org/whl/cu128/torch-2.7.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/02/03/74fe2a4cb3817d94d86402f2506554130a2f01414e299b5a843e5a8a957f/numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
@@ -3253,7 +3253,7 @@ packages:
   run_exports: {}
   size: 119208
   timestamp: 1792758382821
-- pypi: ./build/openfold-e51a2ebd
+- pypi: ./build/openfold-e34a7307
   name: openfold
   requires_dist:
   - cuequivariance-torch ; sys_platform != 'darwin' and extra == 'cuequivariance'
@@ -4009,51 +4009,51 @@ packages:
   - diffusers>=0.25.0 ; extra == 'sd'
   - triton>=2.1.0 ; extra == 'sd'
   - triton==2.1.0 ; extra == 'triton'
-  - pytest-forked ; extra == 'all'
-  - qtorch ; extra == 'all'
-  - xgboost ; extra == 'all'
-  - deepspeed-kernels ; sys_platform == 'linux' and extra == 'all'
-  - mpi4py ; extra == 'all'
-  - tabulate ; extra == 'all'
-  - accelerate ; extra == 'all'
-  - hjson ; extra == 'all'
+  - pydantic<2.0.0 ; extra == 'all'
+  - mup ; extra == 'all'
+  - pytest-xdist ; extra == 'all'
+  - triton>=2.1.0 ; extra == 'all'
+  - sphinx-rtd-theme ; extra == 'all'
+  - torchvision ; extra == 'all'
+  - diffusers>=0.25.0 ; extra == 'all'
+  - google ; extra == 'all'
+  - tqdm ; extra == 'all'
+  - importlib-metadata>=4 ; extra == 'all'
+  - pre-commit>=2.20.0 ; extra == 'all'
+  - py-cpuinfo ; extra == 'all'
+  - sphinx ; extra == 'all'
+  - pytest>=7.2.0 ; extra == 'all'
+  - torch ; extra == 'all'
   - pytest-randomly ; extra == 'all'
   - sentencepiece ; extra == 'all'
-  - recommonmark ; extra == 'all'
-  - autodoc-pydantic ; extra == 'all'
-  - pre-commit>=2.20.0 ; extra == 'all'
-  - triton>=2.1.0 ; extra == 'all'
-  - docutils<0.18 ; extra == 'all'
-  - torch ; extra == 'all'
-  - qtorch==0.3.0 ; extra == 'all'
-  - pytest-xdist ; extra == 'all'
-  - mup ; extra == 'all'
-  - pytest>=7.2.0 ; extra == 'all'
-  - diffusers>=0.25.0 ; extra == 'all'
-  - importlib-metadata>=4 ; extra == 'all'
   - protobuf ; extra == 'all'
-  - clang-format==18.1.3 ; extra == 'all'
-  - py-cpuinfo ; extra == 'all'
-  - triton==1.0.0 ; extra == 'all'
-  - triton==2.1.0 ; extra == 'all'
   - future ; extra == 'all'
-  - google ; extra == 'all'
-  - sphinx ; extra == 'all'
-  - safetensors ; extra == 'all'
-  - pydantic<2.0.0 ; extra == 'all'
-  - tensorboard ; extra == 'all'
-  - neural-compressor==2.1.0 ; extra == 'all'
-  - tqdm ; extra == 'all'
-  - lm-eval==0.3.0 ; extra == 'all'
-  - transformers>=4.32.1 ; extra == 'all'
-  - sphinx-rtd-theme ; extra == 'all'
-  - sphinx-rtd-theme ; extra == 'all'
   - packaging ; extra == 'all'
-  - transformers>=4.39.0 ; extra == 'all'
-  - wandb ; extra == 'all'
-  - comet-ml>=3.41.0 ; extra == 'all'
-  - torchvision ; extra == 'all'
+  - triton==2.1.0 ; extra == 'all'
+  - hjson ; extra == 'all'
+  - deepspeed-kernels ; sys_platform == 'linux' and extra == 'all'
   - psutil ; extra == 'all'
+  - comet-ml>=3.41.0 ; extra == 'all'
+  - transformers>=4.32.1 ; extra == 'all'
+  - triton==1.0.0 ; extra == 'all'
+  - tabulate ; extra == 'all'
+  - qtorch ; extra == 'all'
+  - autodoc-pydantic ; extra == 'all'
+  - mpi4py ; extra == 'all'
+  - qtorch==0.3.0 ; extra == 'all'
+  - lm-eval==0.3.0 ; extra == 'all'
+  - xgboost ; extra == 'all'
+  - pytest-forked ; extra == 'all'
+  - safetensors ; extra == 'all'
+  - neural-compressor==2.1.0 ; extra == 'all'
+  - tensorboard ; extra == 'all'
+  - clang-format==18.1.3 ; extra == 'all'
+  - transformers>=4.39.0 ; extra == 'all'
+  - sphinx-rtd-theme ; extra == 'all'
+  - accelerate ; extra == 'all'
+  - wandb ; extra == 'all'
+  - docutils<0.18 ; extra == 'all'
+  - recommonmark ; extra == 'all'
 - pypi: https://files.pythonhosted.org/packages/89/82/5ab5211079a151b6f661529369c0c8e98ec64cabf5c0cf22a0a05af124d8/jax-0.10.2-py3-none-any.whl
   name: jax
   version: 0.10.2

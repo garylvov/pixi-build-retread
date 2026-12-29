@@ -64,7 +64,7 @@ setuptools = "<82"
 av = "*"
 bddl = { git = "https://github.com/StanfordVL/BEHAVIOR-1K", rev = "e94a72b8f128c70aded4f8473a0e898572319d23", subdirectory = "bddl3" }
 coacd = "*"
-nvidia-curobo = { path = "build/nvidia-curobo-cf968889" }
+nvidia-curobo = { path = "build/nvidia-curobo-7afc3e31" }
 packaging = "*"
 pandas = "*"
 pip = ">=26.2.2"
@@ -399,7 +399,7 @@ torchaudio = { version = "==2.7.0", index = "https://download.pytorch.org/whl/cu
 torchvision = { version = "==0.22.0", index = "https://download.pytorch.org/whl/cu128" }
 warp-lang = "==1.20.1"
 websockets = "==17.4"
-nvidia-curobo = { path = "build/nvidia-curobo-cf968889" }
+nvidia-curobo = { path = "build/nvidia-curobo-7afc3e31" }
 
 [feature.retread-default.activation.env]
 CUDA_HOME = "$CONDA_PREFIX"

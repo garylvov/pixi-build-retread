@@ -2,7 +2,10 @@
 mod git;
 mod storage;
 
-use crate::types::{Code, Problem, Result};
+use crate::{
+    progress,
+    types::{Code, Problem, Result},
+};
 use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, HashMap},
@@ -10,7 +13,7 @@ use std::{
     fs,
     hash::Hash,
     path::{Path, PathBuf},
-    process::{Command, Output, Stdio},
+    process::{Command, ExitStatus},
     sync::{Arc, Condvar, Mutex, OnceLock, PoisonError},
     time::Instant,
 };
@@ -141,9 +144,17 @@ impl Store {
         let request = (url.to_string(), rev.map(str::to_string));
         let commit = self
             .commits
-            .get(request, || git::resolve(self, url, rev))?;
+            .get(request, || {
+                let _step = progress::step(format!("asks {url} for its commit"));
+                git::resolve(self, url, rev)
+            })?;
         let key = sha256_hex(&["git-checkout", CHECKOUT_VERSION, url, &commit]);
-        let path = self.cached("git", &key, |dir| git::fetch(url, &commit, dir))?;
+        let path = self.cached("git", &key, |dir| {
+            let step = progress::step(format!("downloads {url}"));
+            git::fetch(url, &commit, dir)?;
+            step.done("downloaded");
+            Ok(())
+        })?;
         Ok(Checkout { path, commit })
     }
 
@@ -230,9 +241,9 @@ impl Store {
         child_environment()
     }
 
-    /// Runs a command of uv that compiles. All builds together start at most as many compilers as there are workers: each would
+    /// Runs a command of uv that compiles. Returns all that it printed. All builds together start at most as many compilers as there are workers: each would
     /// take one per CPU otherwise, whatever the memory.
-    pub fn run_build(&self, what: &str, command: &mut Command) -> std::io::Result<Output> {
+    pub fn run_build(&self, what: &str, command: &mut Command) -> std::io::Result<(ExitStatus, String)> {
         let (free, wake) = &self.free_builds;
         let count = free.lock().unwrap_or_else(PoisonError::into_inner);
         let mut count = wake.wait_while(count, |count| *count == 0).unwrap_or_else(PoisonError::into_inner);
@@ -240,20 +251,21 @@ impl Store {
         drop(count);
         let jobs = self.storage.workers.min(WORKERS_PER_BUILD).to_string();
         let start = Instant::now();
-        let output = command
+        let step = progress::step(format!("tries to build {what}"));
+        command
             .env_clear()
             .envs(self.child_environment())
             .env("UV_CACHE_DIR", self.uv_cache())
             .env("GIT_TERMINAL_PROMPT", "0")
             .env("CMAKE_BUILD_PARALLEL_LEVEL", &jobs)
             .env("CARGO_BUILD_JOBS", &jobs)
-            .env("MAKEFLAGS", format!("-j{jobs}"))
-            .stdin(Stdio::null())
-            .output();
+            .env("MAKEFLAGS", format!("-j{jobs}"));
+        let output = progress::output(command, &step, &mut progress::last_line);
         *free.lock().unwrap_or_else(PoisonError::into_inner) += 1;
         wake.notify_one();
-        let result = if output.as_ref().is_ok_and(|output| output.status.success()) { "built" } else { "does not build" };
-        eprintln!("test build of {what} {:.1}s: {result}", start.elapsed().as_secs_f64());
+        let result = if output.as_ref().is_ok_and(|(status, _)| status.success()) { "built" } else { "does not build" };
+        drop(step);
+        progress::say(&format!("test build of {what} {:.1}s: {result}", start.elapsed().as_secs_f64()));
         output
     }
 
