@@ -76,10 +76,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/setuptools-81.0.0-pyh332efcf_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sysroot_linux-64-2.34-h087de78_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - pypi: ./build/nvdiffrast-992fa659
-      - pypi: ./build/nvidia-curobo-a8546d9b
-      - pypi: ./build/pointnet2-ops-b829f7bf
-      - pypi: ./build/pytorch3d-d6517c7a
+      - pypi: ./build/nvdiffrast-130c49d4
+      - pypi: ./build/nvidia-curobo-1d90d715
+      - pypi: ./build/pointnet2-ops-76409db2
+      - pypi: ./build/pytorch3d-5ee2ab7d
       - pypi: git+https://github.com/NVlabs/sage?subdirectory=IsaacLab%2Fsource%2Fextensions%2Fomni.isaac.lab&rev=45bdd2575aba591e75a4f92e55b3b5c15c6c976d#45bdd2575aba591e75a4f92e55b3b5c15c6c976d
       - pypi: git+https://github.com/NVlabs/sage?subdirectory=IsaacLab%2Fsource%2Fextensions%2Fomni.isaac.lab_assets&rev=45bdd2575aba591e75a4f92e55b3b5c15c6c976d#45bdd2575aba591e75a4f92e55b3b5c15c6c976d
       - pypi: git+https://github.com/NVlabs/sage?subdirectory=IsaacLab%2Fsource%2Fextensions%2Fomni.isaac.lab_tasks&rev=45bdd2575aba591e75a4f92e55b3b5c15c6c976d#45bdd2575aba591e75a4f92e55b3b5c15c6c976d
@@ -1187,11 +1187,11 @@ packages:
   run_exports: {}
   size: 119208
   timestamp: 1792758382821
-- pypi: ./build/nvdiffrast-992fa659
+- pypi: ./build/nvdiffrast-130c49d4
   name: nvdiffrast
   requires_dist:
   - numpy
-- pypi: ./build/nvidia-curobo-a8546d9b
+- pypi: ./build/nvidia-curobo-1d90d715
   name: nvidia-curobo
   requires_dist:
   - pybind11
@@ -1241,11 +1241,11 @@ packages:
   - ninja ; extra == 'isaacsim'
   - trajectory-smoothing @ https://github.com/balakumar-s/trajectory_smoothing/raw/main/dist/trajectory_smoothing-0.3-cp38-cp38-linux_x86_64.whl ; extra == 'smooth'
   - usd-core ; extra == 'usd'
-- pypi: ./build/pointnet2-ops-b829f7bf
+- pypi: ./build/pointnet2-ops-76409db2
   name: pointnet2-ops
   requires_dist:
   - torch>=1.4
-- pypi: ./build/pytorch3d-d6517c7a
+- pypi: ./build/pytorch3d-5ee2ab7d
   name: pytorch3d
   requires_dist:
   - iopath
@@ -1303,11 +1303,11 @@ packages:
   - rl-games==1.6.1 ; extra == 'rl-games'
   - gym ; extra == 'rl-games'
   - rsl-rl @ git+https://github.com/leggedrobotics/rsl_rl.git@v2.0.1 ; extra == 'rsl-rl'
+  - rsl-rl @ git+https://github.com/leggedrobotics/rsl_rl.git@v2.0.1 ; extra == 'all'
   - stable-baselines3>=2.1 ; extra == 'all'
+  - rl-games==1.6.1 ; extra == 'all'
   - gym ; extra == 'all'
   - skrl>=1.3.0 ; extra == 'all'
-  - rsl-rl @ git+https://github.com/leggedrobotics/rsl_rl.git@v2.0.1 ; extra == 'all'
-  - rl-games==1.6.1 ; extra == 'all'
   requires_python: '>=3.10'
 - pypi: git+https://github.com/NVlabs/sage?subdirectory=M2T2&rev=45bdd2575aba591e75a4f92e55b3b5c15c6c976d#45bdd2575aba591e75a4f92e55b3b5c15c6c976d
   name: m2t2
@@ -4104,28 +4104,28 @@ packages:
   - lz4>=3.1.0 ; extra == 'other'
   - opencv-python>=3.0 ; extra == 'other'
   - pygame==2.1.0 ; extra == 'nomujoco'
-  - lz4>=3.1.0 ; extra == 'nomujoco'
-  - opencv-python>=3.0 ; extra == 'nomujoco'
   - box2d-py==2.3.5 ; extra == 'nomujoco'
   - pygame==2.1.0 ; extra == 'nomujoco'
   - pygame==2.1.0 ; extra == 'nomujoco'
   - scipy>=1.4.1 ; extra == 'nomujoco'
+  - lz4>=3.1.0 ; extra == 'nomujoco'
+  - opencv-python>=3.0 ; extra == 'nomujoco'
+  - pygame==2.1.0 ; extra == 'all'
+  - box2d-py==2.3.5 ; extra == 'all'
+  - pygame==2.1.0 ; extra == 'all'
+  - pygame==2.1.0 ; extra == 'all'
+  - box2d-py==2.3.5 ; extra == 'all'
   - pygame==2.1.0 ; extra == 'all'
   - pygame==2.1.0 ; extra == 'all'
   - scipy>=1.4.1 ; extra == 'all'
-  - ale-py~=0.7.4 ; extra == 'all'
-  - pygame==2.1.0 ; extra == 'all'
   - lz4>=3.1.0 ; extra == 'all'
   - opencv-python>=3.0 ; extra == 'all'
-  - box2d-py==2.3.5 ; extra == 'all'
-  - pygame==2.1.0 ; extra == 'all'
+  - lz4>=3.1.0 ; extra == 'all'
+  - opencv-python>=3.0 ; extra == 'all'
   - pygame==2.1.0 ; extra == 'all'
   - scipy>=1.4.1 ; extra == 'all'
   - mujoco-py>=1.50,<2.0 ; extra == 'all'
-  - box2d-py==2.3.5 ; extra == 'all'
-  - pygame==2.1.0 ; extra == 'all'
-  - lz4>=3.1.0 ; extra == 'all'
-  - opencv-python>=3.0 ; extra == 'all'
+  - ale-py~=0.7.4 ; extra == 'all'
   requires_python: '>=3.7'
 - pypi: https://files.pythonhosted.org/packages/88/7c/ec7edfc77c48fe97434ae813eca7614103289105bb546952ed9a0a266ce8/coacd-1.0.14-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
   name: coacd

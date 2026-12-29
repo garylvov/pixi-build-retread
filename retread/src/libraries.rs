@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    resolve,
+    progress, resolve,
     store::Store,
     tools,
     types::{Additions, Code, Environment, LockedPackage, PackageName, Problem, Result, Workspace},
@@ -85,6 +85,7 @@ pub fn find(store: &Store, env: &Environment, known: &[Library], result: &Path) 
     let text = std::fs::read_to_string(result).map_err(|e| problem(format!("cannot read {}", result.display()), e.to_string(), "run `retread test` again"))?;
     let tested: Tested = serde_json::from_str(&text).map_err(|e| problem(format!("{} is not readable", result.display()), e.to_string(), "report it to retread"))?;
     let mut out: Vec<Library> = Vec::new();
+    let _step = progress::step(format!("looks for the C libraries that `{}` misses", env.name));
     let subdirs: Vec<&str> = env.platforms.iter().map(|p| p.subdir.as_str()).collect();
     for Missing { package, version, libraries, modules, needed } in tested.missing_libraries {
         let package = PackageName::new(&package);

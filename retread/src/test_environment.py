@@ -32,6 +32,13 @@ MAX_VARIABLES = 12
 NOT_LIBRARIES = {"tests", "test", "docs", "examples", "example", "scripts", "benchmarks", "tools"}
 
 
+def progress(what, how_far):
+    """Tell retread, which shows it while it waits. An empty text ends `what`."""
+    if file := os.environ.get("RETREAD_PROGRESS"):
+        with open(file, "a") as out:
+            out.write(f"{what}\t{how_far}\n")
+
+
 def own_projects(workspace):
     """name -> (distribution, folder) of all that was installed from the workspace."""
     out = {}
@@ -123,6 +130,19 @@ def libraries():
     """The top-level modules of all installed distributions."""
     names = importlib.metadata.packages_distributions()
     return {name for name in names if name.isidentifier() and not name.startswith("_") and name not in NOT_LIBRARIES and found(name)}
+
+
+def in_parallel(what, work, *items, failed=None):
+    """The results of `work` on the items, in their order. Says how many are done. `failed` says what a result means that is not None."""
+    with concurrent.futures.ThreadPoolExecutor(PARALLEL_IMPORTS) as pool:
+        started = {pool.submit(work, *item): str(item[0]) for item in zip(*items)}
+        bad = []
+        for done, one in enumerate(concurrent.futures.as_completed(started), 1):
+            if failed and one.result():
+                bad.append(started[one])
+            progress(what, f"{done} of {len(started)}" + (f" ({len(bad)} {failed}: {', '.join(bad[-3:])})" if bad else ""))
+        progress(what, "")
+        return [one.result() for one in started]
 
 
 def load(module):
@@ -428,9 +448,9 @@ def main():
     missing = {name: at for name, at in missing.items() if name not in told and name not in noted and name not in inside}
     to_load = sorted((set(required) | set(own)) - set(missing) - set(told) - set(noted) - set(inside))
     others = sorted(libraries() - set(to_load))
-    with concurrent.futures.ThreadPoolExecutor(PARALLEL_IMPORTS) as pool:
-        errors = {name: error for name, error in zip(to_load, pool.map(load, to_load)) if error}
-        library_errors = {name: error for name, error in zip(others, pool.map(load, others)) if error}
+    answers = dict(zip(to_load + others, in_parallel("imports each module", load, to_load + others, failed="do not load, the last")))
+    errors = {name: answers[name] for name in to_load if answers[name]}
+    library_errors = {name: answers[name] for name in others if answers[name]}
     # A project that needs such a module as soon as it loads can only be tested in the running app.
     absent = {name: match.group(1).split(".")[0] for name, error in errors.items() if (match := re.search(r"No module named '([^']+)'", error))}
     later = inside_packages(set(absent.values()))
@@ -444,8 +464,7 @@ def main():
     no_display = {name: error for name, error in errors.items() if "DISPLAY" in error}
     errors = {name: error for name, error in errors.items() if name not in no_display}
     failed = {**library_errors, **errors}
-    with concurrent.futures.ThreadPoolExecutor(PARALLEL_IMPORTS) as pool:
-        why = dict(zip(failed, pool.map(reasons, failed, failed.values())))
+    why = dict(zip(failed, in_parallel("looks why modules do not load", reasons, failed, failed.values())))
     # Several modules can fail for the same library. It is needed if something that has to load fails without it, or if nothing of an
     # installed package loads. One module of many that fails, such as `nvfuser` in torch, is an extra that most people never use.
     modules_of = {}
@@ -464,9 +483,9 @@ def main():
     library_errors = {name: error for name, error in library_errors.items() if name not in needs_data}
     loadable = (compiled() & (set(to_load) | set(others))) - set(errors) - set(library_errors) - set(needs_data) - set(own)
     tried = longest(set().union(*(orders(package, loadable) for package in own.values())))
-    with concurrent.futures.ThreadPoolExecutor(PARALLEL_IMPORTS) as pool:
-        wrong = dict(filter(None, pool.map(in_order, tried)))
+    wrong = dict(filter(None, in_parallel("imports packages in the orders of your code", in_order, tried)))
     here = machine()
+    progress("tries the GPU driver", "for all that the packages use of it")
     gpu, gpu_failed = on_the_gpu(here["GPUs and their driver"])
     result = dict(machine=here, gpu=gpu, orders=len(tried), wrong_order=wrong, python=sys.version.split()[0], projects={name: str(folder) for name, (_, folder) in projects.items()}, own=sorted(own), loaded=len(to_load) - len(errors), libraries=len(others) - len(library_errors), missing_libraries=list(missing_libraries.values()), needs_data=needs_data, missing=missing, load_errors=errors, library_errors=library_errors, reported_by_retread=told, only_in_the_log=noted, there_once_an_app_runs=inside, needs_a_display=no_display, missing_optional=missing_optional, unread=unread)
     out.write_text(json.dumps(result, indent=1).replace(str(workspace) + os.sep, ""))

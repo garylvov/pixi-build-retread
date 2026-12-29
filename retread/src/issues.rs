@@ -55,6 +55,17 @@ fn plain(severity: Severity, code: Code, message: String, fix: String) -> Issue 
     }
 }
 
+/// How many warnings of each kind there are, such as `3 warnings (2 import-missing, 1 relaxed)`. None without any.
+pub fn count(decisions: &[&Decision]) -> Option<String> {
+    let mut kinds: BTreeMap<String, usize> = BTreeMap::new();
+    for issue in decisions.iter().filter_map(|decision| of_decision(decision)) {
+        *kinds.entry(issue.code.to_string()).or_default() += 1;
+    }
+    let all: usize = kinds.values().sum();
+    let kinds: Vec<String> = kinds.iter().map(|(kind, number)| format!("{number} {kind}")).collect();
+    (all > 0).then(|| format!("{all} warning{} ({})", if all == 1 { "" } else { "s" }, kinds.join(", ")))
+}
+
 /// The warning a decision stands for. None for the decisions that leave nothing out and change nothing a package asks for.
 pub fn of_decision(decision: &Decision) -> Option<Issue> {
     Some(match decision {

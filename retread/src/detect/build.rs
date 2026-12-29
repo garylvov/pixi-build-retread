@@ -31,12 +31,12 @@ pub(super) fn error(store: &Store, root: &Path, folder: &Path, python: &str) -> 
             .args(["build", "--wheel", "--no-progress", "--color", "never", "--python", python, "--out-dir"])
             .arg(scratch.path())
             .arg(folder);
-        let output = store.run_build(&folder.strip_prefix(root).unwrap_or(folder).display().to_string(), &mut command)
+        let (status, printed) = store.run_build(&folder.strip_prefix(root).unwrap_or(folder).display().to_string(), &mut command)
             .map_err(|e| problem(Code::ToolMissing, e.to_string()))?;
-        if output.status.success() {
+        if status.success() {
             return std::fs::write(dir.join("built"), "").map_err(|e| problem(Code::FileAccess, e.to_string()));
         }
-        let text = String::from_utf8_lossy(&output.stderr).replace(&format!("{}/", root.display()), "");
+        let text = printed.replace(&format!("{}/", root.display()), "");
         Err(problem(Code::BuildFailed, tools::first_error(&text)))
     });
     match built {

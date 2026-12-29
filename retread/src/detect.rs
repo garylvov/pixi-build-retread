@@ -11,6 +11,7 @@ mod requirements;
 mod tree;
 
 use crate::{
+    progress,
     resolve::{self, Given, conda_names},
     store::Store,
     tools::Tool,
@@ -390,6 +391,10 @@ fn load(ws: &Workspace, store: &Store, table: &Modules, place: &Place, at: &Loca
             "correct the path, or fetch the submodule or folder it names".into(),
         ));
     }
+    let _step = progress::step(match place {
+        Place::Git { url, .. } => format!("reads the code of {url}"),
+        Place::Path(path) => format!("reads the code in {}", ws.root.join(path).display()),
+    });
     let entry = match &commit {
         Some(commit) => store.cached("scan", &tree::commit_key(commit), |dir| {
             save(dir, &tree::scan(&tree::collect(&root, false)?, table))

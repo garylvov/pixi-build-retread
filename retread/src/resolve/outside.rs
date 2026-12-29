@@ -1,6 +1,7 @@
 //! Everything the resolver asks the world: uv, package metadata, and the PyPI and conda names of a package.
 use super::{files, lock::Wheel};
 use crate::{
+    progress::{self, Step},
     store::Store,
     tools::{self, Tool},
     types::{Code, PackageName, Problem, Result},
@@ -13,7 +14,7 @@ use std::{
     collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
-    process::{Command, Stdio},
+    process::Command,
     str::FromStr,
     sync::OnceLock,
     time::Duration,
@@ -90,7 +91,8 @@ struct Record {
 
 pub(super) trait Outside {
     /// `held` is a uv.lock to start from: uv keeps its versions where the project allows them.
-    fn lock(&self, pyproject: &str, held: Option<&str>, python: (u64, u64)) -> Result<Run>;
+    /// `step` shows what uv does.
+    fn lock(&self, pyproject: &str, held: Option<&str>, python: (u64, u64), step: &Step) -> Result<Run>;
     /// The files of a repository at a revision, and `<url>@<commit>`.
     fn checkout(&self, url: &str, rev: Option<&str>) -> Result<(PathBuf, String)>;
     /// The METADATA text of each wheel. None when its index does not publish it separately.
@@ -294,14 +296,14 @@ impl<'a> World<'a> {
                 .arg(scratch.path().join("target"))
                 .arg(format!("{name}=={version}"))
                 .current_dir(scratch.path());
-            let output = self
+            let (status, printed) = self
                 .store
                 .run_build(&format!("{name} {version}"), &mut command)
                 .map_err(|e| problem(Code::ToolMissing, format!("cannot run {}", self.uv.path.display()), e.to_string(), "reinstall uv"))?;
-            if output.status.success() {
+            if status.success() {
                 return write(&dir.join("built"), "");
             }
-            let why = tools::first_error(&String::from_utf8_lossy(&output.stderr));
+            let why = tools::first_error(&printed);
             Err(problem(Code::BuildFailed, format!("cannot build {name} {version}"), why, "none"))
         });
         match built {
@@ -447,7 +449,7 @@ fn each<I: Copy + Sync, T: Send>(items: &[I], ask: impl Fn(I) -> Result<T> + Syn
 }
 
 impl Outside for World<'_> {
-    fn lock(&self, pyproject: &str, held: Option<&str>, python: (u64, u64)) -> Result<Run> {
+    fn lock(&self, pyproject: &str, held: Option<&str>, python: (u64, u64), step: &Step) -> Result<Run> {
         let dir = self.store.scratch()?;
         write(&dir.path().join("pyproject.toml"), pyproject)?;
         if let Some(held) = held {
@@ -457,7 +459,8 @@ impl Outside for World<'_> {
         fs::create_dir(&temporary).map_err(|e| {
             problem(Code::FileAccess, format!("cannot create {}", temporary.display()), e.to_string(), "check free space and permissions")
         })?;
-        let output = Command::new(&self.uv.path)
+        let mut command = Command::new(&self.uv.path);
+        command
             .args(["lock", "--verbose", "--no-progress", "--color", "never", "--python"])
             .arg(format!("{}.{}", python.0, python.1))
             .arg("--project")
@@ -469,16 +472,15 @@ impl Outside for World<'_> {
             .env("TMPDIR", &temporary)
             // Never ask for a password: nobody would see the question.
             .env("GIT_TERMINAL_PROMPT", "0")
-            .env("GIT_SSH_COMMAND", "ssh -o BatchMode=yes")
-            .stdin(Stdio::null())
-            .output()
+            .env("GIT_SSH_COMMAND", "ssh -o BatchMode=yes");
+        let (status, printed) = progress::output(&mut command, step, &mut progress::last_line)
             .map_err(|e| problem(Code::ToolMissing, format!("cannot run {}", self.uv.path.display()), e.to_string(), "reinstall uv"))?;
-        let lock = match output.status.success() {
+        let lock = match status.success() {
             true => Some(read(&dir.path().join("uv.lock"))?),
             false => None,
         };
         // The name of the scratch directory is new in every run, and this text gets into issues.json.
-        let stderr = String::from_utf8_lossy(&output.stderr).replace(&dir.path().display().to_string(), "<scratch>");
+        let stderr = printed.replace(&dir.path().display().to_string(), "<scratch>");
         Ok(Run { lock, stderr })
     }
 

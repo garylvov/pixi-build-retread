@@ -10,7 +10,7 @@ mod project;
 mod sources;
 
 use crate::{
-    conda,
+    conda, progress,
     store::Store,
     tools::Tool,
     types::{
@@ -177,6 +177,7 @@ fn resolve_with(
     Search {
         input: &input,
         outside,
+        step: progress::step(format!("{}: prepares the solve", input.env.name)),
         pool: Pool::new(),
         stated_by: BTreeMap::new(),
         forced: input.contested.clone(),
@@ -659,6 +660,7 @@ struct Asked {
 struct Search<'a> {
     input: &'a Input<'a>,
     outside: &'a dyn Outside,
+    step: progress::Step,
     pool: Pool,
     /// Who asked for a limit in any release seen so far, with all that this release asks of the limited package.
     stated_by: BTreeMap<Limit, BTreeMap<String, Vec<Declared>>>,
@@ -1409,14 +1411,16 @@ impl Search<'_> {
         let mut attempt = 0;
         loop {
             let start = Instant::now();
-            let run = self.outside.lock(&text, held.as_deref(), self.input.python)?;
+            self.step.next(format!("{}: uv run {} ({news})", self.input.env.name, self.runs.get() + 1));
+            let run = self.outside.lock(&text, held.as_deref(), self.input.python, &self.step)?;
             self.runs.set(self.runs.get() + 1);
+            self.step.next(format!("{}: checks the answer of uv run {}", self.input.env.name, self.runs.get()));
             let line = |result: &str| {
                 let seconds = start.elapsed().as_secs_f64();
-                format!("{} uv run {} ({news}) {seconds:.1}s: {result}\n", self.input.env.name, self.runs.get())
+                format!("{} uv run {} ({news}) {seconds:.1}s: {result}", self.input.env.name, self.runs.get())
             };
             if let Some(lock) = run.lock {
-                eprint!("{}", line("solved"));
+                progress::say(&line("solved"));
                 return Ok(Asked { stderr: run.stderr, lock: Ok(lock) });
             }
             let explanation = messages::explanation(&run.stderr);
@@ -1428,10 +1432,10 @@ impl Search<'_> {
                 Failure::Other => "failed".to_string(),
             });
             for text in &explanation {
-                lines.push_str(&format!("    {text}\n"));
+                lines.push_str(&format!("\n             {text}"));
             }
             // In one piece, because environments run at the same time.
-            eprint!("{lines}");
+            progress::say(&lines);
             if failure == Failure::Transport {
                 if attempt == RETRIES {
                     return Err(Problem::new(
