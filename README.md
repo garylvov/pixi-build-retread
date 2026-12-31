@@ -1,8 +1,18 @@
 # retread
 
-`pixi` solves and fixes conda packages first, then hands PyPI packages to `uv`. If a PyPI package needs a different version of a package conda chose, or two PyPI packages pin conflicting versions, the solve fails. You then pin by hand. Projects also import packages they never declare.
+Write a short manifest with only what you care about: Python, your project, perhaps `torch` or a simulator. `retread` works out the rest. An environment is often three or four lines.
 
-`retread` scans the code of path and git dependencies for imports and reads their requirements files and `environment.yml`. It adds missing packages. It then gives conda the PyPI limits and solves again. When nothing else fits, it drops the fewest conflicting limits of dependencies and reports each. It never changes entries in `pixi.retread.toml`.
+Without `retread`, `pixi` solves conda packages first and locks those versions, then `uv` solves PyPI packages around them. When a PyPI package needs a different version than conda chose, or two PyPI packages set conflicting limits, the solve fails and you pin by hand.
+
+`retread` relaxes conflicting version limits automatically, on by default. It first gives conda the PyPI limits and tries to satisfy every limit. Only when that fails does it drop the fewest limits it can, and only limits that packages set on each other. It never drops or changes what you wrote in `pixi.retread.toml`, and it reports each dropped limit. It also finds and adds packages that projects import but never declare, scanning the code of path and git dependencies and reading their requirements files and `environment.yml`.
+
+## Relaxing
+
+In the [BEHAVIOR-1K](examples/behavior-1k/pixi.retread.toml) example, the manifest sets `torch ==2.7.0` while Isaac Sim 6.2 asks for `torch ==2.11.0`. `retread` keeps your `2.7.0`, drops 11 such limits there, and warns:
+
+> `isaacsim-core 6.2.0.0 asks for torch ==2.11.0, and 2.7.0+cu128 is used`
+
+A dropped limit means the versions install together, not that the code works. `retread test` imports everything and runs smoke tasks to check that.
 
 ## Install
 
