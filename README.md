@@ -1,19 +1,22 @@
 # retread
 
-Research code rarely installs as published. It imports packages that it never declares, it pins versions that contradict the next
-project's pins, and its CUDA extensions have to be compiled against exactly your torch. Getting two such projects into one environment
-means days of pinning by hand, until the next one breaks it.
+`pixi` solves and fixes conda packages first, then hands PyPI packages to `uv`. If a PyPI package needs a different version of a package conda chose, or two PyPI packages pin conflicting versions, the solve fails. You then pin by hand. Projects also import packages they never declare.
 
-retread does that work. You write a short `pixi.retread.toml` with what you care about, and that always wins. retread scans the code for
-what it really imports, solves everything into one lock for conda and PyPI, loosens limits only where nothing else fits, and gives
-the reason for every decision. uv solves, pixi installs.
+`retread` scans the code of path and git dependencies for imports and reads their requirements files and `environment.yml`. It adds missing packages. It then gives conda the PyPI limits and solves again. When nothing else fits, it drops the fewest conflicting limits of dependencies and reports each. It never changes entries in `pixi.retread.toml`.
 
-Linux, x86 or ARM. The package brings uv, and a pixi of its own:
+## Install
 
-    pixi global install --channel https://prefix.dev/garylvov --channel conda-forge retread
+`retread` is an alpha release for Linux (x86 and ARM). The conda package brings `uv` and its own `pixi`.
+
+```sh
+pixi global install --channel https://prefix.dev/garylvov --channel conda-forge retread
+```
+
+## Usage
+
+Write `pixi.retread.toml` in `pixi.toml` syntax:
 
 ```toml
-# pixi.retread.toml, in the syntax of pixi.toml
 [workspace]
 channels = ["conda-forge"]
 platforms = [{ subdir = "linux-64", glibc = "2.35", cuda = "12" }]
@@ -26,21 +29,29 @@ my-project = { path = ".", editable = true }
 torch = "==2.10.0"
 ```
 
-    retread lock                              # find, solve, write .retread/ (commit it)
-    retread run --env default python train.py # install if needed, then run
-    retread test --env default                # imports, import order, GPU driver, your smoke tests
+Commands:
 
-- **Fast:** nothing is solved twice. Only environments whose inputs changed are solved again.
-- **Old machines:** if the machine's glibc is older than you declare, Python gets a newer one. No root, no container.
-- **No silent failures:** warnings are in `.retread/issues.json`. `.retread/log/` has every decision, and keeps apart what you declared, what
-  the scan found in the code, what the projects declare themselves, and what retread added.
-- **Research repositories:** an `environment.yml` is read, and CUDA extensions are compiled against your torch.
+```sh
+retread lock                                # scan and solve into .retread/
+retread run --env default python train.py   # install if needed, then run
+retread test --env default                  # import every module and run smoke tests; report a failing GPU driver
+retread explain numpy                       # show why a package is there
+```
 
-Examples, with what retread wrote for them in `.retread/`: [small](examples/small/pixi.retread.toml),
-[nine robotics projects](examples/robotics/pixi.retread.toml), [FoundationPose](examples/foundationpose/pixi.retread.toml),
-[openfold](examples/openfold/pixi.retread.toml), [openpi](examples/openpi/pixi.retread.toml), [curobo](examples/curobo/pixi.retread.toml),
-[mmdetection3d](examples/mmdetection3d/pixi.retread.toml), [Sage](examples/sage/pixi.retread.toml),
-[RoboGen](examples/robogen/pixi.retread.toml), [BEHAVIOR-1K](examples/behavior-1k/pixi.retread.toml) (needs its own data to run),
-[Isaac Sim 5.1](examples/isaac-sim/pixi.retread.toml) with the NVIDIA drivers it was tested on.
-Not solved yet, because a server it needs is down: [gaussian-splatting](examples/gaussian-splatting/pixi.retread.toml).
-More: [using it](docs/USAGE.md), [how it works](docs/DESIGN.md).
+`retread` re-solves only environments whose inputs changed. If the machine's glibc is older than the declared glibc, Python gets a newer glibc without root or a container. `retread` compiles CUDA extensions against the environment's `torch`.
+
+## Output
+
+Commit `.retread/`:
+
+- `pixi.toml` and `pixi.lock` are ordinary files. `pixi` can install them without `retread`, unless the machine's glibc is too old.
+- `issues.json` lists warnings and errors.
+- `log/ENVIRONMENT.txt` gives the reason for each package, separating what you declared, what the scan found, what projects declare, and what `retread` added.
+
+## Examples
+
+Each solved example includes its `.retread/` folder: [small](examples/small/pixi.retread.toml), [nine robotics projects](examples/robotics/pixi.retread.toml), [FoundationPose](examples/foundationpose/pixi.retread.toml), [openfold](examples/openfold/pixi.retread.toml), [openpi](examples/openpi/pixi.retread.toml), [curobo](examples/curobo/pixi.retread.toml), [mmdetection3d](examples/mmdetection3d/pixi.retread.toml), [Sage](examples/sage/pixi.retread.toml), [RoboGen](examples/robogen/pixi.retread.toml), [BEHAVIOR-1K](examples/behavior-1k/pixi.retread.toml) (needs its own data to run), and [Isaac Sim 5.1](examples/isaac-sim/pixi.retread.toml) (with the NVIDIA drivers tested). [gaussian-splatting](examples/gaussian-splatting/pixi.retread.toml) has no solve yet because a server it needs is down.
+
+## Docs
+
+See [docs/USAGE.md](docs/USAGE.md) for how to use `retread` and [docs/DESIGN.md](docs/DESIGN.md) for how it works.
