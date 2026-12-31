@@ -29,7 +29,7 @@ CODE THAT WAS READ (9)
       94 Python files; also the files its code reaches through sys.path or beside its own: sage_llm/__init__.py, sage_llm/cli.py, sage_llm/config.py
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server
 
-LISTED IN pixi.retread.toml, always wins (4)
+DECLARED IN pixi.retread.toml, always wins (4)
   nvidia-curobo 0
       PyPI, any version
       pixi.retread.toml:18
@@ -43,33 +43,63 @@ LISTED IN pixi.retread.toml, always wins (4)
       PyPI, ==2.5.1
       pixi.retread.toml:19
 
-ADDED, because the code or a requirements file needs it (74)
-  accelerate 0.23.0
-      listed in pyproject.toml
-      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:48
-  activation CUDA_HOME=$CONDA_PREFIX
-      the build of torch extensions looks for nvcc there
-  anthropic 2.25.0
-      listed in pyproject.toml
-      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:12
+FOUND BY SCANNING THE CODE: it is imported (14)
   beautifulsoup4 4.15.0
       imported as `bs4`
       https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/scripts/parse_tutorials.py:13
-  ca-certificates >=2026.10.19
-      security floor
-  certifi >=2026.10.19
-      security floor
   coacd 1.0.14
       imported as `coacd`
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/physics_critics/mujoco_critic.py:88
+  libigl 2.6.3
+      imported as `igl`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py:55
+  lxml 6.2.1
+      imported as `lxml`
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/cuda_robot_model/urdf_kinematics_parser.py:22
+  omegaconf 2.3.1
+      imported as `omegaconf`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/m2t2_utils/infer.py:37
+  opencv-python 4.11.0.86
+      imported as `cv2`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/window_material.py:19
+  packaging 26.4
+      imported as `packaging`
+      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/rollout/dynamics_model/integration_utils.py:16
+  pandas 2.3.3
+      imported as `pandas`
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/dataset/sql_dataset.py:27
+  plotly 7.3.0
+      imported as `plotly`
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/vis/plotly_vis.py:12
+  pyopengl 4.0.0
+      imported as `OpenGL`
+      https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/util.py:69
+  requests 2.34.2
+      imported as `requests`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/flux_generator.py:20
+  rsl-rl-lib 2.3.3
+      imported as `rsl_rl`. This source has IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/__init__.py too, so it can also be that one
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/vecenv_wrapper.py:22
+  sympy 1.13.1
+      imported as `sympy`
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/curobo_arm/curobo_ik_planner.py:15
+  tabulate 0.10.0
+      imported as `tabulate`
+      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/datasets/r2n2/r2n2.py:21
+
+DECLARED BY THE PROJECTS, in files such as environment.yml; the code can import it too (49)
+  accelerate 0.23.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:48
+  anthropic 2.25.0
+      listed in pyproject.toml
+      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:12
   compress-json 1.1.3
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:22
   compress-pickle 2.1.0
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:21
-  cuda-nvcc_linux-64 12.4.*
-      the CUDA version of the chosen torch, for the projects that are compiled against it
   diffusers 0.35.1
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:52
@@ -79,8 +109,6 @@ ADDED, because the code or a requirements file needs it (74)
   embreex 4.4.0.post1
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:41
-  gxx_linux-64 12.*
-      GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both
   httpx 0.29.0
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:8
@@ -99,17 +127,9 @@ ADDED, because the code or a requirements file needs it (74)
   isaacsim-extscache-physics 4.2.0.2
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:18
-  libigl 2.6.3
-      imported as `igl`
-      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/datagen_mobile_franka.py:55
-  libstdcxx
-      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   loguru 0.8.0
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:53
-  lxml 6.2.1
-      imported as `lxml`
-      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/cuda_robot_model/urdf_kinematics_parser.py:22
   m2t2 1.0.0
       required by server and part of the same source
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:60
@@ -134,9 +154,6 @@ ADDED, because the code or a requirements file needs it (74)
   nvdiffrast 0.4.0
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:36
-  omegaconf 2.3.1
-      imported as `omegaconf`
-      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/m2t2_utils/infer.py:37
   omni-isaac-lab 0.30.7
       required by server and part of the same source
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:61
@@ -155,26 +172,12 @@ ADDED, because the code or a requirements file needs it (74)
   openai 3.76.1
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:42
-  opencv-python 4.11.0.86
-      imported as `cv2`
-      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/window_material.py:19
-  packaging 26.4
-      imported as `packaging`
-      https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/src/curobo/rollout/dynamics_model/integration_utils.py:16
-  pandas 2.3.3
-      imported as `pandas`
-      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/implicitron/dataset/sql_dataset.py:27
   pillow 9.3.0
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:33
   pip 26.3.1
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:32
-  pip >=26.2.2
-      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
-  plotly 7.3.0
-      imported as `plotly`
-      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/vis/plotly_vis.py:12
   plyfile 1.1.3
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:31
@@ -184,24 +187,15 @@ ADDED, because the code or a requirements file needs it (74)
   pygltflib 1.16.5
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:40
-  pyopengl 4.0.0
-      imported as `OpenGL`
-      https://github.com/NVlabs/nvdiffrast.git@253ac4fcea7de5f396371124af597e6cc957bfae/samples/torch/util.py:69
   python-dotenv 1.2.5
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:13
   pytorch3d 0
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:38
-  requests 2.34.2
-      imported as `requests`
-      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/floor_plan_materials/flux_generator.py:20
   robosuite 1.5.2
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:50
-  rsl-rl-lib 2.3.3
-      imported as `rsl_rl`. This source has IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/__init__.py too, so it can also be that one
-      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/vecenv_wrapper.py:22
   rtree 1.4.1
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:28
@@ -220,32 +214,18 @@ ADDED, because the code or a requirements file needs it (74)
   sentence-transformers 4.1.0
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:25
-  setuptools <82
-      setuptools 82 removed pkg_resources, which build scripts import
   setuptools-scm 10.3.4
       the build of nvidia-curobo needs it
       https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bdb/setup.py
   shapely 2.1.2
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:29
-  sympy 1.13.1
-      imported as `sympy`
-      https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/isaaclab/curobo_arm/curobo_ik_planner.py:15
-  tabulate 0.10.0
-      imported as `tabulate`
-      https://github.com/facebookresearch/pytorch3d.git@75ebeeaea0908c5527e7b1e305fbc7681382db47/pytorch3d/datasets/r2n2/r2n2.py:21
-  torch from https://download.pytorch.org/whl/cu124 
-      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
   torchaudio 2.5.1+cu124
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:16
-  torchaudio from https://download.pytorch.org/whl/cu124 
-      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
   torchmetrics 0.6.0
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:47
-  torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1
-      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
   umap-learn 0.5.12
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:56
@@ -255,6 +235,30 @@ ADDED, because the code or a requirements file needs it (74)
   xatlas 0.0.11
       listed in pyproject.toml
       https://github.com/NVlabs/sage@45bdd2575aba591e75a4f92e55b3b5c15c6c976d/server/pyproject.toml:35
+
+ADDED BY RETREAD, each for the reason below it (11)
+  activation CUDA_HOME=$CONDA_PREFIX
+      the build of torch extensions looks for nvcc there
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  cuda-nvcc_linux-64 12.4.*
+      the CUDA version of the chosen torch, for the projects that are compiled against it
+  gxx_linux-64 12.*
+      GCC 13 refuses code that forgets to include <cstdint>, which is common in CUDA extensions; torch accepts both
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  setuptools <82
+      setuptools 82 removed pkg_resources, which build scripts import
+  torch from https://download.pytorch.org/whl/cu124 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchaudio from https://download.pytorch.org/whl/cu124 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
 
 COMPILED when it is installed, because its build imports packages of the environment (4)
   nvdiffrast

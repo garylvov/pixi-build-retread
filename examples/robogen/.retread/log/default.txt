@@ -8,7 +8,7 @@ CODE THAT WAS READ (2)
       192 Python files; environment.yaml
       https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/
 
-LISTED IN pixi.retread.toml, always wins (3)
+DECLARED IN pixi.retread.toml, always wins (3)
   python
       conda, 3.10.*
       pixi.retread.toml:11
@@ -19,36 +19,13 @@ LISTED IN pixi.retread.toml, always wins (3)
       PyPI, ==2.0.0
       pixi.retread.toml:15
 
-ADDED, because the code or a requirements file needs it (29)
+FOUND BY SCANNING THE CODE: it is imported (16)
   aiohttp 3.8.4
       imported as `aiohttp`
       https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/translate_to_other_programming_language/asyncio_core.py:6
-  bardapi 1.0.0
-      listed in environment.yaml
-      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/environment.yaml:442
-  browser-cookie3 0.19.1
-      listed in requirements.txt
-      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:8
-  ca-certificates >=2026.10.19
-      security floor
-  certifi >=2026.10.19
-      security floor
-  deep-translator 1.11.4
-      listed in requirements.txt
-      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:6
-  google-cloud-translate 3.29.0
-      listed in requirements.txt
-      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:7
   gym
       imported as `gym`
       https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/example_tasks/Adjust_Chair_Position/task_Adjust_Chair_Position/grasp_the_chair.py:6
-  huggingface-hub <0.26
-      sentence-transformers before 2.3 imports cached_download, which huggingface_hub 0.26 removed; this is for sentence-transformers 2.2.2
-  langdetect 1.0.9
-      listed in requirements.txt
-      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:5
-  libstdcxx
-      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   moviepy 1.0.3
       imported as `moviepy`
       https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/cem_policy/utils.py:2
@@ -70,8 +47,6 @@ ADDED, because the code or a requirements file needs it (29)
   pillow 9.4.0
       imported as `PIL`
       https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/bard_verify.py:4
-  pip >=26.2.2
-      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
   pybullet 3.2.7
       imported as `pybullet`
       https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/cem_policy/parallel_worker.py:4
@@ -87,18 +62,43 @@ ADDED, because the code or a requirements file needs it (29)
   sentence-transformers 2.2.2
       imported as `sentence_transformers`
       https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/gpt_4/verification.py:2
+  tqdm 4.65.0
+      imported as `tqdm`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/execute_locomotion.py:9
+  trimesh 3.20.2
+      imported as `trimesh`
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/manipulation/utils.py:19
+
+DECLARED BY THE PROJECTS, in files such as environment.yml; the code can import it too (5)
+  bardapi 1.0.0
+      listed in environment.yaml
+      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/environment.yaml:442
+  browser-cookie3 0.19.1
+      listed in requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:8
+  deep-translator 1.11.4
+      listed in requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:6
+  google-cloud-translate 3.29.0
+      listed in requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:7
+  langdetect 1.0.9
+      listed in requirements.txt
+      https://github.com/dsdanielpark/Bard-API.git@d5398b93027c11cb7eb6a4ec2c51db15ba800afd/requirements.txt:5
+
+ADDED BY RETREAD, each for the reason below it (6)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
   torch from https://download.pytorch.org/whl/cu118 
       PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
   torchvision from https://download.pytorch.org/whl/cu118 ==0.15.1
       PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
-  tqdm 4.65.0
-      imported as `tqdm`
-      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/execute_locomotion.py:9
-  transformers <4.52
-      transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.0.0+cu118
-  trimesh 3.20.2
-      imported as `trimesh`
-      https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c5a42fbb7e67724f/manipulation/utils.py:19
 
 TAKEN FROM CONDA, because PyPI has only its source (1)
   gym 0.21.0

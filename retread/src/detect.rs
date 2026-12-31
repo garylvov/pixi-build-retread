@@ -15,7 +15,7 @@ use crate::{
     resolve::{self, Given, conda_names},
     store::Store,
     tools::Tool,
-    types::{Additions, Code, Compiled, CondaRequirement, Decision, Environment, Location, LockedPackage, PackageName, Problem, Requirement, Resolution, Result, Source, Workspace},
+    types::{Additions, Code, Compiled, CondaRequirement, Decision, Environment, Found, Location, LockedPackage, PackageName, Problem, Requirement, Resolution, Result, Source, Workspace},
 };
 use imports::{Guard, join};
 use pep440_rs::{Version, VersionSpecifiers};
@@ -52,6 +52,7 @@ struct Seed {
 
 struct Listed {
     requirement: Requirement,
+    found: Found,
     reason: String,
     /// Of a release, whose project files may only compute it.
     version: Option<String>,
@@ -136,7 +137,7 @@ impl Release {
             editable: false,
             conda: false,
             at: r.at.clone(),
-            listed: Some(Listed { requirement: r.clone(), reason, version: Some(self.version.clone()), kind: Kind::Named }),
+            listed: Some(Listed { requirement: r.clone(), found: Found::ByRetread, reason, version: Some(self.version.clone()), kind: Kind::Named }),
         })
     }
 }
@@ -679,7 +680,7 @@ impl Detection<'_> {
             self.versions.insert(requirement.name.clone(), version.clone());
         }
         let name = Some(requirement.name.clone());
-        self.add(requirement, listed.reason.clone());
+        self.add(requirement, listed.found, listed.reason.clone());
         if let Some(project) = project {
             queue.push_back(Member { source, tree, project, name, extras: seed.extras.clone(), editable: false });
         }
@@ -717,7 +718,7 @@ impl Detection<'_> {
             editable: false,
             conda: false,
             at: requirement.at.clone(),
-            listed: Some(Listed { requirement: requirement.clone(), reason: reason.to_owned(), version: None, kind }),
+            listed: Some(Listed { requirement: requirement.clone(), found: Found::Declared, reason: reason.to_owned(), version: None, kind }),
         });
         Ok(true)
     }
@@ -725,6 +726,7 @@ impl Detection<'_> {
     fn siblings<'a>(&mut self, member: &Member<'a>, queue: &mut VecDeque<Member<'a>>) -> Result<()> {
         for Sibling { project, extras, why, at, marker, module } in member.siblings(self) {
             let at = member.source.at(&at);
+            let found = if module.is_some() { Found::Imported } else { Found::Declared };
             let Some(name) = &project.name else {
                 self.skip(
                     format!("project `{}`", project.dir),
@@ -801,7 +803,7 @@ impl Detection<'_> {
                 source,
                 at,
             };
-            self.add(requirement, format!("{why} {} and part of the same source", shown_project(member.project)));
+            self.add(requirement, found, format!("{why} {} and part of the same source", shown_project(member.project)));
             let (source, tree, editable) = (member.source, member.tree, member.editable);
             queue.push_back(Member { source, tree, project, name: Some(name.clone()), extras, editable });
         }
@@ -835,7 +837,7 @@ impl Detection<'_> {
                 match self.table.provider(module, &names) {
                     Provider::Known(package) => {
                         packages.push(package.to_string());
-                        self.add_registry(package, String::new(), format!("the build of {name} imports it"), &at);
+                        self.add_registry(package, String::new(), Found::Imported, format!("the build of {name} imports it"), &at);
                     }
                     Provider::Declared => packages.push(module.clone()),
                     Provider::Choice(_) | Provider::Unknown => {
@@ -848,11 +850,11 @@ impl Detection<'_> {
             for tool in &project.build_requires {
                 // `facts` chooses setuptools for all of them.
                 if tool.name.as_str() != "setuptools" && !self.table.is_declared(&tool.name, &self.top) {
-                    self.add_registry(tool.name.clone(), tool.specifier.clone(), format!("the build of {name} needs it"), &at);
+                    self.add_registry(tool.name.clone(), tool.specifier.clone(), Found::Declared, format!("the build of {name} needs it"), &at);
                 }
             }
             if !self.table.is_declared(&PackageName::new("wheel"), &self.top) {
-                self.add_registry(PackageName::new("wheel"), String::new(), format!("the build of {name} needs it"), &at);
+                self.add_registry(PackageName::new("wheel"), String::new(), Found::ByRetread, format!("the build of {name} needs it"), &at);
             }
             let (source, digest) = match &member.source.place {
                 Place::Path(path) => {
@@ -897,9 +899,9 @@ impl Detection<'_> {
         Ok(())
     }
 
-    fn add_registry(&mut self, name: PackageName, specifier: String, reason: String, at: &Location) {
+    fn add_registry(&mut self, name: PackageName, specifier: String, found: Found, reason: String, at: &Location) {
         let source = Source::Registry { index: None };
-        self.add(Requirement { name, extras: vec![], specifier, marker: None, source, at: at.clone() }, reason);
+        self.add(Requirement { name, extras: vec![], specifier, marker: None, source, at: at.clone() }, found, reason);
     }
 
     /// A module that `project` needs as soon as `module` is imported, and that only the user can choose to have.
@@ -970,7 +972,7 @@ impl Detection<'_> {
     }
 
     /// Records an addition. Entries for one package are merged when they differ only in version and extras.
-    fn add(&mut self, requirement: Requirement, reason: String) {
+    fn add(&mut self, requirement: Requirement, found: Found, reason: String) {
         let known = self
             .out
             .pypi
@@ -995,7 +997,7 @@ impl Detection<'_> {
         } else {
             self.out.pypi.push(requirement.clone());
         }
-        self.out.decisions.push(Decision::Detected { package: requirement.name, reason, at: requirement.at });
+        self.out.decisions.push(Decision::Detected { package: requirement.name, found, reason, at: requirement.at });
     }
 
     fn requirements_and_imports(&mut self, members: &[Member], scripts: &[Member]) -> Result<()> {
@@ -1096,7 +1098,7 @@ impl Detection<'_> {
                     names.conda.insert(PackageName::new(&entry.name));
                     let package = PackageName::new(&entry.name);
                     self.out.conda.push(CondaRequirement { name: entry.name.clone(), spec: entry.version.clone(), at: at.clone() });
-                    self.out.decisions.push(Decision::Detected { package, reason: "listed in environment.yml".into(), at });
+                    self.out.decisions.push(Decision::Detected { package, found: Found::Declared, reason: "listed in environment.yml".into(), at });
                 }
                 None => {
                     let reason = "environment.yml asks for it, and conda-forge does not have it".to_owned();
@@ -1154,7 +1156,7 @@ impl Detection<'_> {
                 self.find(&r, &reason, Kind::Named)?;
                 continue;
             }
-            self.add(r, reason);
+            self.add(r, Found::Declared, reason);
         }
         for r in &file.unnamed {
             let r = Requirement { at: member.source.at(&r.at), ..r.clone() };
@@ -1254,7 +1256,7 @@ impl Detection<'_> {
                 let mut r = Requirement { at: member.source.at(&r.at), ..r.clone() };
                 limit(&mut r, limits);
                 names.pypi.insert(r.name.clone());
-                self.add(r, reason);
+                self.add(r, Found::Imported, reason);
                 continue;
             }
             let write = match provider {
@@ -1269,7 +1271,7 @@ impl Detection<'_> {
                     };
                     limit(&mut r, limits);
                     names.pypi.insert(r.name.clone());
-                    self.add(r, format!("imported as `{module}`{hint}"));
+                    self.add(r, Found::Imported, format!("imported as `{module}`{hint}"));
                     continue;
                 }
                 Provider::Unknown if import.local.as_ref().is_some_and(|local| local.importable) => {

@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "hover"
-input_key = "d76a1893574cd850f309d4cd41d87386b35e07860584765d3f5ea034a323cd7c"
+input_key = "ca96d0c49c438ab8f141e80db33148df06d097bc7d7e8bb59958e58b39cf7cf5"
 uv_version = "0.14.0"
 
 [additions]
@@ -316,21 +316,12 @@ index = "https://download.pytorch.org/whl/cu124"
 [additions.pypi.at]
 file = "facts.toml"
 
-[[additions.pypi]]
-name = "transformers"
-extras = []
-specifier = "<5.20"
-
-[additions.pypi.source.registry]
-
-[additions.pypi.at]
-file = "facts.toml"
-
 [additions.activation]
 
 [[additions.decisions]]
 kind = "detected"
 package = "neural-wbc-core"
+found = "imported"
 reason = "`neural_wbc.core` is imported by neural-wbc-isaac-lab-wrapper and part of the same source"
 
 [additions.decisions.at]
@@ -340,6 +331,7 @@ line = 19
 [[additions.decisions]]
 kind = "detected"
 package = "neural-wbc-data"
+found = "imported"
 reason = "`neural_wbc.data` is imported by neural-wbc-isaac-lab-wrapper and part of the same source"
 
 [additions.decisions.at]
@@ -349,6 +341,7 @@ line = 22
 [[additions.decisions]]
 kind = "detected"
 package = "phc"
+found = "imported"
 reason = "`phc.utils` is imported by neural-wbc-isaac-lab-wrapper and part of the same source"
 
 [additions.decisions.at]
@@ -358,6 +351,7 @@ line = 30
 [[additions.decisions]]
 kind = "detected"
 package = "mujoco-python-viewer"
+found = "declared"
 reason = "required by neural-wbc-inference-env and part of the same source"
 
 [additions.decisions.at]
@@ -367,6 +361,7 @@ line = 27
 [[additions.decisions]]
 kind = "detected"
 package = "neural-wbc-mujoco-wrapper"
+found = "declared"
 reason = "required by neural-wbc-inference-env and part of the same source"
 
 [additions.decisions.at]
@@ -376,6 +371,7 @@ line = 28
 [[additions.decisions]]
 kind = "detected"
 package = "neural-wbc-student-policy"
+found = "declared"
 reason = "required by neural-wbc-inference-env and part of the same source"
 
 [additions.decisions.at]
@@ -385,6 +381,7 @@ line = 29
 [[additions.decisions]]
 kind = "detected"
 package = "hw-wrappers"
+found = "imported"
 reason = "`hw_wrappers.unitree_h1` is imported by neural-wbc-inference-env and part of the same source"
 
 [additions.decisions.at]
@@ -482,6 +479,7 @@ file = "https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce
 [[additions.decisions]]
 kind = "detected"
 package = "gymnasium"
+found = "imported"
 reason = "imported as `gymnasium`"
 
 [additions.decisions.at]
@@ -528,6 +526,7 @@ line = 38
 [[additions.decisions]]
 kind = "detected"
 package = "aiohttp"
+found = "imported"
 reason = "imported as `aiohttp`"
 
 [additions.decisions.at]
@@ -547,6 +546,7 @@ line = 5
 [[additions.decisions]]
 kind = "detected"
 package = "opencv-python"
+found = "imported"
 reason = "imported as `cv2`"
 
 [additions.decisions.at]
@@ -566,6 +566,7 @@ line = 7
 [[additions.decisions]]
 kind = "detected"
 package = "gym"
+found = "imported"
 reason = "imported as `gym`"
 
 [additions.decisions.at]
@@ -605,6 +606,7 @@ line = 42
 [[additions.decisions]]
 kind = "detected"
 package = "joblib"
+found = "imported"
 reason = "imported as `joblib`"
 
 [additions.decisions.at]
@@ -614,6 +616,7 @@ line = 39
 [[additions.decisions]]
 kind = "detected"
 package = "lxml"
+found = "imported"
 reason = "imported as `lxml`"
 
 [additions.decisions.at]
@@ -623,6 +626,7 @@ line = 15
 [[additions.decisions]]
 kind = "detected"
 package = "matplotlib"
+found = "imported"
 reason = "imported as `matplotlib`"
 
 [additions.decisions.at]
@@ -632,6 +636,7 @@ line = 37
 [[additions.decisions]]
 kind = "detected"
 package = "open3d"
+found = "imported"
 reason = "imported as `open3d`"
 
 [additions.decisions.at]
@@ -651,6 +656,7 @@ line = 65
 [[additions.decisions]]
 kind = "detected"
 package = "requests"
+found = "imported"
 reason = "imported as `requests`"
 
 [additions.decisions.at]
@@ -660,6 +666,7 @@ line = 25
 [[additions.decisions]]
 kind = "detected"
 package = "rl-games"
+found = "imported"
 reason = "imported as `rl_games`"
 
 [additions.decisions.at]
@@ -669,6 +676,7 @@ line = 7
 [[additions.decisions]]
 kind = "detected"
 package = "scipy"
+found = "imported"
 reason = "imported as `scipy`"
 
 [additions.decisions.at]
@@ -678,6 +686,7 @@ line = 49
 [[additions.decisions]]
 kind = "detected"
 package = "scikit-image"
+found = "imported"
 reason = "imported as `skimage`"
 
 [additions.decisions.at]
@@ -727,6 +736,7 @@ line = 28
 [[additions.decisions]]
 kind = "detected"
 package = "tensorboardx"
+found = "imported"
 reason = "imported as `tensorboardX`"
 
 [additions.decisions.at]
@@ -756,6 +766,7 @@ line = 14
 [[additions.decisions]]
 kind = "detected"
 package = "torchvision"
+found = "imported"
 reason = "imported as `torchvision`"
 
 [additions.decisions.at]
@@ -775,6 +786,7 @@ line = 41
 [[additions.decisions]]
 kind = "detected"
 package = "wandb"
+found = "imported"
 reason = "imported as `wandb`"
 
 [additions.decisions.at]
@@ -820,11 +832,6 @@ reason = "PyPI serves one CUDA build of torch; the others and their companions a
 kind = "known-fact"
 entry = "torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1"
 reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1"
-
-[[additions.decisions]]
-kind = "known-fact"
-entry = "transformers <5.20"
-reason = "transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.5.1+cu124"
 
 [resolution]
 stand_in = []

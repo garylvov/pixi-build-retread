@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "default"
-input_key = "ce41b91944a94ef50dba71a51de63035c8cff4f504d2f53cb5b262e7d9e91291"
+input_key = "6d9d4a0c5ba0e015b24336250d9359c2c37679308f2ae501b2f5b620744ce7ba"
 uv_version = "0.14.0"
 
 [additions]
@@ -76,6 +76,7 @@ file = "."
 [[additions.decisions]]
 kind = "detected"
 package = "numpy"
+found = "imported"
 reason = "imported as `numpy`"
 
 [additions.decisions.at]
@@ -85,6 +86,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "tqdm"
+found = "imported"
 reason = "imported as `tqdm`"
 
 [additions.decisions.at]

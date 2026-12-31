@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "newton"
-input_key = "ab6da8aa5f4c92b6e65fc16385110a78a195779561ecfabf0bd74a1144fef472"
+input_key = "c1b4a1e58f6d2f93e3b537210a2297051f678e9ff2016c2de6d300b4076be718"
 uv_version = "0.14.0"
 
 [additions]
@@ -136,6 +136,7 @@ line = 487
 [[additions.decisions]]
 kind = "detected"
 package = "ipython"
+found = "imported"
 reason = "imported as `IPython`"
 
 [additions.decisions.at]
@@ -219,6 +220,7 @@ line = 274
 [[additions.decisions]]
 kind = "detected"
 package = "matplotlib"
+found = "imported"
 reason = "imported as `matplotlib`"
 
 [additions.decisions.at]
@@ -237,6 +239,7 @@ line = 1914
 [[additions.decisions]]
 kind = "detected"
 package = "networkx"
+found = "imported"
 reason = "imported as `networkx`"
 
 [additions.decisions.at]
@@ -246,6 +249,7 @@ line = 5223
 [[additions.decisions]]
 kind = "detected"
 package = "numpy"
+found = "imported"
 reason = "imported as `numpy`"
 
 [additions.decisions.at]

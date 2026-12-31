@@ -1376,7 +1376,6 @@ scipy = "*"
 tensorboardx = "*"
 torch = { version = "==2.5.1", index = "https://download.pytorch.org/whl/cu124" }
 torchvision = { version = "==0.20.1", index = "https://download.pytorch.org/whl/cu124" }
-transformers = "<5.20"
 wandb = "*"
 
 [feature.retread-hover.pypi-constraints]
@@ -1599,7 +1598,6 @@ certifi = ">=2026.10.19"
 libstdcxx = "*"
 
 [feature.retread-flashsac.pypi-dependencies]
-pandas = "<3"
 pillow = "*"
 pip = ">=26.2.2"
 

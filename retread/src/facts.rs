@@ -12,7 +12,7 @@ use serde::Deserialize;
 use crate::{
     libraries::{self, Library},
     types::{
-        Additions, Code, CondaRequirement, Decision, Environment, LockedPackage, Location, PackageName, Problem, Requirement,
+        Additions, Code, CondaRequirement, Decision, Environment, Found, LockedPackage, Location, PackageName, Problem, Requirement,
         Result, Source,
     },
 };
@@ -198,7 +198,7 @@ pub fn companions(env: &Environment, additions: &Additions, selected: &[LockedPa
         let at = Location { file: libraries::FILE.into(), line: None };
         out.conda.push(CondaRequirement { name: library.conda.clone(), spec: library.version.clone(), at: at.clone() });
         let reason = format!("{} loads {} and does not bring it; `retread test` found it in this conda package", library.package, library.library);
-        out.decisions.push(Decision::Detected { package: PackageName::new(&library.conda), reason, at });
+        out.decisions.push(Decision::Detected { package: PackageName::new(&library.conda), found: Found::ByRetread, reason, at });
     }
     let index_of = |name: &str| selected.iter().find(|p| p.name.as_str() == name);
     let Some(index) = index_of("torch").and_then(|torch| torch.index.as_ref()) else { return out };

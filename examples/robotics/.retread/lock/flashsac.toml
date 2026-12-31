@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "flashsac"
-input_key = "001457a6bbd84a1d48e434d1892330347f6be974bb4a9a9b82216509aa10b546"
+input_key = "e39bf02ef3a182eb996fd84141a7fea406bd84100025c403e3d4d44e0ee960ae"
 uv_version = "0.14.0"
 
 [additions]
@@ -52,16 +52,6 @@ specifier = ">=26.2.2"
 [additions.pypi.at]
 file = "facts.toml"
 
-[[additions.pypi]]
-name = "pandas"
-extras = []
-specifier = "<3"
-
-[additions.pypi.source.registry]
-
-[additions.pypi.at]
-file = "facts.toml"
-
 [additions.activation]
 
 [[additions.decisions]]
@@ -75,6 +65,7 @@ file = "https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e65
 [[additions.decisions]]
 kind = "detected"
 package = "pillow"
+found = "imported"
 reason = "imported as `PIL`"
 
 [additions.decisions.at]
@@ -191,11 +182,6 @@ reason = "security floor"
 kind = "known-fact"
 entry = "libstdcxx"
 reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
-
-[[additions.decisions]]
-kind = "known-fact"
-entry = "pandas <3"
-reason = "arch 7 does not load with pandas 3; this is for arch 7.2.0"
 
 [resolution]
 stand_in = []

@@ -4,7 +4,7 @@ use crate::{
     libraries,
     store::Store,
     types::{
-        Code, CondaRequirement, Environment, EnvironmentLock, Location, Platform, Problem, Requirement,
+        Code, CondaRequirement, Environment, EnvironmentLock, Location, LockedPackage, Platform, Problem, Requirement,
         Result, Source, Workspace,
     },
 };
@@ -18,8 +18,8 @@ use std::{
     path::{Path, PathBuf},
 };
 
-/// Raised when the format changes or the same input resolves differently. A lock with a lower number is written again.
-pub const SCHEMA: u32 = 16;
+/// Raised when the format changes or the same input resolves differently. A lock with a lower number is solved again, from its versions.
+pub const SCHEMA: u32 = 17;
 /// What decides how a conda path source is built, besides the files that detection reads.
 const RECIPE_FILES: [&str; 5] =
     ["pixi.toml", "recipe.yaml", "recipe.yml", "recipe/recipe.yaml", "recipe/recipe.yml"];
@@ -255,6 +255,13 @@ pub fn read(ws: &Workspace, env: &Environment) -> Result<Option<EnvironmentLock>
     Ok(Some(lock))
 }
 
+/// The versions in a lock that an older retread wrote, so that a newer retread alone changes none. None for any other lock.
+pub fn older_versions(ws: &Workspace, env: &Environment) -> Option<Vec<LockedPackage>> {
+    let table: toml::Table = toml::from_str(&fs::read_to_string(lock_path(ws, &env.name).ok()?).ok()?).ok()?;
+    let older = table.get("schema")?.as_integer()? < i64::from(SCHEMA);
+    older.then(|| table.get("resolution")?.get("packages")?.clone().try_into().ok())?
+}
+
 pub fn write(ws: &Workspace, lock: &EnvironmentLock) -> Result<()> {
     let path = lock_path(ws, &lock.environment)?;
     let fail = |why: String| {
@@ -323,6 +330,22 @@ mod tests {
             environments: vec![env.clone()],
         };
         (ws, env)
+    }
+
+    #[test]
+    fn a_lock_of_an_older_retread_keeps_its_versions() {
+        let dir = tempfile::tempdir().unwrap();
+        let (ws, env) = workspace(dir.path(), "", 1);
+        let write = |schema: u32| {
+            fs::create_dir_all(dir.path().join(".retread/lock")).unwrap();
+            let text = format!("schema = {schema}\nsomething = \"else\"\n[[resolution.packages]]\nname = \"numpy\"\nversion = \"2.5.5\"\n");
+            fs::write(dir.path().join(".retread/lock/default.toml"), text).unwrap();
+        };
+        assert_eq!(older_versions(&ws, &env), None);
+        write(SCHEMA);
+        assert_eq!(older_versions(&ws, &env), None);
+        write(SCHEMA - 1);
+        assert_eq!(older_versions(&ws, &env), Some(vec![LockedPackage { name: PackageName::new("numpy"), version: "2.5.5".into(), index: None }]));
     }
 
     fn key(root: &Path, code: &str, line: usize) -> String {

@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "default"
-input_key = "f83fb298ee5739a30f55d10b848838cdc00485003103d1bca09b6589fd05c473"
+input_key = "1efd8064acade663ee65641d6fe85c490b3cfba2545ffb64d4761239e3bc1cfb"
 uv_version = "0.14.0"
 
 [additions]
@@ -112,6 +112,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "lxml"
+found = "imported"
 reason = "imported as `lxml`"
 
 [additions.decisions.at]
@@ -121,6 +122,7 @@ line = 14
 [[additions.decisions]]
 kind = "detected"
 package = "packaging"
+found = "imported"
 reason = "imported as `packaging`"
 
 [additions.decisions.at]

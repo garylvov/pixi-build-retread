@@ -152,6 +152,18 @@ impl fmt::Display for Problem {
 impl std::error::Error for Problem {}
 pub type Result<T> = std::result::Result<T, Box<Problem>>;
 
+/// How detection came to a package.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Found {
+    /// An import in the code that was scanned.
+    Imported,
+    /// A line in a file of a project, such as environment.yml, pyproject.toml or requirements.txt.
+    Declared,
+    /// Neither: retread knows or has tested that it is needed.
+    ByRetread,
+}
+
 /// Something the tool decided for the user. Every one is printed and recorded in the lock.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "kebab-case")]
@@ -159,7 +171,7 @@ pub enum Decision {
     /// A project, script or notebook whose code was read.
     Read { subject: String, what: String, at: Location },
     /// A dependency found by detection and added.
-    Detected { package: PackageName, reason: String, at: Location },
+    Detected { package: PackageName, found: Found, reason: String, at: Location },
     /// Something detection saw and did not add.
     Skipped { subject: String, reason: String, at: Location },
     /// Two packages install the same files with different content, so one overwrites the other. `files` are examples.

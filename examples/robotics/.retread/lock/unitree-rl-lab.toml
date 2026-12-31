@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "unitree-rl-lab"
-input_key = "039d6ad6003026063fa3ee273b1570e0384a63f98f2d4a0285f80ac669bce194"
+input_key = "a5671cae7019a679e5f8e9f5fcfb068e520ccb6a1dd231dd47979fc2e8feb478"
 uv_version = "0.14.0"
 
 [additions]
@@ -128,6 +128,7 @@ file = "https://github.com/unitreerobotics/unitree_rl_lab.git@4960b84732b0c2ec59
 [[additions.decisions]]
 kind = "detected"
 package = "gymnasium"
+found = "imported"
 reason = "imported as `gymnasium`"
 
 [additions.decisions.at]
@@ -137,6 +138,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "numpy"
+found = "imported"
 reason = "imported as `numpy`"
 
 [additions.decisions.at]
@@ -146,6 +148,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "pyyaml"
+found = "imported"
 reason = "imported as `yaml`"
 
 [additions.decisions.at]

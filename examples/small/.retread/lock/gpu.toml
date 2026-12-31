@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "gpu"
-input_key = "d683b3710e73a58c5a633d39bacb96a3c2fe5028ed55d794b0fdb86aaf39d03d"
+input_key = "291914889b70a483dc5b087184d35a5a9deacd482814ef046a0922488f91d278"
 uv_version = "0.14.0"
 
 [additions]
@@ -87,6 +87,7 @@ file = "."
 [[additions.decisions]]
 kind = "detected"
 package = "numpy"
+found = "imported"
 reason = "imported as `numpy`"
 
 [additions.decisions.at]
@@ -96,6 +97,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "tqdm"
+found = "imported"
 reason = "imported as `tqdm`"
 
 [additions.decisions.at]

@@ -5,7 +5,7 @@ CODE THAT WAS READ (1)
       628 Python files, which provide asv.benchmarks, newton
       https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/
 
-LISTED IN pixi.retread.toml, always wins (3)
+DECLARED IN pixi.retread.toml, always wins (3)
   newton 1.3.0
       PyPI, any version
       pixi.retread.toml:81
@@ -16,16 +16,10 @@ LISTED IN pixi.retread.toml, always wins (3)
       PyPI, ==2.10.0
       pixi.retread.toml:80
 
-ADDED, because the code or a requirements file needs it (9)
-  ca-certificates >=2026.10.19
-      security floor
-  certifi >=2026.10.19
-      security floor
+FOUND BY SCANNING THE CODE: it is imported (4)
   ipython 9.19.1
       imported as `IPython`
       https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/viewer/viewer_viser.py:1372
-  libstdcxx
-      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   matplotlib 3.11.2
       imported as `matplotlib`
       https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/geometry/utils.py:444
@@ -35,6 +29,14 @@ ADDED, because the code or a requirements file needs it (9)
   numpy 2.5.5
       imported as `numpy`
       https://github.com/newton-physics/newton.git@ce11136b3a28390944f7fe5a32801b31d8aa5670/newton/_src/actuators/actuator.py:9
+
+ADDED BY RETREAD, each for the reason below it (5)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   pip >=26.2.2
       security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
   torch from https://download.pytorch.org/whl/cu128 

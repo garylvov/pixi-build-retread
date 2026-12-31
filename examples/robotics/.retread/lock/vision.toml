@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "vision"
-input_key = "52bd73335d7d5b09807e342830e92a0ea03fa216c41c298dcecf753943e00d2a"
+input_key = "5c9b0062434c0d77b15f6f2f8eae24f01388e483c0b441c3804daed3a4939a00"
 uv_version = "0.14.0"
 
 [additions]
@@ -816,14 +816,6 @@ reason = "the index does not serve the list of files of pytorch3d"
 
 [resolution.decisions.at]
 file = "cuda"
-
-[[resolution.decisions]]
-kind = "skipped"
-subject = "open3d 0.20.0"
-reason = "it needs glibc 2.35, platform `cuda` has 2.34"
-
-[resolution.decisions.at]
-file = "https://pypi.org/project/open3d/0.20.0/"
 
 [[resolution.decisions]]
 kind = "skipped"

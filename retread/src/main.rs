@@ -372,6 +372,12 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
             concerned |= upgrade.concerns(lock);
             let kept = lock.resolution.packages.iter().filter(|p| !upgrade.covers(&p.name));
             held[index] = Some(kept.cloned().collect());
+        } else if let (Ok(LockState::Missing), Some(mut versions)) = (&state, lockfile::older_versions(&workspace, environment)) {
+            progress::say(&format!("{}: an older retread wrote its lock, so it is solved again from the versions in it", environment.name));
+            let all = versions.len();
+            versions.retain(|package| !upgrade.covers(&package.name));
+            concerned |= versions.len() < all;
+            held[index] = Some(versions);
         }
         reports.push(match state {
             Ok(LockState::Valid(lock)) if !upgrade.concerns(&lock) => Some(entry(
@@ -446,12 +452,13 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
     let saved = AtomicUsize::new(0);
     let mut to_solve: BTreeSet<usize> = open.keys().copied().collect();
     let mut rounds = 0;
+    let mut added: Vec<String> = Vec::new();
     while !to_solve.is_empty() {
         rounds += 1;
         let chosen: Vec<String> = open.keys().map(|index| selected[*index].name.clone()).collect();
         let command = pixi_command(if names.is_empty() { names } else { &chosen }, upgrade);
         let asked = if rounds > MAX_CONDA_ROUNDS {
-            Err(pixi_problem(Code::NoSolution, "conda and PyPI do not settle on versions that fit both", Vec::new(), "state versions of the packages that both have in pixi.retread.toml"))
+            Err(pixi_problem(Code::NoSolution, "conda and PyPI do not settle on versions that fit both", std::mem::take(&mut added), "state versions of the packages that both have in pixi.retread.toml"))
         } else {
             take_from_conda(&workspace, &store, &selected, &mut open, &uv, &command)
         };
@@ -511,6 +518,7 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
             match resolution {
                 Ok(resolution) => {
                     // uv could not build these, so conda has to bring them, and with them their own dependencies.
+                    let mut new: Vec<String> = resolution.conda.iter().map(|r| format!("{} {} from conda", r.name, r.spec)).collect();
                     if !resolution.conda.is_empty() {
                         to_solve.insert(index);
                     }
@@ -518,6 +526,13 @@ fn lock(names: &[String], upgrade: &Upgrade, json: bool, manifest: &Path) -> Exi
                     let companions = facts::companions(selected[index], &one.lock.additions, &resolution.packages, &libraries);
                     if companions != Additions::default() {
                         to_solve.insert(index);
+                    }
+                    new.extend(companions.pypi.iter().map(|r| format!("{} {}", r.name, r.specifier)));
+                    new.extend(companions.conda.iter().map(|r| format!("{} {} from conda", r.name, r.spec)));
+                    if !new.is_empty() {
+                        let new = format!("{} is solved again after round {rounds}, with {}", selected[index].name, new.join(", "));
+                        progress::say(&new);
+                        added.push(new);
                     }
                     one.lock.additions.pypi.extend(companions.pypi);
                     one.lock.additions.conda.extend(companions.conda);
@@ -809,7 +824,8 @@ fn ask_conda(workspace: &Workspace, store: &Store, locks: &[&EnvironmentLock], c
     let manifest = emit::write_conda_part(workspace, &all_locks(workspace, store, locks)?, folder.path())?;
     let lock_file = workspace.root.join(".retread").join("pixi.lock");
     if lock_file.is_file() {
-        std::fs::copy(&lock_file, folder.path().join("pixi.lock")).map_err(|e| io("copy pixi.lock", e))?;
+        let text = std::fs::read_to_string(&lock_file).map_err(|e| io("read pixi.lock", e))?;
+        std::fs::write(folder.path().join("pixi.lock"), conda::without_pypi(&text)).map_err(|e| io("write a copy of pixi.lock", e))?;
     }
     run_pixi(workspace, store, &manifest, command, "pixi chooses the conda packages")?;
     let text = std::fs::read_to_string(folder.path().join("pixi.lock")).map_err(|e| io("read what pixi wrote", e))?;

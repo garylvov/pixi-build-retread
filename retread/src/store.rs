@@ -34,6 +34,10 @@ const PASSED_TO_CHILDREN: &[&str] = &[
     "no_proxy",
     "SSL_CERT_FILE",
     "SSL_CERT_DIR",
+    // Where the user wants caches. Without them pixi takes ~/.cache, which can be full or broken.
+    "XDG_CACHE_HOME",
+    "PIXI_CACHE_DIR",
+    "RATTLER_CACHE_DIR",
 ];
 
 /// A git configuration can name git-lfs on a machine that lacks it, and then every checkout fails. Locking reads only code

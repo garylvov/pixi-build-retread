@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "uwlab-and-pace"
-input_key = "5bf654606536e6ed5ca98a7351486c9d2e029e65e7c4bd6d5ccc459b9eccfe3b"
+input_key = "c7b1fb866203b8f5642c60f39f0b1fde810b190bb26cf49c635a7724f5885c0d"
 uv_version = "0.14.0"
 
 [additions]
@@ -246,6 +246,7 @@ line = 10
 [[additions.decisions]]
 kind = "detected"
 package = "uwlab"
+found = "imported"
 reason = "`uwlab.genes` is imported by uwlab-tasks and part of the same source"
 
 [additions.decisions.at]
@@ -264,6 +265,7 @@ line = 23
 [[additions.decisions]]
 kind = "detected"
 package = "uwlab-assets"
+found = "imported"
 reason = "`uwlab_assets.UWLAB_CLOUD_ASSETS_DIR` is imported by uwlab-tasks and part of the same source"
 
 [additions.decisions.at]
@@ -340,6 +342,7 @@ line = 40
 [[additions.decisions]]
 kind = "detected"
 package = "gymnasium"
+found = "imported"
 reason = "imported as `gymnasium`"
 
 [additions.decisions.at]
@@ -349,6 +352,7 @@ line = 10
 [[additions.decisions]]
 kind = "detected"
 package = "numpy"
+found = "imported"
 reason = "imported as `numpy`"
 
 [additions.decisions.at]
@@ -358,6 +362,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "scipy"
+found = "imported"
 reason = "imported as `scipy`"
 
 [additions.decisions.at]
@@ -367,6 +372,7 @@ line = 12
 [[additions.decisions]]
 kind = "detected"
 package = "tensordict"
+found = "imported"
 reason = "imported as `tensordict`"
 
 [additions.decisions.at]
@@ -376,6 +382,7 @@ line = 11
 [[additions.decisions]]
 kind = "detected"
 package = "toml"
+found = "imported"
 reason = "imported as `toml`"
 
 [additions.decisions.at]
@@ -385,6 +392,7 @@ line = 9
 [[additions.decisions]]
 kind = "detected"
 package = "trimesh"
+found = "imported"
 reason = "imported as `trimesh`. This source has source/uwlab/uwlab/terrains/trimesh/__init__.py too, so it can also be that one"
 
 [additions.decisions.at]
@@ -394,6 +402,7 @@ line = 14
 [[additions.decisions]]
 kind = "detected"
 package = "warp-lang"
+found = "imported"
 reason = "imported as `warp`"
 
 [additions.decisions.at]
@@ -403,6 +412,7 @@ line = 13
 [[additions.decisions]]
 kind = "detected"
 package = "pyyaml"
+found = "imported"
 reason = "imported as `yaml`"
 
 [additions.decisions.at]
@@ -448,6 +458,7 @@ line = 62
 [[additions.decisions]]
 kind = "detected"
 package = "matplotlib"
+found = "imported"
 reason = "imported as `matplotlib`"
 
 [additions.decisions.at]
@@ -457,6 +468,7 @@ line = 9
 [[additions.decisions]]
 kind = "detected"
 package = "prettytable"
+found = "imported"
 reason = "imported as `prettytable`"
 
 [additions.decisions.at]
@@ -476,6 +488,7 @@ line = 36
 [[additions.decisions]]
 kind = "detected"
 package = "requests"
+found = "imported"
 reason = "imported as `requests`"
 
 [additions.decisions.at]

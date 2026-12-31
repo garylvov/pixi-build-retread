@@ -1,7 +1,12 @@
 # retread
 
-One lock for conda and PyPI, from a short `pixi.retread.toml`. retread finds what your code imports, solves every environment with uv,
-loosens limits only where nothing else fits, and tells you what it did. Your `pixi.retread.toml` always wins.
+Research code rarely installs as published. It imports packages that it never declares, it pins versions that contradict the next
+project's pins, and its CUDA extensions have to be compiled against exactly your torch. Getting two such projects into one environment
+means days of pinning by hand, until the next one breaks it.
+
+retread does that work. You write a short `pixi.retread.toml` with what you care about, and that always wins. retread scans the code for
+what it really imports, solves everything into one lock for conda and PyPI, loosens limits only where nothing else fits, and gives
+the reason for every decision. uv solves, pixi installs.
 
 Linux, x86 or ARM. The package brings uv, and a pixi of its own:
 
@@ -27,7 +32,8 @@ torch = "==2.10.0"
 
 - **Fast:** nothing is solved twice. Only environments whose inputs changed are solved again.
 - **Old machines:** if the machine's glibc is older than you declare, Python gets a newer one. No root, no container.
-- **No silent failures:** warnings are in `.retread/issues.json`, every decision is in `.retread/log/`.
+- **No silent failures:** warnings are in `.retread/issues.json`. `.retread/log/` has every decision, and keeps apart what you declared, what
+  the scan found in the code, what the projects declare themselves, and what retread added.
 - **Research repositories:** an `environment.yml` is read, and CUDA extensions are compiled against your torch.
 
 Examples, with what retread wrote for them in `.retread/`: [small](examples/small/pixi.retread.toml),

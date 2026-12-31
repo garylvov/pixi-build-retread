@@ -42,6 +42,26 @@ pub fn locked(text: &str) -> BTreeMap<String, Vec<Package>> {
     found.into_iter().map(|(name, packages)| (name, packages.into_iter().filter_map(one).collect())).collect()
 }
 
+/// A pixi.lock without its PyPI packages, for a manifest that asks for none. With them pixi sees only that they are too many, and keeps the
+/// conda packages without a look at what is asked for: `verify_platform_satisfiability` in pixi 0.87.
+pub fn without_pypi(text: &str) -> String {
+    let mut inside: Option<usize> = None;
+    let mut out = String::with_capacity(text.len());
+    for line in text.lines() {
+        let rest = line.trim_start();
+        let depth = line.len() - rest.len();
+        if inside.is_some_and(|start| depth > start) {
+            continue;
+        }
+        inside = rest.starts_with("- pypi: ").then_some(depth);
+        if inside.is_none() {
+            out.push_str(line);
+            out.push('\n');
+        }
+    }
+    out
+}
+
 /// Name and version from the address of a conda file.
 fn release(url: &str) -> Option<(&str, &str)> {
     let file = url.trim().rsplit('/').next()?;
@@ -54,6 +74,16 @@ fn release(url: &str) -> Option<(&str, &str)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_lock_without_pypi_keeps_all_of_conda() {
+        let conda = "environments:\n  default:\n    packages:\n      linux-64:\n      - conda: https://x/a-1-0.conda\n      - conda: https://x/b-1-0.conda\npackages:\n- conda: https://x/a-1-0.conda\n  depends:\n  - b\n- conda: https://x/b-1-0.conda\n  size: 1\n";
+        let both = conda
+            .replace("      - conda: https://x/b", "      - pypi: https://y/c.whl\n      - conda: https://x/b")
+            .replace("\n- conda: https://x/b", "\n- pypi: https://y/c.whl\n  name: c\n  requires_dist:\n  - d\n- conda: https://x/b");
+        assert_ne!(both, conda);
+        assert_eq!(without_pypi(&(both + "- pypi: ./e\n  name: e\n")), conda);
+    }
 
     #[test]
     fn the_versions_of_each_environment_are_read() {

@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "pace"
-input_key = "9f4d7c39f08a8e0bc6d88fb34afc772c39e4e3de9701335b89e779490efb9995"
+input_key = "5221d3aab38cb98ac2e1cbc39a18362b4502c2deb2c7cea485ec0bfe1cb373b7"
 uv_version = "0.14.0"
 
 [additions]
@@ -98,6 +98,7 @@ file = "https://github.com/leggedrobotics/pace-sim2real.git@9de8094bf50942516c89
 [[additions.decisions]]
 kind = "detected"
 package = "gymnasium"
+found = "imported"
 reason = "imported as `gymnasium`"
 
 [additions.decisions.at]

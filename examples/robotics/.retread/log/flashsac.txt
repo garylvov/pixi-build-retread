@@ -5,7 +5,7 @@ CODE THAT WAS READ (1)
       46 Python files, which provide flash_rl
       https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/
 
-LISTED IN pixi.retread.toml, always wins (2)
+DECLARED IN pixi.retread.toml, always wins (2)
   flashrl 0.1.0
       PyPI, any version
       pixi.retread.toml:68
@@ -13,18 +13,18 @@ LISTED IN pixi.retread.toml, always wins (2)
       conda, 3.11.*
       pixi.retread.toml:38
 
-ADDED, because the code or a requirements file needs it (6)
+FOUND BY SCANNING THE CODE: it is imported (1)
+  pillow 11.3.0
+      imported as `PIL`
+      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/common/logger.py:71
+
+ADDED BY RETREAD, each for the reason below it (4)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
       security floor
   libstdcxx
       files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
-  pandas <3
-      arch 7 does not load with pandas 3; this is for arch 7.2.0
-  pillow 11.3.0
-      imported as `PIL`
-      https://github.com/Holiday-Robot/FlashSAC.git@87edc9061150ae9e962dd84e6544e27a1554b3ab/flash_rl/common/logger.py:71
   pip >=26.2.2
       security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
 
