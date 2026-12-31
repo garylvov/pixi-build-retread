@@ -45,7 +45,6 @@ pydantic = "*"
 pytest = "*"
 safetensors = "*"
 tensorflow = "*"
-torchcodec = ">=0.3,<0.6"
 tqdm = "*"
 
 [feature.retread-default.pypi-constraints]

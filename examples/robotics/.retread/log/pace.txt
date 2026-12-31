@@ -5,7 +5,7 @@ CODE THAT WAS READ (1)
       17 Python files, which provide pace_sim2real
       https://github.com/leggedrobotics/pace-sim2real.git@9de8094bf50942516c89b66f48555058a7d3b632/source/pace_sim2real
 
-LISTED IN pixi.retread.toml, always wins (4)
+DECLARED IN pixi.retread.toml, always wins (4)
   isaaclab 2.3.2.post1
       PyPI, ==2.3.*
       pixi.retread.toml:43
@@ -19,14 +19,16 @@ LISTED IN pixi.retread.toml, always wins (4)
       PyPI, ==2.7.0
       pixi.retread.toml:44
 
-ADDED, because the code or a requirements file needs it (8)
+FOUND BY SCANNING THE CODE: it is imported (1)
+  gymnasium 1.2.0
+      imported as `gymnasium`
+      https://github.com/leggedrobotics/pace-sim2real.git@9de8094bf50942516c89b66f48555058a7d3b632/source/pace_sim2real/pace_sim2real/tasks/manager_based/__init__.py:5
+
+ADDED BY RETREAD, each for the reason below it (7)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
       security floor
-  gymnasium 1.2.0
-      imported as `gymnasium`
-      https://github.com/leggedrobotics/pace-sim2real.git@9de8094bf50942516c89b66f48555058a7d3b632/source/pace_sim2real/pace_sim2real/tasks/manager_based/__init__.py:5
   libstdcxx
       files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   pip >=26.2.2

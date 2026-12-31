@@ -1,6 +1,6 @@
 What retread read and decided for the environment vision. Generated, do not edit.
 
-LISTED IN pixi.retread.toml, always wins (10)
+DECLARED IN pixi.retread.toml, always wins (10)
   kornia 0.9.2
       PyPI, any version
       pixi.retread.toml:92
@@ -32,7 +32,7 @@ LISTED IN pixi.retread.toml, always wins (10)
       PyPI, any version
       pixi.retread.toml:94
 
-ADDED, because the code or a requirements file needs it (8)
+ADDED BY RETREAD, each for the reason below it (8)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19
@@ -50,13 +50,10 @@ ADDED, because the code or a requirements file needs it (8)
   torchvision from https://download.pytorch.org/whl/cu128 ==0.25.0
       PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.25.0 is the version that pairs with torch 2.10.0
 
-SEEN AND NOT ADDED (3)
+SEEN AND NOT ADDED (2)
   comparison of installed files
       the index does not serve the list of files of pytorch3d
       cuda
-  open3d 0.20.0
-      it needs glibc 2.35, platform `cuda` has 2.34
-      https://pypi.org/project/open3d/0.20.0/
   requirements of open3d 0.19.0 for other platforms
       its files differ in what they ask for; those of the file that is installed here are used
       https://pypi.org/project/open3d/0.19.0/

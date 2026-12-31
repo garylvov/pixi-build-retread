@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "default"
-input_key = "7cf21344140dbc9241ff734794a863be7cd356b1b381fcc9e4fe41213d390891"
+input_key = "5b70f2fa0c231eb5b39f6837a0a4c162d3faf6c886f2d9975e612f4fb0b630f8"
 uv_version = "0.14.0"
 
 [additions]
@@ -139,21 +139,12 @@ specifier = ">=26.2.2"
 [additions.pypi.at]
 file = "facts.toml"
 
-[[additions.pypi]]
-name = "torchcodec"
-extras = []
-specifier = ">=0.3,<0.6"
-
-[additions.pypi.source.registry]
-
-[additions.pypi.at]
-file = "facts.toml"
-
 [additions.activation]
 
 [[additions.decisions]]
 kind = "detected"
 package = "openpi-client"
+found = "imported"
 reason = "`openpi_client` is imported by openpi and part of the same source"
 
 [additions.decisions.at]
@@ -213,6 +204,7 @@ line = 54
 [[additions.decisions]]
 kind = "detected"
 package = "optax"
+found = "imported"
 reason = "imported as `optax`"
 
 [additions.decisions.at]
@@ -222,6 +214,7 @@ line = 15
 [[additions.decisions]]
 kind = "detected"
 package = "pydantic"
+found = "imported"
 reason = "imported as `pydantic`"
 
 [additions.decisions.at]
@@ -231,6 +224,7 @@ line = 6
 [[additions.decisions]]
 kind = "detected"
 package = "nvidia-ml-py"
+found = "imported"
 reason = "imported as `pynvml`"
 
 [additions.decisions.at]
@@ -240,6 +234,7 @@ line = 3
 [[additions.decisions]]
 kind = "detected"
 package = "pytest"
+found = "imported"
 reason = "imported as `pytest`"
 
 [additions.decisions.at]
@@ -249,6 +244,7 @@ line = 5
 [[additions.decisions]]
 kind = "detected"
 package = "safetensors"
+found = "imported"
 reason = "imported as `safetensors`"
 
 [additions.decisions.at]
@@ -258,6 +254,7 @@ line = 36
 [[additions.decisions]]
 kind = "detected"
 package = "tensorflow"
+found = "imported"
 reason = "imported as `tensorflow`"
 
 [additions.decisions.at]
@@ -277,6 +274,7 @@ line = 56
 [[additions.decisions]]
 kind = "detected"
 package = "tqdm"
+found = "imported"
 reason = "imported as `tqdm`"
 
 [additions.decisions.at]
@@ -318,11 +316,6 @@ reason = "security floor"
 kind = "known-fact"
 entry = "libstdcxx"
 reason = "files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first"
-
-[[additions.decisions]]
-kind = "known-fact"
-entry = "torchcodec >=0.3,<0.6"
-reason = "torchcodec does not load with another torch, and its metadata does not mention torch; this is for torch 2.7.1"
 
 [[additions.decisions]]
 kind = "known-fact"
@@ -1456,18 +1449,3 @@ kind = "taken-from-conda"
 package = "evdev"
 version = "2.0.0"
 conda_name = "evdev"
-
-[[resolution.decisions]]
-kind = "known-fact"
-entry = "pyarrow 26.0.0 needs numpy>=2.0,<3"
-reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.0"
-
-[[resolution.decisions]]
-kind = "known-fact"
-entry = "pyarrow 26.0.1 needs numpy>=2.0,<3"
-reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.1"
-
-[[resolution.decisions]]
-kind = "known-fact"
-entry = "pyarrow 27.0.0 needs numpy>=2.0"
-reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.1"

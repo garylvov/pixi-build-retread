@@ -13,7 +13,7 @@ The short version is in `../README.md`, how it works inside in `DESIGN.md`.
     retread explain PACKAGE                                   say from the locks why a package is there
 
 A solve starts from the versions in the committed lock of the environment, so a change to one entry does not move unrelated
-packages. An environment without a lock starts from another one with the same Python, platforms and indexes: the first in
+packages. The same holds for a lock that an older retread wrote. An environment without a lock starts from another one with the same Python, platforms and indexes: the first in
 `pixi.retread.toml` with a committed lock, else the first one solved in this run. `--upgrade` starts from nothing, `--upgrade PACKAGE`
 (repeatable) gives up only the version of that package.
 
@@ -143,7 +143,8 @@ in a fixed order. Only `retread lock` writes it; `--json` prints the same list u
 `../retread/src/types.rs`, the fields are `Issue` in `../retread/src/issues.rs`.
 
 `.retread/log/<environment>.txt` has every decision in plain words, each with its file and line: the code that was read, what
-pixi.retread.toml lists, what was added and why, what comes from conda, which limits were dropped, what is imported but has no package,
+pixi.retread.toml declares, what was found by scanning the code, what the projects declare in their own files, what retread added by itself,
+what comes from conda, which limits were dropped, what is imported but has no package,
 which imports are files of your own, and what was seen and not added.
 
 ## What is read

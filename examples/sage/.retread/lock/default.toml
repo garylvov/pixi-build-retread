@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "default"
-input_key = "7e4ebadc7cd6d5d7c5e176064094f4891804c901bf4d7c93215bf85ebfa9d6c7"
+input_key = "18c6e4454d5785eb01b0a77057c3cfd7d4052967fd29a7a43bd57a5532da765a"
 uv_version = "0.14.0"
 
 [additions]
@@ -967,6 +967,7 @@ line = 16
 [[additions.decisions]]
 kind = "detected"
 package = "nvdiffrast"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -976,6 +977,7 @@ line = 36
 [[additions.decisions]]
 kind = "detected"
 package = "pytorch3d"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -985,6 +987,7 @@ line = 38
 [[additions.decisions]]
 kind = "detected"
 package = "pointnet2-ops"
+found = "declared"
 reason = "required by server and part of the same source"
 
 [additions.decisions.at]
@@ -994,6 +997,7 @@ line = 59
 [[additions.decisions]]
 kind = "detected"
 package = "m2t2"
+found = "declared"
 reason = "required by server and part of the same source"
 
 [additions.decisions.at]
@@ -1003,6 +1007,7 @@ line = 60
 [[additions.decisions]]
 kind = "detected"
 package = "omni-isaac-lab"
+found = "declared"
 reason = "required by server and part of the same source"
 
 [additions.decisions.at]
@@ -1012,6 +1017,7 @@ line = 61
 [[additions.decisions]]
 kind = "detected"
 package = "omni-isaac-lab-assets"
+found = "declared"
 reason = "required by server and part of the same source"
 
 [additions.decisions.at]
@@ -1021,6 +1027,7 @@ line = 62
 [[additions.decisions]]
 kind = "detected"
 package = "omni-isaac-lab-tasks"
+found = "declared"
 reason = "required by server and part of the same source"
 
 [additions.decisions.at]
@@ -1200,6 +1207,7 @@ line = 41
 [[additions.decisions]]
 kind = "detected"
 package = "httpx"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1209,6 +1217,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "mcp"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1218,6 +1227,7 @@ line = 9
 [[additions.decisions]]
 kind = "detected"
 package = "matplotlib"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1236,6 +1246,7 @@ line = 11
 [[additions.decisions]]
 kind = "detected"
 package = "anthropic"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1245,6 +1256,7 @@ line = 12
 [[additions.decisions]]
 kind = "detected"
 package = "python-dotenv"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1263,6 +1275,7 @@ line = 15
 [[additions.decisions]]
 kind = "detected"
 package = "torchaudio"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1272,6 +1285,7 @@ line = 16
 [[additions.decisions]]
 kind = "detected"
 package = "isaacsim"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1281,6 +1295,7 @@ line = 17
 [[additions.decisions]]
 kind = "detected"
 package = "isaacsim-extscache-physics"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1290,6 +1305,7 @@ line = 18
 [[additions.decisions]]
 kind = "detected"
 package = "isaacsim-extscache-kit"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1299,6 +1315,7 @@ line = 19
 [[additions.decisions]]
 kind = "detected"
 package = "isaacsim-extscache-kit-sdk"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1308,6 +1325,7 @@ line = 20
 [[additions.decisions]]
 kind = "detected"
 package = "compress-pickle"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1317,6 +1335,7 @@ line = 21
 [[additions.decisions]]
 kind = "detected"
 package = "compress-json"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1326,6 +1345,7 @@ line = 22
 [[additions.decisions]]
 kind = "detected"
 package = "open-clip-torch"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1335,6 +1355,7 @@ line = 24
 [[additions.decisions]]
 kind = "detected"
 package = "sentence-transformers"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1344,6 +1365,7 @@ line = 25
 [[additions.decisions]]
 kind = "detected"
 package = "open3d"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1353,6 +1375,7 @@ line = 26
 [[additions.decisions]]
 kind = "detected"
 package = "rtree"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1362,6 +1385,7 @@ line = 28
 [[additions.decisions]]
 kind = "detected"
 package = "shapely"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1371,6 +1395,7 @@ line = 29
 [[additions.decisions]]
 kind = "detected"
 package = "editdistance"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1380,6 +1405,7 @@ line = 30
 [[additions.decisions]]
 kind = "detected"
 package = "plyfile"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1389,6 +1415,7 @@ line = 31
 [[additions.decisions]]
 kind = "detected"
 package = "pip"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1398,6 +1425,7 @@ line = 32
 [[additions.decisions]]
 kind = "detected"
 package = "pillow"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1407,6 +1435,7 @@ line = 33
 [[additions.decisions]]
 kind = "detected"
 package = "manifold3d"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1416,6 +1445,7 @@ line = 34
 [[additions.decisions]]
 kind = "detected"
 package = "xatlas"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1425,6 +1455,7 @@ line = 35
 [[additions.decisions]]
 kind = "detected"
 package = "ninja"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1434,6 +1465,7 @@ line = 37
 [[additions.decisions]]
 kind = "detected"
 package = "imageio"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1443,6 +1475,7 @@ line = 39
 [[additions.decisions]]
 kind = "detected"
 package = "pygltflib"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1452,6 +1485,7 @@ line = 40
 [[additions.decisions]]
 kind = "detected"
 package = "embreex"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1461,6 +1495,7 @@ line = 41
 [[additions.decisions]]
 kind = "detected"
 package = "openai"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1470,6 +1505,7 @@ line = 42
 [[additions.decisions]]
 kind = "detected"
 package = "mujoco"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1479,6 +1515,7 @@ line = 43
 [[additions.decisions]]
 kind = "detected"
 package = "meshcat"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1488,6 +1525,7 @@ line = 46
 [[additions.decisions]]
 kind = "detected"
 package = "torchmetrics"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1497,6 +1535,7 @@ line = 47
 [[additions.decisions]]
 kind = "detected"
 package = "accelerate"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1506,6 +1545,7 @@ line = 48
 [[additions.decisions]]
 kind = "detected"
 package = "robosuite"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1515,6 +1555,7 @@ line = 50
 [[additions.decisions]]
 kind = "detected"
 package = "diffusers"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1524,6 +1565,7 @@ line = 52
 [[additions.decisions]]
 kind = "detected"
 package = "loguru"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1533,6 +1575,7 @@ line = 53
 [[additions.decisions]]
 kind = "detected"
 package = "sapien"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1542,6 +1585,7 @@ line = 55
 [[additions.decisions]]
 kind = "detected"
 package = "umap-learn"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1551,6 +1595,7 @@ line = 56
 [[additions.decisions]]
 kind = "detected"
 package = "seaborn"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1560,6 +1605,7 @@ line = 57
 [[additions.decisions]]
 kind = "detected"
 package = "scikit-learn"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1569,6 +1615,7 @@ line = 58
 [[additions.decisions]]
 kind = "detected"
 package = "s3fs"
+found = "declared"
 reason = "listed in pyproject.toml"
 
 [additions.decisions.at]
@@ -1800,6 +1847,7 @@ line = 24
 [[additions.decisions]]
 kind = "detected"
 package = "coacd"
+found = "imported"
 reason = "imported as `coacd`"
 
 [additions.decisions.at]
@@ -1809,6 +1857,7 @@ line = 88
 [[additions.decisions]]
 kind = "detected"
 package = "opencv-python"
+found = "imported"
 reason = "imported as `cv2`"
 
 [additions.decisions.at]
@@ -1818,6 +1867,7 @@ line = 19
 [[additions.decisions]]
 kind = "detected"
 package = "libigl"
+found = "imported"
 reason = "imported as `igl`"
 
 [additions.decisions.at]
@@ -1846,6 +1896,7 @@ line = 25
 [[additions.decisions]]
 kind = "detected"
 package = "omegaconf"
+found = "imported"
 reason = "imported as `omegaconf`"
 
 [additions.decisions.at]
@@ -1873,6 +1924,7 @@ line = 190
 [[additions.decisions]]
 kind = "detected"
 package = "requests"
+found = "imported"
 reason = "imported as `requests`"
 
 [additions.decisions.at]
@@ -1882,6 +1934,7 @@ line = 20
 [[additions.decisions]]
 kind = "detected"
 package = "sympy"
+found = "imported"
 reason = "imported as `sympy`"
 
 [additions.decisions.at]
@@ -1891,6 +1944,7 @@ line = 15
 [[additions.decisions]]
 kind = "detected"
 package = "lxml"
+found = "imported"
 reason = "imported as `lxml`"
 
 [additions.decisions.at]
@@ -1900,6 +1954,7 @@ line = 22
 [[additions.decisions]]
 kind = "detected"
 package = "packaging"
+found = "imported"
 reason = "imported as `packaging`"
 
 [additions.decisions.at]
@@ -1960,6 +2015,7 @@ file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bd
 [[additions.decisions]]
 kind = "detected"
 package = "pyopengl"
+found = "imported"
 reason = "imported as `OpenGL`"
 
 [additions.decisions.at]
@@ -1987,6 +2043,7 @@ line = 12
 [[additions.decisions]]
 kind = "detected"
 package = "beautifulsoup4"
+found = "imported"
 reason = "imported as `bs4`"
 
 [additions.decisions.at]
@@ -2024,6 +2081,7 @@ line = 14
 [[additions.decisions]]
 kind = "detected"
 package = "pandas"
+found = "imported"
 reason = "imported as `pandas`"
 
 [additions.decisions.at]
@@ -2033,6 +2091,7 @@ line = 27
 [[additions.decisions]]
 kind = "detected"
 package = "plotly"
+found = "imported"
 reason = "imported as `plotly`"
 
 [additions.decisions.at]
@@ -2061,6 +2120,7 @@ line = 24
 [[additions.decisions]]
 kind = "detected"
 package = "tabulate"
+found = "imported"
 reason = "imported as `tabulate`"
 
 [additions.decisions.at]
@@ -2149,6 +2209,7 @@ line = 41
 [[additions.decisions]]
 kind = "detected"
 package = "rsl-rl-lib"
+found = "imported"
 reason = "imported as `rsl_rl`. This source has IsaacLab/source/extensions/omni.isaac.lab_tasks/omni/isaac/lab_tasks/utils/wrappers/rsl_rl/__init__.py too, so it can also be that one"
 
 [additions.decisions.at]
@@ -2185,6 +2246,7 @@ line = 15
 [[additions.decisions]]
 kind = "detected"
 package = "setuptools-scm"
+found = "declared"
 reason = "the build of nvidia-curobo needs it"
 
 [additions.decisions.at]
@@ -2193,6 +2255,7 @@ file = "https://github.com/NVlabs/curobo@d64c4b005459db10c5dd867d8b30a87d5bda9bd
 [[additions.decisions]]
 kind = "detected"
 package = "wheel"
+found = "declared"
 reason = "the build of nvidia-curobo needs it"
 
 [additions.decisions.at]

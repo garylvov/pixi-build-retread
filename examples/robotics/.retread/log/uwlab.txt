@@ -14,7 +14,7 @@ CODE THAT WAS READ (4)
       179 Python files, which provide uwlab_tasks
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks
 
-LISTED IN pixi.retread.toml, always wins (5)
+DECLARED IN pixi.retread.toml, always wins (5)
   isaaclab 2.3.2.post1
       PyPI, ==2.3.*
       pixi.retread.toml:43
@@ -31,24 +31,16 @@ LISTED IN pixi.retread.toml, always wins (5)
       PyPI, any version
       pixi.retread.toml:53
 
-ADDED, because the code or a requirements file needs it (20)
-  ca-certificates >=2026.10.19
-      security floor
-  certifi >=2026.10.19
-      security floor
+FOUND BY SCANNING THE CODE: it is imported (13)
   gymnasium 1.2.0
       imported as `gymnasium`
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/direct/cartpole/__init__.py:10
-  libstdcxx
-      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   matplotlib 3.10.3
       imported as `matplotlib`
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/ui/widgets/image_plot.py:9
   numpy 1.26.0
       imported as `numpy`
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/factory_extension/mdp/actions/task_space_actions_nist.py:8
-  pip >=26.2.2
-      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
   prettytable 3.3.0
       imported as `prettytable`
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab/uwlab/assets/articulation/articulation.py:13
@@ -67,12 +59,6 @@ ADDED, because the code or a requirements file needs it (20)
   toml 0.10.2
       imported as `toml`
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/__init__.py:9
-  torch from https://download.pytorch.org/whl/cu128 
-      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
-  torchaudio from https://download.pytorch.org/whl/cu128 ==2.7.0
-      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
-  torchvision from https://download.pytorch.org/whl/cu128 ==0.22.0
-      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
   trimesh 4.5.1
       imported as `trimesh`. This source has source/uwlab/uwlab/terrains/trimesh/__init__.py too, so it can also be that one
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/events.py:14
@@ -85,6 +71,22 @@ ADDED, because the code or a requirements file needs it (20)
   warp-lang 1.20.1
       imported as `warp`
       https://github.com/UW-Lab/UWLab.git@36d98afe1166f546083fc6e3c5d5bee04b486d84/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/collision_analyzer.py:13
+
+ADDED BY RETREAD, each for the reason below it (7)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  torch from https://download.pytorch.org/whl/cu128 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchaudio from https://download.pytorch.org/whl/cu128 ==2.7.0
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
+  torchvision from https://download.pytorch.org/whl/cu128 ==0.22.0
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes torch comes from there
 
 TAKEN FROM CONDA, because PyPI has only its source (2)
   antlr4-python3-runtime 4.9.3

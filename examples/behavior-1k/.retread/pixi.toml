@@ -51,6 +51,7 @@ extra-index-urls = ["https://pypi.nvidia.com"]
 channels = []
 
 [feature.retread-default.dependencies]
+antlr-python-runtime = "==4.9.3"
 ca-certificates = ">=2026.10.19"
 certifi = ">=2026.10.19"
 cuda-nvcc_linux-64 = "12.8.*"
@@ -58,6 +59,7 @@ ffmpeg = ">=4,<8"
 gxx_linux-64 = "12.*"
 libhidapi = "*"
 libstdcxx = "*"
+progressbar = "==2.5"
 setuptools = "<82"
 
 [feature.retread-default.pypi-dependencies]

@@ -1,7 +1,7 @@
 //! The step logic with uv, the indexes and the name mapping replaced by recorded and hand-written answers.
 use super::outside::Run;
 use super::*;
-use crate::types::Platform;
+use crate::types::{Found, Platform};
 use std::{cell::RefCell, path::PathBuf};
 
 const NUMPY: &str = include_str!("../../tests/fixtures/resolve/scipy_against_opencv.stderr");
@@ -685,7 +685,7 @@ fn markers_are_settled_for_the_platforms_of_the_environment() {
         marker: Some(marker.into()),
         ..addition("foo", specifier, &[], Source::Registry { index: None })
     };
-    let detected = |line: usize| Decision::Detected { package: PackageName::new("foo"), reason: "requirements.txt".into(), at: at(line) };
+    let detected = |line: usize| Decision::Detected { package: PackageName::new("foo"), found: Found::Declared, reason: "requirements.txt".into(), at: at(line) };
     let found = Additions {
         pypi: vec![entry(1, "==1", "python_version < '3.11'"), entry(2, "==2", "python_version >= '3.11'")],
         decisions: vec![detected(1), detected(2)],

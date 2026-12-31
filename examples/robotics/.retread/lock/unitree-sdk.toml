@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "unitree-sdk"
-input_key = "b4d17de5eb3250c9569adba5d5e7a72fac7d934f5ba5923bd89b7ab2d824f109"
+input_key = "3aeafba71ae29c5af66c08284afa793aec908b1861f95d541566bb4102110e8c"
 uv_version = "0.14.0"
 
 [additions]
@@ -66,6 +66,7 @@ file = "https://github.com/unitreerobotics/unitree_sdk2_python.git@4f12b0134e87a
 [[additions.decisions]]
 kind = "detected"
 package = "pygame"
+found = "imported"
 reason = "imported as `pygame`"
 
 [additions.decisions.at]

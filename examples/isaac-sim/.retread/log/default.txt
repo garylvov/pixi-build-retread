@@ -1,6 +1,6 @@
 What retread read and decided for the environment default. Generated, do not edit.
 
-LISTED IN pixi.retread.toml, always wins (2)
+DECLARED IN pixi.retread.toml, always wins (2)
   isaacsim 5.1.0.0
       PyPI, ==5.1.*
       pixi.retread.toml:13
@@ -8,7 +8,7 @@ LISTED IN pixi.retread.toml, always wins (2)
       conda, 3.11.*
       pixi.retread.toml:10
 
-ADDED, because the code or a requirements file needs it (4)
+ADDED BY RETREAD, each for the reason below it (4)
   ca-certificates >=2026.10.19
       security floor
   certifi >=2026.10.19

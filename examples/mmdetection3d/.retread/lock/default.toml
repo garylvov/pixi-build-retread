@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "default"
-input_key = "ff2b835cd3f4e7b88dab54be7c30351e3b883a53feb94dd6ac3375b3f83e0eaf"
+input_key = "47072dffeb342213e6674acbc1d40154bc159268b3156b8c6911ab1941b8900f"
 uv_version = "0.14.0"
 
 [additions]
@@ -721,6 +721,7 @@ file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a
 [[additions.decisions]]
 kind = "detected"
 package = "mmcv"
+found = "by-retread"
 reason = "release 2.1.0 is compiled, because no build of it fits this torch, CUDA and Python"
 
 [additions.decisions.at]
@@ -842,6 +843,7 @@ file = "https://github.com/open-mmlab/mmdetection3d@fe25f7a51d36e3702f961e198894
 [[additions.decisions]]
 kind = "detected"
 package = "black"
+found = "declared"
 reason = "listed in optional.txt"
 
 [additions.decisions.at]
@@ -851,6 +853,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "typing-extensions"
+found = "declared"
 reason = "listed in optional.txt"
 
 [additions.decisions.at]
@@ -860,6 +863,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "waymo-open-dataset-tf-2-6-0"
+found = "declared"
 reason = "listed in optional.txt"
 
 [additions.decisions.at]
@@ -869,6 +873,7 @@ line = 3
 [[additions.decisions]]
 kind = "detected"
 package = "lyft-dataset-sdk"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -878,6 +883,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "networkx"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -887,6 +893,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "numba"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -896,6 +903,7 @@ line = 3
 [[additions.decisions]]
 kind = "detected"
 package = "numpy"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -905,6 +913,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "nuscenes-devkit"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -914,6 +923,7 @@ line = 5
 [[additions.decisions]]
 kind = "detected"
 package = "open3d"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -923,6 +933,7 @@ line = 6
 [[additions.decisions]]
 kind = "detected"
 package = "plyfile"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -932,6 +943,7 @@ line = 7
 [[additions.decisions]]
 kind = "detected"
 package = "scikit-image"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -941,6 +953,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "tensorboard"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -950,6 +963,7 @@ line = 10
 [[additions.decisions]]
 kind = "detected"
 package = "trimesh"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -959,6 +973,7 @@ line = 11
 [[additions.decisions]]
 kind = "detected"
 package = "codecov"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -968,6 +983,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "flake8"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -977,6 +993,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "interrogate"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -986,6 +1003,7 @@ line = 3
 [[additions.decisions]]
 kind = "detected"
 package = "isort"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -995,6 +1013,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "kwarray"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -1004,6 +1023,7 @@ line = 6
 [[additions.decisions]]
 kind = "detected"
 package = "parameterized"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -1013,6 +1033,7 @@ line = 7
 [[additions.decisions]]
 kind = "detected"
 package = "pytest"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -1022,6 +1043,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "pytest-cov"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -1031,6 +1053,7 @@ line = 9
 [[additions.decisions]]
 kind = "detected"
 package = "pytest-runner"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -1040,6 +1063,7 @@ line = 10
 [[additions.decisions]]
 kind = "detected"
 package = "ubelt"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -1049,6 +1073,7 @@ line = 11
 [[additions.decisions]]
 kind = "detected"
 package = "xdoctest"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -1058,6 +1083,7 @@ line = 12
 [[additions.decisions]]
 kind = "detected"
 package = "yapf"
+found = "declared"
 reason = "listed in tests.txt"
 
 [additions.decisions.at]
@@ -1138,6 +1164,7 @@ file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a
 [[additions.decisions]]
 kind = "detected"
 package = "ninja"
+found = "declared"
 reason = "listed in optional.txt"
 
 [additions.decisions.at]
@@ -1147,6 +1174,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "psutil"
+found = "declared"
 reason = "listed in optional.txt"
 
 [additions.decisions.at]
@@ -1156,6 +1184,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "addict"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -1165,6 +1194,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "mmengine"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -1174,6 +1204,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "packaging"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -1183,6 +1214,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "pillow"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -1192,6 +1224,7 @@ line = 5
 [[additions.decisions]]
 kind = "detected"
 package = "pyyaml"
+found = "declared"
 reason = "listed in runtime.txt"
 
 [additions.decisions.at]
@@ -1201,6 +1234,7 @@ line = 6
 [[additions.decisions]]
 kind = "detected"
 package = "coverage"
+found = "declared"
 reason = "listed in test.txt"
 
 [additions.decisions.at]
@@ -1210,6 +1244,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "lmdb"
+found = "declared"
 reason = "listed in test.txt"
 
 [additions.decisions.at]
@@ -1219,6 +1254,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "onnx"
+found = "declared"
 reason = "listed in test.txt"
 
 [additions.decisions.at]
@@ -1228,6 +1264,7 @@ line = 3
 [[additions.decisions]]
 kind = "detected"
 package = "onnxoptimizer"
+found = "declared"
 reason = "listed in test.txt"
 
 [additions.decisions.at]
@@ -1237,6 +1274,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "onnxruntime"
+found = "declared"
 reason = "listed in test.txt"
 
 [additions.decisions.at]
@@ -1246,6 +1284,7 @@ line = 5
 [[additions.decisions]]
 kind = "detected"
 package = "pyturbojpeg"
+found = "declared"
 reason = "listed in test.txt"
 
 [additions.decisions.at]
@@ -1255,6 +1294,7 @@ line = 7
 [[additions.decisions]]
 kind = "detected"
 package = "scipy"
+found = "declared"
 reason = "listed in test.txt"
 
 [additions.decisions.at]
@@ -1264,6 +1304,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "tifffile"
+found = "declared"
 reason = "listed in test.txt"
 
 [additions.decisions.at]
@@ -1283,6 +1324,7 @@ line = 34
 [[additions.decisions]]
 kind = "detected"
 package = "opencv-python"
+found = "imported"
 reason = "imported as `cv2`"
 
 [additions.decisions.at]
@@ -1292,6 +1334,7 @@ line = 6
 [[additions.decisions]]
 kind = "detected"
 package = "einops"
+found = "imported"
 reason = "imported as `einops`"
 
 [additions.decisions.at]
@@ -1301,6 +1344,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "imageio"
+found = "imported"
 reason = "imported as `imageio`"
 
 [additions.decisions.at]
@@ -1328,6 +1372,7 @@ line = 18
 [[additions.decisions]]
 kind = "detected"
 package = "matplotlib"
+found = "imported"
 reason = "imported as `matplotlib`"
 
 [additions.decisions.at]
@@ -1337,6 +1382,7 @@ line = 9
 [[additions.decisions]]
 kind = "detected"
 package = "mmdet"
+found = "imported"
 reason = "imported as `mmdet`, and listed in requirements/mminstall.txt"
 
 [additions.decisions.at]
@@ -1346,6 +1392,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "pandas"
+found = "imported"
 reason = "imported as `pandas`"
 
 [additions.decisions.at]
@@ -1355,6 +1402,7 @@ line = 5
 [[additions.decisions]]
 kind = "detected"
 package = "requests"
+found = "imported"
 reason = "imported as `requests`"
 
 [additions.decisions.at]
@@ -1364,6 +1412,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "rich"
+found = "imported"
 reason = "imported as `rich`"
 
 [additions.decisions.at]
@@ -1382,6 +1431,7 @@ line = 15
 [[additions.decisions]]
 kind = "detected"
 package = "seaborn"
+found = "imported"
 reason = "imported as `seaborn`"
 
 [additions.decisions.at]
@@ -1391,6 +1441,7 @@ line = 7
 [[additions.decisions]]
 kind = "detected"
 package = "shapely"
+found = "imported"
 reason = "imported as `shapely`"
 
 [additions.decisions.at]
@@ -1410,6 +1461,7 @@ line = 26
 [[additions.decisions]]
 kind = "detected"
 package = "tensorflow"
+found = "imported"
 reason = "imported as `tensorflow`"
 
 [additions.decisions.at]
@@ -1494,6 +1546,7 @@ line = 49
 [[additions.decisions]]
 kind = "detected"
 package = "torchvision"
+found = "imported"
 reason = "imported as `torchvision`"
 
 [additions.decisions.at]
@@ -1528,6 +1581,7 @@ file = "https://github.com/open-mmlab/mmcv.git@57c4e25e06e2d4f8a9357c84bcd24089a
 [[additions.decisions]]
 kind = "detected"
 package = "wheel"
+found = "by-retread"
 reason = "the build of mmdet3d needs it"
 
 [additions.decisions.at]

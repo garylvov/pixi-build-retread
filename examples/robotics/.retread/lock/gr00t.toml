@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "gr00t"
-input_key = "7a7f6a4696da36deaa8990be3efdaac3d544c173e2c2a54e1cdaa201d9d3e094"
+input_key = "103b1d340f8242edb272e29db38a294786bea6c98459fc235a4da998a6dfc45b"
 uv_version = "0.14.0"
 
 [additions]
@@ -126,6 +126,7 @@ file = "https://github.com/NVlabs/GR00T-VisualSim2Real.git@92bf0863d4a9b6ee29849
 [[additions.decisions]]
 kind = "detected"
 package = "ipdb"
+found = "imported"
 reason = "imported as `ipdb`, and listed in gr00t/rl/requirements.txt"
 
 [additions.decisions.at]
@@ -164,6 +165,7 @@ line = 7
 [[additions.decisions]]
 kind = "detected"
 package = "viser"
+found = "imported"
 reason = "imported as `viser`"
 
 [additions.decisions.at]
@@ -1579,18 +1581,3 @@ kind = "taken-from-conda"
 package = "pyperclip"
 version = "1.8.0"
 conda_name = "pyperclip"
-
-[[resolution.decisions]]
-kind = "known-fact"
-entry = "pyarrow 26.0.0 needs numpy>=2.0,<3"
-reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.0"
-
-[[resolution.decisions]]
-kind = "known-fact"
-entry = "pyarrow 26.0.1 needs numpy>=2.0,<3"
-reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.1"
-
-[[resolution.decisions]]
-kind = "known-fact"
-entry = "pyarrow 27.0.0 needs numpy>=2.0"
-reason = "PyPI does not say so; conda-forge states it for pyarrow-core 26.0.1"

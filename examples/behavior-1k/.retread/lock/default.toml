@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "default"
-input_key = "fc441f2b419c5472ecad0f1e28d1b6a332dfad766dfff8b8e2f352d5e243ea93"
+input_key = "da2f1d7bd5d00740994d4a738ffe91eaf6e857679b1442461f2d711e9b682fef"
 uv_version = "0.14.0"
 
 [additions]
@@ -335,6 +335,7 @@ file = "https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca6
 [[additions.decisions]]
 kind = "detected"
 package = "nvidia-curobo"
+found = "declared"
 reason = "omnigibson asks for it, and its build needs packages of the environment"
 
 [additions.decisions.at]
@@ -344,6 +345,7 @@ line = 82
 [[additions.decisions]]
 kind = "detected"
 package = "bddl"
+found = "declared"
 reason = "required by omnigibson and part of the same source"
 
 [additions.decisions.at]
@@ -411,6 +413,7 @@ file = "https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e89
 [[additions.decisions]]
 kind = "detected"
 package = "av"
+found = "imported"
 reason = "imported as `av`"
 
 [additions.decisions.at]
@@ -420,6 +423,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "coacd"
+found = "imported"
 reason = "imported as `coacd`"
 
 [additions.decisions.at]
@@ -457,6 +461,7 @@ line = 41
 [[additions.decisions]]
 kind = "detected"
 package = "packaging"
+found = "imported"
 reason = "imported as `packaging`"
 
 [additions.decisions.at]
@@ -466,6 +471,7 @@ line = 6
 [[additions.decisions]]
 kind = "detected"
 package = "pandas"
+found = "imported"
 reason = "imported as `pandas`"
 
 [additions.decisions.at]
@@ -484,6 +490,7 @@ line = 25
 [[additions.decisions]]
 kind = "detected"
 package = "psutil"
+found = "imported"
 reason = "imported as `psutil`"
 
 [additions.decisions.at]
@@ -493,6 +500,7 @@ line = 5
 [[additions.decisions]]
 kind = "detected"
 package = "pyarrow"
+found = "imported"
 reason = "imported as `pyarrow`"
 
 [additions.decisions.at]
@@ -512,6 +520,7 @@ line = 3347
 [[additions.decisions]]
 kind = "detected"
 package = "requests"
+found = "imported"
 reason = "imported as `requests`"
 
 [additions.decisions.at]
@@ -521,6 +530,7 @@ line = 11
 [[additions.decisions]]
 kind = "detected"
 package = "six"
+found = "imported"
 reason = "imported as `six`"
 
 [additions.decisions.at]
@@ -582,6 +592,7 @@ file = "https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e89
 [[additions.decisions]]
 kind = "detected"
 package = "pyzmq"
+found = "imported"
 reason = "imported as `zmq`"
 
 [additions.decisions.at]
@@ -685,6 +696,7 @@ file = "https://github.com/StanfordVL/BEHAVIOR-1K@e94a72b8f128c70aded4f8473a0e89
 [[additions.decisions]]
 kind = "detected"
 package = "setuptools-scm"
+found = "declared"
 reason = "the build of nvidia-curobo needs it"
 
 [additions.decisions.at]
@@ -693,6 +705,7 @@ file = "https://github.com/StanfordVL/curobo@78612f45cef52c3fa0298de243a54cd7ca6
 [[additions.decisions]]
 kind = "detected"
 package = "wheel"
+found = "declared"
 reason = "the build of nvidia-curobo needs it"
 
 [additions.decisions.at]
@@ -759,6 +772,7 @@ reason = "torchcodec loads the shared libraries of FFmpeg, which its wheels do n
 [[additions.decisions]]
 kind = "detected"
 package = "libhidapi"
+found = "by-retread"
 reason = "hid loads libhidapi-hidraw.so and does not bring it; `retread test` found it in this conda package"
 
 [additions.decisions.at]
@@ -777,7 +791,6 @@ reason = "PyPI serves one CUDA build of torch; the others and their companions a
 [resolution]
 stand_in = []
 conda_constraints = []
-conda = []
 solves = 84
 
 [[resolution.packages]]
@@ -2432,6 +2445,20 @@ specifier = "==17.4"
 [resolution.overrides.at]
 file = "https://pypi.org/simple/websockets/"
 
+[[resolution.conda]]
+name = "antlr-python-runtime"
+spec = "==4.9.3"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/antlr4-python3-runtime/4.9.3/"
+
+[[resolution.conda]]
+name = "progressbar"
+spec = "==2.5"
+
+[resolution.conda.at]
+file = "https://pypi.org/project/progressbar/2.5/"
+
 [[resolution.decisions]]
 kind = "skipped"
 subject = "comparison of installed files"
@@ -2561,3 +2588,15 @@ asked_by = "isaacsim-kernel 6.2.0.0"
 asked = ">=12.0,<15"
 using = "17.4"
 because = []
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "antlr4-python3-runtime"
+version = "4.9.3"
+conda_name = "antlr-python-runtime"
+
+[[resolution.decisions]]
+kind = "taken-from-conda"
+package = "progressbar"
+version = "2.5"
+conda_name = "progressbar"

@@ -53,6 +53,6 @@ tests:
 about:
   homepage: https://github.com/garylvov/retread
   repository: https://github.com/garylvov/retread
-  summary: One lock for conda and PyPI from a short pixi.retread.toml. Finds your dependencies, solves with uv, installs with pixi.
+  summary: Makes research code installable. Finds the dependencies it does not declare, settles version conflicts, and writes one lock for conda and PyPI.
   license: BSD-3-Clause
   license_file: LICENSE

@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "default"
-input_key = "c7dc3dd480d28bfed47013de8025d61e3696aaf6017c7325d615c75d1ec18a42"
+input_key = "e146741fb2fa11fdf1b33ae5d74bbbb40dd5e0da83f25faf19ea2459dbefaa4b"
 uv_version = "0.14.0"
 
 [additions]
@@ -286,26 +286,6 @@ index = "https://download.pytorch.org/whl/cu118"
 file = "facts.toml"
 
 [[additions.pypi]]
-name = "transformers"
-extras = []
-specifier = "<4.52"
-
-[additions.pypi.source.registry]
-
-[additions.pypi.at]
-file = "facts.toml"
-
-[[additions.pypi]]
-name = "huggingface-hub"
-extras = []
-specifier = "<0.26"
-
-[additions.pypi.source.registry]
-
-[additions.pypi.at]
-file = "facts.toml"
-
-[[additions.pypi]]
 name = "torchvision"
 extras = []
 specifier = "==0.15.1"
@@ -330,6 +310,7 @@ line = 14
 [[additions.decisions]]
 kind = "detected"
 package = "bardapi"
+found = "declared"
 reason = "listed in environment.yaml"
 
 [additions.decisions.at]
@@ -372,6 +353,7 @@ line = 30
 [[additions.decisions]]
 kind = "detected"
 package = "langdetect"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -381,6 +363,7 @@ line = 5
 [[additions.decisions]]
 kind = "detected"
 package = "deep-translator"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -390,6 +373,7 @@ line = 6
 [[additions.decisions]]
 kind = "detected"
 package = "google-cloud-translate"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -399,6 +383,7 @@ line = 7
 [[additions.decisions]]
 kind = "detected"
 package = "browser-cookie3"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -426,6 +411,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "pillow"
+found = "imported"
 reason = "imported as `PIL`"
 
 [additions.decisions.at]
@@ -435,6 +421,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "gym"
+found = "imported"
 reason = "imported as `gym`"
 
 [additions.decisions.at]
@@ -454,6 +441,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "moviepy"
+found = "imported"
 reason = "imported as `moviepy`"
 
 [additions.decisions.at]
@@ -463,6 +451,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "numpy"
+found = "imported"
 reason = "imported as `numpy`"
 
 [additions.decisions.at]
@@ -472,6 +461,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "objaverse"
+found = "imported"
 reason = "imported as `objaverse`"
 
 [additions.decisions.at]
@@ -491,6 +481,7 @@ line = 9
 [[additions.decisions]]
 kind = "detected"
 package = "open3d"
+found = "imported"
 reason = "imported as `open3d`"
 
 [additions.decisions.at]
@@ -500,6 +491,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "openai"
+found = "imported"
 reason = "imported as `openai`"
 
 [additions.decisions.at]
@@ -509,6 +501,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "pandas"
+found = "imported"
 reason = "imported as `pandas`"
 
 [additions.decisions.at]
@@ -528,6 +521,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "pybullet"
+found = "imported"
 reason = "imported as `pybullet`"
 
 [additions.decisions.at]
@@ -537,6 +531,7 @@ line = 4
 [[additions.decisions]]
 kind = "detected"
 package = "ray"
+found = "imported"
 reason = "imported as `ray`"
 
 [additions.decisions.at]
@@ -546,6 +541,7 @@ line = 1
 [[additions.decisions]]
 kind = "detected"
 package = "scipy"
+found = "imported"
 reason = "imported as `scipy`"
 
 [additions.decisions.at]
@@ -555,6 +551,7 @@ line = 8
 [[additions.decisions]]
 kind = "detected"
 package = "sentence-transformers"
+found = "imported"
 reason = "imported as `sentence_transformers`"
 
 [additions.decisions.at]
@@ -564,6 +561,7 @@ line = 2
 [[additions.decisions]]
 kind = "detected"
 package = "tqdm"
+found = "imported"
 reason = "imported as `tqdm`"
 
 [additions.decisions.at]
@@ -573,6 +571,7 @@ line = 9
 [[additions.decisions]]
 kind = "detected"
 package = "trimesh"
+found = "imported"
 reason = "imported as `trimesh`"
 
 [additions.decisions.at]
@@ -582,6 +581,7 @@ line = 19
 [[additions.decisions]]
 kind = "detected"
 package = "pyyaml"
+found = "imported"
 reason = "imported as `yaml`"
 
 [additions.decisions.at]
@@ -599,6 +599,7 @@ file = "https://github.com/Genesis-Embodied-AI/RoboGen@486612cd0baa40857b561419c
 [[additions.decisions]]
 kind = "detected"
 package = "aiohttp"
+found = "imported"
 reason = "imported as `aiohttp`"
 
 [additions.decisions.at]
@@ -654,16 +655,6 @@ reason = "files from PyPI use the C++ library of the computer, which can be olde
 kind = "known-fact"
 entry = "torch from https://download.pytorch.org/whl/cu118 "
 reason = "PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes"
-
-[[additions.decisions]]
-kind = "known-fact"
-entry = "transformers <4.52"
-reason = "transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.0.0+cu118"
-
-[[additions.decisions]]
-kind = "known-fact"
-entry = "huggingface-hub <0.26"
-reason = "sentence-transformers before 2.3 imports cached_download, which huggingface_hub 0.26 removed; this is for sentence-transformers 2.2.2"
 
 [[additions.decisions]]
 kind = "known-fact"

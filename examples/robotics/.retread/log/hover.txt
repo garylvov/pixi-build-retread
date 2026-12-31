@@ -29,7 +29,7 @@ CODE THAT WAS READ (9)
       75 Python files, which provide phc
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc
 
-LISTED IN pixi.retread.toml, always wins (5)
+DECLARED IN pixi.retread.toml, always wins (5)
   isaaclab 2.0.0
       PyPI, ==2.0.0
       pixi.retread.toml:62
@@ -46,14 +46,10 @@ LISTED IN pixi.retread.toml, always wins (5)
       PyPI, ==2.5.1
       pixi.retread.toml:63
 
-ADDED, because the code or a requirements file needs it (29)
+FOUND BY SCANNING THE CODE: it is imported (19)
   aiohttp 3.14.5
       imported as `aiohttp`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/base_task.py:53
-  ca-certificates >=2026.10.19
-      security floor
-  certifi >=2026.10.19
-      security floor
   gym 0.26.2
       imported as `gym`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/vec_task.py:29
@@ -66,29 +62,18 @@ ADDED, because the code or a requirements file needs it (29)
   joblib 1.6.0
       imported as `joblib`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid.py:39
-  libstdcxx
-      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   lxml 6.2.1
       imported as `lxml`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/smpllib/smpl_local_robot.py:15
   matplotlib 3.10.9
       imported as `matplotlib`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_amp.py:37
-  mujoco-python-viewer 0.1.4
-      required by neural-wbc-inference-env and part of the same source
-      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:27
   neural-wbc-core 0.1.0
       `neural_wbc.core` is imported by neural-wbc-isaac-lab-wrapper and part of the same source
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/body_state.py:19
   neural-wbc-data 0.1.0
       `neural_wbc.data` is imported by neural-wbc-isaac-lab-wrapper and part of the same source
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/neural_wbc_env_cfg_h1.py:22
-  neural-wbc-mujoco-wrapper 0.1.0
-      required by neural-wbc-inference-env and part of the same source
-      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:28
-  neural-wbc-student-policy 0.0.0
-      required by neural-wbc-inference-env and part of the same source
-      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:29
   open3d 0.20.0
       imported as `open3d`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im.py:25
@@ -98,8 +83,6 @@ ADDED, because the code or a requirements file needs it (29)
   phc 1.0.0
       `phc.utils` is imported by neural-wbc-isaac-lab-wrapper and part of the same source
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/isaac_lab_wrapper/neural_wbc/isaac_lab_wrapper/rewards/rewards.py:30
-  pip >=26.2.2
-      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
   requests 2.34.2
       imported as `requests`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/env/tasks/humanoid_im_mcp_demo.py:25
@@ -115,18 +98,37 @@ ADDED, because the code or a requirements file needs it (29)
   tensorboardx 2.6.5
       imported as `tensorboardX`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/amp_agent.py:20
-  torch from https://download.pytorch.org/whl/cu124 
-      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
   torchvision 0.20.1+cu124
       imported as `torchvision`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/unrealego/network.py:8
-  torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1
-      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1
-  transformers <5.20
-      transformers does not use a torch that is too old for it, and says so only while it runs; this is for torch 2.5.1+cu124
   wandb 0.28.0
       imported as `wandb`
       https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/third_party/human2humanoid/phc/phc/learning/common_agent.py:31
+
+DECLARED BY THE PROJECTS, in files such as environment.yml; the code can import it too (3)
+  mujoco-python-viewer 0.1.4
+      required by neural-wbc-inference-env and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:27
+  neural-wbc-mujoco-wrapper 0.1.0
+      required by neural-wbc-inference-env and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:28
+  neural-wbc-student-policy 0.0.0
+      required by neural-wbc-inference-env and part of the same source
+      https://github.com/NVlabs/HOVER.git@8088f6cfb42a8f307dc614735197796a86ce8490/neural_wbc/inference_env/setup.py:29
+
+ADDED BY RETREAD, each for the reason below it (6)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+  pip >=26.2.2
+      security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
+  torch from https://download.pytorch.org/whl/cu124 
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes
+  torchvision from https://download.pytorch.org/whl/cu124 ==0.20.1
+      PyPI serves one CUDA build of torch; the others and their companions are on the PyTorch indexes; ==0.20.1 is the version that pairs with torch 2.5.1
 
 TAKEN FROM CONDA, because PyPI has only its source (1)
   antlr4-python3-runtime 4.9.3

@@ -5,7 +5,7 @@ CODE THAT WAS READ (1)
       743 Python files, which provide curobo
       https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/
 
-LISTED IN pixi.retread.toml, always wins (2)
+DECLARED IN pixi.retread.toml, always wins (2)
   nvidia-curobo 0.9.0.post1.dev45
       PyPI, any version
       pixi.retread.toml:12
@@ -13,19 +13,21 @@ LISTED IN pixi.retread.toml, always wins (2)
       conda, 3.11.*
       pixi.retread.toml:9
 
-ADDED, because the code or a requirements file needs it (6)
-  ca-certificates >=2026.10.19
-      security floor
-  certifi >=2026.10.19
-      security floor
-  libstdcxx
-      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
+FOUND BY SCANNING THE CODE: it is imported (2)
   lxml 6.2.1
       imported as `lxml`
       https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/robot/parser/parser_urdf.py:14
   packaging 26.4
       imported as `packaging`
       https://github.com/NVlabs/curobo@6ff3042601382963acbd98f73a60f12a4540786c/curobo/_src/util/torch_util.py:16
+
+ADDED BY RETREAD, each for the reason below it (4)
+  ca-certificates >=2026.10.19
+      security floor
+  certifi >=2026.10.19
+      security floor
+  libstdcxx
+      files from PyPI use the C++ library of the computer, which can be older than they need; that of the environment is loaded first
   pip >=26.2.2
       security floor; taken from PyPI, because conda pip brings wheel and a newer packaging than some PyPI packages allow
 

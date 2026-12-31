@@ -1,7 +1,7 @@
 # Written by retread. Do not edit; commit this file.
-schema = 16
+schema = 17
 environment = "default"
-input_key = "b71b7bda747fbabfcf979eb5b2a97ae16c63536756aea8359d5b91b7a8fcdf4c"
+input_key = "fbebcea82e51d19f27a2ea4919f90ca1923682d0fee4c91ff7dd9615342bd2d3"
 uv_version = "0.14.0"
 
 [additions]
@@ -511,6 +511,7 @@ line = 14
 [[additions.decisions]]
 kind = "detected"
 package = "common"
+found = "imported"
 reason = "`gridencoder` is imported by the code of the repository and part of the same source"
 
 [additions.decisions.at]
@@ -670,6 +671,7 @@ line = 10
 [[additions.decisions]]
 kind = "detected"
 package = "cmake"
+found = "declared"
 reason = "listed in environment.yml"
 
 [additions.decisions.at]
@@ -679,6 +681,7 @@ line = 12
 [[additions.decisions]]
 kind = "detected"
 package = "ninja"
+found = "declared"
 reason = "listed in environment.yml"
 
 [additions.decisions.at]
@@ -688,6 +691,7 @@ line = 13
 [[additions.decisions]]
 kind = "detected"
 package = "eigen"
+found = "declared"
 reason = "listed in environment.yml"
 
 [additions.decisions.at]
@@ -697,6 +701,7 @@ line = 14
 [[additions.decisions]]
 kind = "detected"
 package = "boost-cpp"
+found = "declared"
 reason = "listed in environment.yml"
 
 [additions.decisions.at]
@@ -706,6 +711,7 @@ line = 15
 [[additions.decisions]]
 kind = "detected"
 package = "cxx-compiler"
+found = "declared"
 reason = "listed in environment.yml"
 
 [additions.decisions.at]
@@ -715,6 +721,7 @@ line = 17
 [[additions.decisions]]
 kind = "detected"
 package = "pybind11"
+found = "declared"
 reason = "listed in environment.yml"
 
 [additions.decisions.at]
@@ -733,6 +740,7 @@ line = 12
 [[additions.decisions]]
 kind = "detected"
 package = "scipy"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -742,6 +750,7 @@ line = 13
 [[additions.decisions]]
 kind = "detected"
 package = "scikit-learn"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -751,6 +760,7 @@ line = 14
 [[additions.decisions]]
 kind = "detected"
 package = "h5py"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -760,6 +770,7 @@ line = 15
 [[additions.decisions]]
 kind = "detected"
 package = "joblib"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -769,6 +780,7 @@ line = 16
 [[additions.decisions]]
 kind = "detected"
 package = "pyyaml"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -778,6 +790,7 @@ line = 19
 [[additions.decisions]]
 kind = "detected"
 package = "ruamel-yaml"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -787,6 +800,7 @@ line = 20
 [[additions.decisions]]
 kind = "detected"
 package = "opencv-python"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -796,6 +810,7 @@ line = 23
 [[additions.decisions]]
 kind = "detected"
 package = "imageio"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -805,6 +820,7 @@ line = 24
 [[additions.decisions]]
 kind = "detected"
 package = "open3d"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -814,6 +830,7 @@ line = 25
 [[additions.decisions]]
 kind = "detected"
 package = "trimesh"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -823,6 +840,7 @@ line = 26
 [[additions.decisions]]
 kind = "detected"
 package = "transformations"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -832,6 +850,7 @@ line = 27
 [[additions.decisions]]
 kind = "detected"
 package = "matplotlib"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -841,6 +860,7 @@ line = 28
 [[additions.decisions]]
 kind = "detected"
 package = "pandas"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -850,6 +870,7 @@ line = 29
 [[additions.decisions]]
 kind = "detected"
 package = "pillow"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -859,6 +880,7 @@ line = 30
 [[additions.decisions]]
 kind = "detected"
 package = "pyrender"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -868,6 +890,7 @@ line = 31
 [[additions.decisions]]
 kind = "detected"
 package = "pyopengl"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -877,6 +900,7 @@ line = 32
 [[additions.decisions]]
 kind = "detected"
 package = "pyopengl-accelerate"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -886,6 +910,7 @@ line = 33
 [[additions.decisions]]
 kind = "detected"
 package = "kornia"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -895,6 +920,7 @@ line = 36
 [[additions.decisions]]
 kind = "detected"
 package = "omegaconf"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -904,6 +930,7 @@ line = 37
 [[additions.decisions]]
 kind = "detected"
 package = "psutil"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -913,6 +940,7 @@ line = 38
 [[additions.decisions]]
 kind = "detected"
 package = "tqdm"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -922,6 +950,7 @@ line = 39
 [[additions.decisions]]
 kind = "detected"
 package = "warp-lang"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -931,6 +960,7 @@ line = 40
 [[additions.decisions]]
 kind = "detected"
 package = "scikit-image"
+found = "declared"
 reason = "listed in requirements.txt"
 
 [additions.decisions.at]
@@ -996,6 +1026,7 @@ line = 10
 [[additions.decisions]]
 kind = "detected"
 package = "setuptools"
+found = "imported"
 reason = "imported as `setuptools`"
 
 [additions.decisions.at]
@@ -1024,6 +1055,7 @@ line = 16
 [[additions.decisions]]
 kind = "detected"
 package = "wheel"
+found = "declared"
 reason = "the build of nvdiffrast needs it"
 
 [additions.decisions.at]
@@ -1032,6 +1064,7 @@ file = "https://github.com/NVlabs/nvdiffrast@253ac4fcea7de5f396371124af597e6cc95
 [[additions.decisions]]
 kind = "detected"
 package = "ninja"
+found = "declared"
 reason = "the build of nvdiffrast needs it"
 
 [additions.decisions.at]

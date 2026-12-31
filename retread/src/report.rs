@@ -7,7 +7,7 @@ use serde::Serialize;
 
 use crate::{
     issues::{self, Issue},
-    types::{Decision, Environment, EnvironmentLock, EnvironmentReport, Outcome, PackageName, Workspace},
+    types::{Decision, Environment, EnvironmentLock, EnvironmentReport, Found, Outcome, PackageName, Workspace},
 };
 
 const HEADER: [&str; 6] = ["ENV", "RESULT", "TIME", "PACKAGES", "DETECTED", "RELAXED"];
@@ -112,7 +112,7 @@ fn sentence(decision: &Decision) -> (String, String) {
     let (kind, what) = match decision {
         Decision::Read { subject, what, at } => ("read", format!("{subject}: {what} ({at})")),
         Decision::Local { module, file, at } => ("local", format!("{module}: a file of the same source, {file} ({at})")),
-        Decision::Detected { package, reason, at } => ("detected", format!("{package}: {reason} ({at})")),
+        Decision::Detected { package, found, reason, at } => (found_as(*found), format!("{package}: {reason} ({at})")),
         Decision::Skipped { subject, reason, at } => ("skipped", format!("{subject}: {reason} ({at})")),
         Decision::Compiled { package, needs, at } => {
             ("compiled", format!("{package}: its build imports {}, so it is compiled after those are installed ({at})", needs.join(", ")))
@@ -132,6 +132,14 @@ fn sentence(decision: &Decision) -> (String, String) {
     (kind.to_string(), what)
 }
 
+fn found_as(found: Found) -> &'static str {
+    match found {
+        Found::Imported => "imported",
+        Found::Declared => "declared",
+        Found::ByRetread => "added",
+    }
+}
+
 /// The folder in `.retread` with one readable file per environment.
 pub const LOG: &str = "log";
 
@@ -139,8 +147,10 @@ pub const LOG: &str = "log";
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Part {
     Read,
-    Listed,
-    Added,
+    TopLevel,
+    Imported,
+    Declared,
+    ByRetread,
     Compiled,
     Conda,
     Relaxed,
@@ -153,10 +163,12 @@ enum Part {
 }
 
 impl Part {
-    const ALL: [(Part, &str); 12] = [
+    const ALL: [(Part, &str); 14] = [
         (Part::Read, "CODE THAT WAS READ"),
-        (Part::Listed, "LISTED IN pixi.retread.toml, always wins"),
-        (Part::Added, "ADDED, because the code or a requirements file needs it"),
+        (Part::TopLevel, "DECLARED IN pixi.retread.toml, always wins"),
+        (Part::Imported, "FOUND BY SCANNING THE CODE: it is imported"),
+        (Part::Declared, "DECLARED BY THE PROJECTS, in files such as environment.yml; the code can import it too"),
+        (Part::ByRetread, "ADDED BY RETREAD, each for the reason below it"),
         (Part::Compiled, "COMPILED when it is installed, because its build imports packages of the environment"),
         (Part::Conda, "TAKEN FROM CONDA, because PyPI has only its source"),
         (Part::Relaxed, "LIMITS OF PACKAGES THAT WERE DROPPED, because they contradict something else"),
@@ -188,18 +200,23 @@ pub fn log(environment: &Environment, report: &EnvironmentReport) -> String {
     let mut entries: Vec<(Part, String, Vec<String>)> = Vec::new();
     for r in &environment.pypi {
         let asked = if r.specifier.is_empty() { "any version" } else { &r.specifier };
-        entries.push((Part::Listed, with_version(&r.name), vec![format!("PyPI, {asked}"), r.at.to_string()]));
+        entries.push((Part::TopLevel, with_version(&r.name), vec![format!("PyPI, {asked}"), r.at.to_string()]));
     }
     for r in &environment.conda {
-        entries.push((Part::Listed, r.name.clone(), vec![format!("conda, {}", r.spec), r.at.to_string()]));
+        entries.push((Part::TopLevel, r.name.clone(), vec![format!("conda, {}", r.spec), r.at.to_string()]));
     }
     for decision in lock.decisions() {
         entries.push(match decision {
             Decision::Read { subject, what, at } => (Part::Read, subject.clone(), vec![what.clone(), at.to_string()]),
-            Decision::Detected { package, reason, at } => {
-                (Part::Added, with_version(package), vec![reason.clone(), at.to_string()])
+            Decision::Detected { package, found, reason, at } => {
+                let part = match found {
+                    Found::Imported => Part::Imported,
+                    Found::Declared => Part::Declared,
+                    Found::ByRetread => Part::ByRetread,
+                };
+                (part, with_version(package), vec![reason.clone(), at.to_string()])
             }
-            Decision::KnownFact { entry, reason } => (Part::Added, entry.clone(), vec![reason.clone()]),
+            Decision::KnownFact { entry, reason } => (Part::ByRetread, entry.clone(), vec![reason.clone()]),
             Decision::TakenFromConda { package, version, conda_name } => {
                 (Part::Conda, format!("{package} {version}"), vec![format!("as the conda package {conda_name}")])
             }
